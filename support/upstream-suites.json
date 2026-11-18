@@ -4,7 +4,6 @@
   "suites": {
     "smoke": [
       "tests/test_config.py::TestPeftConfig::test_from_peft_type",
-      "tests/test_config.py::TestPeftConfig::test_from_json_file_utf8_non_ascii",
       "tests/test_config.py::TestPeftConfig::test_prompt_encoder_warning_num_layers",
       "tests/test_config.py::TestPeftConfig::test_regex_with_layer_indexing_lora",
       "tests/test_config.py::TestPeftConfig::test_ia3_is_feedforward_subset_invalid_config",
@@ -23,10 +22,8 @@
       "tests/test_seq_classifier.py"
     ]
   },
-  "not_applicable": {
-    "test_from_json_file_utf8_non_ascii": {
-      "zh": "上游把该 locale-encoding 回归限定在 Windows；Linux 上由官方测试自身 skip",
-      "en": "upstream limits this locale-encoding regression to Windows; the official test skips itself on Linux"
-    }
+  "selection_note": {
+    "zh": "有界 smoke 选择；upstream 标注为 Windows-only 的 locale-encoding 节点不在本平台的选择内",
+    "en": "Bounded smoke selection; the upstream Windows-only locale-encoding node is not selected on this platform"
   }
 }
