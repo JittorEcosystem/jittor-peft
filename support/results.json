@@ -97,6 +97,93 @@
       "skipped": 0,
       "errors": 0,
       "not_applicable_count": 0
+    },
+    "smoke:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "tests/test_config.py::TestPeftConfig::test_from_peft_type",
+          "tests/test_config.py::TestPeftConfig::test_from_json_file_utf8_non_ascii",
+          "tests/test_config.py::TestPeftConfig::test_prompt_encoder_warning_num_layers",
+          "tests/test_config.py::TestPeftConfig::test_regex_with_layer_indexing_lora",
+          "tests/test_config.py::TestPeftConfig::test_ia3_is_feedforward_subset_invalid_config",
+          "tests/test_config.py::TestPeftConfig::test_ia3_is_feedforward_subset_valid_config",
+          "tests/test_config.py::TestPeftConfig::test_adalora_config_r_warning",
+          "tests/test_config.py::TestPeftConfig::test_adalora_config_correct_timing_still_works",
+          "tests/test_config.py::TestPeftConfig::test_adalora_config_valid_timing_works",
+          "tests/test_config.py::TestPeftConfig::test_adalora_config_invalid_total_step_raises",
+          "tests/test_config.py::TestPeftConfig::test_lora_config_layers_to_transform_validation",
+          "tests/test_config.py::TestLoraNestedConfigRoundTrip"
+        ]
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml",
+        "/home/yizhang/work/eco/evidence/peft_smoke_cuda.json.junit.xml",
+        "tests/test_config.py::TestPeftConfig::test_from_peft_type",
+        "tests/test_config.py::TestPeftConfig::test_from_json_file_utf8_non_ascii",
+        "tests/test_config.py::TestPeftConfig::test_prompt_encoder_warning_num_layers",
+        "tests/test_config.py::TestPeftConfig::test_regex_with_layer_indexing_lora",
+        "tests/test_config.py::TestPeftConfig::test_ia3_is_feedforward_subset_invalid_config",
+        "tests/test_config.py::TestPeftConfig::test_ia3_is_feedforward_subset_valid_config",
+        "tests/test_config.py::TestPeftConfig::test_adalora_config_r_warning",
+        "tests/test_config.py::TestPeftConfig::test_adalora_config_correct_timing_still_works",
+        "tests/test_config.py::TestPeftConfig::test_adalora_config_valid_timing_works",
+        "tests/test_config.py::TestPeftConfig::test_adalora_config_invalid_total_step_raises",
+        "tests/test_config.py::TestPeftConfig::test_lora_config_layers_to_transform_validation",
+        "tests/test_config.py::TestLoraNestedConfigRoundTrip"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_from_peft_type",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_from_json_file_utf8_non_ascii",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_prompt_encoder_warning_num_layers",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_regex_with_layer_indexing_lora",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_ia3_is_feedforward_subset_invalid_config",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_ia3_is_feedforward_subset_valid_config",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_adalora_config_r_warning",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_adalora_config_correct_timing_still_works",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_adalora_config_valid_timing_works[timing_kwargs0]",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_adalora_config_valid_timing_works[timing_kwargs1]",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_adalora_config_valid_timing_works[timing_kwargs2]",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_adalora_config_valid_timing_works[timing_kwargs3]",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_adalora_config_invalid_total_step_raises",
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_lora_config_layers_to_transform_validation",
+        "upstream.snapshot.tests.test_config.TestLoraNestedConfigRoundTrip::test_nested_config_survives_save_load_roundtrip[eva_config-EvaConfig-rho-7.5]",
+        "upstream.snapshot.tests.test_config.TestLoraNestedConfigRoundTrip::test_nested_config_survives_save_load_roundtrip[corda_config-CordaConfig-corda_method-kpm]",
+        "upstream.snapshot.tests.test_config.TestLoraNestedConfigRoundTrip::test_nested_config_survives_save_load_roundtrip[astra_config-AstraConfig-verbose-True]",
+        "upstream.snapshot.tests.test_config.TestLoraNestedConfigRoundTrip::test_nested_config_survives_save_load_roundtrip[arrow_config-ArrowConfig-top_k-4]",
+        "upstream.snapshot.tests.test_config.TestLoraNestedConfigRoundTrip::test_nested_config_survives_save_load_roundtrip[lora_ga_config-LoraGAConfig-direction-ArBr]",
+        "upstream.snapshot.tests.test_config.TestLoraNestedConfigRoundTrip::test_nested_config_survives_save_load_roundtrip[use_bdlora-BdLoraConfig-nblocks-4]",
+        "upstream.snapshot.tests.test_config.TestLoraNestedConfigRoundTrip::test_nested_config_survives_save_load_roundtrip[velora_config-VeloraConfig-num_groups-32]",
+        "upstream.snapshot.tests.test_config.TestLoraNestedConfigRoundTrip::test_nested_config_survives_save_load_roundtrip[kasa_config-KasaConfig-beta-0.0002]"
+      ],
+      "failed_nodes": [],
+      "skipped_nodes": [
+        "upstream.snapshot.tests.test_config.TestPeftConfig::test_from_json_file_utf8_non_ascii"
+      ],
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.4.dev0"
+      },
+      "recorded_at": "2026-11-18T23:05:13.237574+00:00",
+      "collected": 22,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0
     }
   }
 }
