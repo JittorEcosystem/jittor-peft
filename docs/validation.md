@@ -15,9 +15,13 @@
 | 设备 | 结果 |
 | --- | --- |
 | CPU | 未验证 |
-| NVIDIA / CUDA | 未验证 |
+| NVIDIA / CUDA | 部分验证 |
 | AMD / ROCm | 未验证 |
 | Ascend | 已验证 |
+
+**官方套件 / NVIDIA / CUDA**
+
+- `smoke`：采集 22、通过 21、失败 0、跳过 1；硬件 NVIDIA GeForce RTX 4090；commit `c77c81b9bfd0`
 
 **官方套件 / Ascend**
 

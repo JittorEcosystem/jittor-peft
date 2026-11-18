@@ -6,7 +6,7 @@
 
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [单测](testing.md) | 未验证 | 未验证 | 未验证 | 已验证 |
+| [单测](testing.md) | 未验证 | 部分验证 | 未验证 | 已验证 |
 | [KappaTune 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/KappaTune) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [AdaMSS 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/adamss_finetuning) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [ALoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/alora_finetuning) | 未验证 | 阻塞 | 不适用 | 未验证 |

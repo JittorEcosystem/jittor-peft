@@ -15,9 +15,13 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | Device | Result |
 | --- | --- |
 | CPU | Unverified |
-| NVIDIA / CUDA | Unverified |
+| NVIDIA / CUDA | Partially verified |
 | AMD / ROCm | Unverified |
 | Ascend | Verified |
+
+**Official suites / NVIDIA / CUDA**
+
+- `smoke`: 22 collected, 21 passed, 0 failed, 1 skipped; hardware NVIDIA GeForce RTX 4090; commit `c77c81b9bfd0`
 
 **Official suites / Ascend**
 
