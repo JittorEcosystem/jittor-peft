@@ -2,11 +2,11 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Unit tests first, then the common core tasks. A state is the declared support boundary; it becomes verified only after a real run bound to the current pin.
+Unit tests first, then the common core tasks. A state is upgraded only after a real run bound to the current pin.
 
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [Unit tests](testing.md) | Verified | Unverified | Unverified | Unverified |
+| [Unit tests](testing.md) | Unverified | Unverified | Unverified | Unverified |
 | [KappaTune example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/KappaTune) | Unverified | Unverified | Not applicable | Unverified |
 | [AdaMSS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/adamss_finetuning) | Unverified | Unverified | Not applicable | Unverified |
 | [ALoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/alora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
