@@ -1,14 +1,266 @@
 {
-  "examples/causal_language_modeling": {
-    "zh": "因果语言模型 LoRA 微调",
-    "en": "Causal-LM LoRA fine-tuning"
+  "examples/KappaTune": {
+    "zh": "KappaTune 示例",
+    "en": "KappaTune example"
   },
-  "examples/sequence_classification": {
-    "zh": "序列分类微调",
-    "en": "Sequence-classification fine-tuning"
+  "examples/adamss_finetuning": {
+    "zh": "AdaMSS 微调",
+    "en": "AdaMSS fine-tuning"
+  },
+  "examples/alora_finetuning": {
+    "zh": "ALoRA 微调",
+    "en": "ALoRA fine-tuning"
+  },
+  "examples/arrow_multitask": {
+    "zh": "Arrow 多任务",
+    "en": "Arrow multitask"
+  },
+  "examples/astra_finetuning": {
+    "zh": "ASTRA 微调",
+    "en": "ASTRA fine-tuning"
+  },
+  "examples/bdlora_finetuning": {
+    "zh": "bdlora 微调",
+    "en": "bdlora fine-tuning"
+  },
+  "examples/beft_finetuning": {
+    "zh": "BeFT 微调",
+    "en": "BeFT fine-tuning"
+  },
+  "examples/boft_controlnet": {
+    "zh": "BOFT ControlNet 示例",
+    "en": "BOFT ControlNet example"
+  },
+  "examples/boft_dreambooth": {
+    "zh": "BOFT DreamBooth 微调",
+    "en": "BOFT DreamBooth fine-tuning"
+  },
+  "examples/cartridge_self_study": {
+    "zh": "Cartridge 自学习",
+    "en": "Cartridge self-study"
+  },
+  "examples/causal_language_modeling": {
+    "zh": "因果语言建模",
+    "en": "Causal language modeling"
+  },
+  "examples/conditional_generation": {
+    "zh": "条件生成",
+    "en": "Conditional generation"
+  },
+  "examples/corda_finetuning": {
+    "zh": "CorDA 微调",
+    "en": "CorDA fine-tuning"
+  },
+  "examples/cpt_finetuning": {
+    "zh": "CPT 微调",
+    "en": "CPT fine-tuning"
+  },
+  "examples/deft_dreambooth": {
+    "zh": "DEFT DreamBooth 微调",
+    "en": "DEFT DreamBooth fine-tuning"
+  },
+  "examples/deft_finetuning": {
+    "zh": "DEFT 微调",
+    "en": "DEFT fine-tuning"
+  },
+  "examples/delora_finetuning": {
+    "zh": "DeLoRA 微调",
+    "en": "DeLoRA fine-tuning"
+  },
+  "examples/dna_language_models": {
+    "zh": "DNA 语言模型",
+    "en": "DNA language models"
+  },
+  "examples/dora_finetuning": {
+    "zh": "DoRA 微调",
+    "en": "DoRA fine-tuning"
+  },
+  "examples/ephemeral_gpu_offloading": {
+    "zh": "Ephemeral GPU offloading 示例",
+    "en": "Ephemeral GPU offloading example"
+  },
+  "examples/eva_finetuning": {
+    "zh": "EVA 微调",
+    "en": "EVA fine-tuning"
+  },
+  "examples/evaluation": {
+    "zh": "评估",
+    "en": "Evaluation"
+  },
+  "examples/feature_extraction": {
+    "zh": "特征提取",
+    "en": "Feature extraction"
+  },
+  "examples/fp4_finetuning": {
+    "zh": "fp4 微调",
+    "en": "fp4 fine-tuning"
+  },
+  "examples/frod_finetuning": {
+    "zh": "FROD 微调",
+    "en": "FROD fine-tuning"
+  },
+  "examples/glora_finetuning": {
+    "zh": "GLoRA 微调",
+    "en": "GLoRA fine-tuning"
+  },
+  "examples/gralora_finetuning": {
+    "zh": "GraLoRA 微调",
+    "en": "GraLoRA fine-tuning"
+  },
+  "examples/hira_finetuning": {
+    "zh": "HiRA 微调",
+    "en": "HiRA fine-tuning"
+  },
+  "examples/hra_dreambooth": {
+    "zh": "HRA DreamBooth 微调",
+    "en": "HRA DreamBooth fine-tuning"
   },
   "examples/image_classification": {
-    "zh": "图像分类微调",
-    "en": "Image-classification fine-tuning"
+    "zh": "图像分类",
+    "en": "Image classification"
+  },
+  "examples/int8_training": {
+    "zh": "int8 训练",
+    "en": "int8 training"
+  },
+  "examples/kasa_finetuning": {
+    "zh": "KaSA 微调",
+    "en": "KaSA fine-tuning"
+  },
+  "examples/lily_finetuning": {
+    "zh": "Lily 微调",
+    "en": "Lily fine-tuning"
+  },
+  "examples/loftq_finetuning": {
+    "zh": "LoftQ 微调",
+    "en": "LoftQ fine-tuning"
+  },
+  "examples/lora_dreambooth": {
+    "zh": "LoRA DreamBooth 微调",
+    "en": "LoRA DreamBooth fine-tuning"
+  },
+  "examples/lora_finetuning_transformer_engine": {
+    "zh": "LoRA finetuning transformer engine 示例",
+    "en": "LoRA finetuning transformer engine example"
+  },
+  "examples/lora_ga_finetuning": {
+    "zh": "LoRA GA 微调",
+    "en": "LoRA GA fine-tuning"
+  },
+  "examples/lorafa_finetune": {
+    "zh": "LoRA-FA 微调",
+    "en": "LoRA-FA fine-tuning"
+  },
+  "examples/mica_finetuning": {
+    "zh": "MICA 微调",
+    "en": "MICA fine-tuning"
+  },
+  "examples/miss_finetuning": {
+    "zh": "MISS 微调",
+    "en": "MISS fine-tuning"
+  },
+  "examples/monteclora_finetuning": {
+    "zh": "MonteCLoRA 微调",
+    "en": "MonteCLoRA fine-tuning"
+  },
+  "examples/multi_adapter_examples": {
+    "zh": "多适配器",
+    "en": "Multiple adapters"
+  },
+  "examples/multilayer_perceptron": {
+    "zh": "多层感知机",
+    "en": "Multilayer perceptron"
+  },
+  "examples/oft_dreambooth": {
+    "zh": "OFT DreamBooth 微调",
+    "en": "OFT DreamBooth fine-tuning"
+  },
+  "examples/olora_finetuning": {
+    "zh": "OLoRA 微调",
+    "en": "OLoRA fine-tuning"
+  },
+  "examples/orthogonal_subspace_learning": {
+    "zh": "orthogonal subspace learning 示例",
+    "en": "orthogonal subspace learning example"
+  },
+  "examples/paca_finetuning": {
+    "zh": "PaCA 微调",
+    "en": "PaCA fine-tuning"
+  },
+  "examples/peanut_finetuning": {
+    "zh": "PEANUT 微调",
+    "en": "PEANUT fine-tuning"
+  },
+  "examples/pissa_finetuning": {
+    "zh": "PiSSA 微调",
+    "en": "PiSSA fine-tuning"
+  },
+  "examples/poly": {
+    "zh": "Poly 多适配器",
+    "en": "Poly"
+  },
+  "examples/psoft_finetuning": {
+    "zh": "PSoft 微调",
+    "en": "PSoft fine-tuning"
+  },
+  "examples/pvera": {
+    "zh": "PVERA 示例",
+    "en": "PVERA example"
+  },
+  "examples/qalora_finetuning": {
+    "zh": "QALoRA 微调",
+    "en": "QALoRA fine-tuning"
+  },
+  "examples/randlora_finetuning": {
+    "zh": "RandLoRA 微调",
+    "en": "RandLoRA fine-tuning"
+  },
+  "examples/road_finetuning": {
+    "zh": "RoAd 微调",
+    "en": "RoAd fine-tuning"
+  },
+  "examples/semantic_segmentation": {
+    "zh": "语义分割",
+    "en": "Semantic segmentation"
+  },
+  "examples/sequence_classification": {
+    "zh": "序列分类",
+    "en": "Sequence classification"
+  },
+  "examples/sft": {
+    "zh": "SFT",
+    "en": "SFT"
+  },
+  "examples/shadow_finetuning": {
+    "zh": "Shadow 微调",
+    "en": "Shadow fine-tuning"
+  },
+  "examples/shira_finetuning": {
+    "zh": "ShiRA 微调",
+    "en": "ShiRA fine-tuning"
+  },
+  "examples/stable_diffusion": {
+    "zh": "Stable Diffusion",
+    "en": "Stable Diffusion"
+  },
+  "examples/supertuning_finetuning": {
+    "zh": "SuperTuning 微调",
+    "en": "SuperTuning fine-tuning"
+  },
+  "examples/token_classification": {
+    "zh": "词元分类",
+    "en": "Token classification"
+  },
+  "examples/unilora_finetuning": {
+    "zh": "UniLoRA 微调",
+    "en": "UniLoRA fine-tuning"
+  },
+  "examples/waveft_finetuning": {
+    "zh": "WaveFT 微调",
+    "en": "WaveFT fine-tuning"
+  },
+  "examples/xlora": {
+    "zh": "X-LoRA",
+    "en": "X-LoRA"
   }
 }
