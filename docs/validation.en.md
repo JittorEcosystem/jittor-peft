@@ -22,7 +22,6 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 **Official suites / Ascend**
 
 - `smoke`: 21 collected, 21 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `c77c81b9bfd0`
-  not applicable: upstream.snapshot.tests.test_config.TestPeftConfig::test_from_json_file_utf8_non_ascii - upstream limits this locale-encoding regression to Windows; the official test skips itself on Linux
 
 <a id="kappatune"></a>
 
