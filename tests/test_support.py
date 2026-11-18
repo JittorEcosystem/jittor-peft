@@ -56,7 +56,9 @@ class TestSupport(unittest.TestCase):
         for name, paths in suites.items():
             self.assertTrue(paths, name)
             for rel in paths:
-                self.assertTrue((root / rel).is_file(), (name, rel))
+                # A suite may select node ids (`file::Class::test`); the
+                # snapshot check applies to the file part.
+                self.assertTrue((root / rel.split("::", 1)[0]).is_file(), (name, rel))
 
     def test_lock_matches_the_compatibility_pin(self):
         lock = load("upstream/lock.json")
