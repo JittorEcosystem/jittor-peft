@@ -36,7 +36,7 @@ Upstream example: [`examples/KappaTune`](https://github.com/huggingface/peft/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -49,7 +49,7 @@ Upstream example: [`examples/adamss_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -62,7 +62,7 @@ Upstream example: [`examples/alora_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -75,7 +75,7 @@ Upstream example: [`examples/arrow_multitask`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -88,7 +88,7 @@ Upstream example: [`examples/astra_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -101,7 +101,7 @@ Upstream example: [`examples/bdlora_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -114,7 +114,7 @@ Upstream example: [`examples/beft_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -127,7 +127,7 @@ Upstream example: [`examples/boft_controlnet`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -140,7 +140,7 @@ Upstream example: [`examples/boft_dreambooth`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -153,7 +153,7 @@ Upstream example: [`examples/cartridge_self_study`](https://github.com/huggingfa
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -166,7 +166,7 @@ Upstream example: [`examples/causal_language_modeling`](https://github.com/huggi
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -179,7 +179,7 @@ Upstream example: [`examples/conditional_generation`](https://github.com/hugging
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -192,7 +192,7 @@ Upstream example: [`examples/corda_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -205,7 +205,7 @@ Upstream example: [`examples/cpt_finetuning`](https://github.com/huggingface/pef
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -218,7 +218,7 @@ Upstream example: [`examples/deft_dreambooth`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -231,7 +231,7 @@ Upstream example: [`examples/deft_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -244,7 +244,7 @@ Upstream example: [`examples/delora_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -257,7 +257,7 @@ Upstream example: [`examples/dna_language_models`](https://github.com/huggingfac
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -270,7 +270,7 @@ Upstream example: [`examples/dora_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -283,7 +283,7 @@ Upstream example: [`examples/ephemeral_gpu_offloading`](https://github.com/huggi
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -296,7 +296,7 @@ Upstream example: [`examples/eva_finetuning`](https://github.com/huggingface/pef
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -309,7 +309,7 @@ Upstream example: [`examples/evaluation`](https://github.com/huggingface/peft/tr
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -322,7 +322,7 @@ Upstream example: [`examples/feature_extraction`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -335,7 +335,7 @@ Upstream example: [`examples/fp4_finetuning`](https://github.com/huggingface/pef
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -348,7 +348,7 @@ Upstream example: [`examples/frod_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -361,7 +361,7 @@ Upstream example: [`examples/glora_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -374,7 +374,7 @@ Upstream example: [`examples/gralora_finetuning`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -387,7 +387,7 @@ Upstream example: [`examples/hira_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -400,7 +400,7 @@ Upstream example: [`examples/hra_dreambooth`](https://github.com/huggingface/pef
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -413,7 +413,7 @@ Upstream example: [`examples/image_classification`](https://github.com/huggingfa
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -426,7 +426,7 @@ Upstream example: [`examples/int8_training`](https://github.com/huggingface/peft
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -439,7 +439,7 @@ Upstream example: [`examples/kasa_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -452,7 +452,7 @@ Upstream example: [`examples/lily_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -465,7 +465,7 @@ Upstream example: [`examples/loftq_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -478,7 +478,7 @@ Upstream example: [`examples/lora_dreambooth`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -491,7 +491,7 @@ Upstream example: [`examples/lora_finetuning_transformer_engine`](https://github
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -504,7 +504,7 @@ Upstream example: [`examples/lora_ga_finetuning`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -517,7 +517,7 @@ Upstream example: [`examples/lorafa_finetune`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -530,7 +530,7 @@ Upstream example: [`examples/mica_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -543,7 +543,7 @@ Upstream example: [`examples/miss_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -556,7 +556,7 @@ Upstream example: [`examples/monteclora_finetuning`](https://github.com/huggingf
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -569,7 +569,7 @@ Upstream example: [`examples/multi_adapter_examples`](https://github.com/hugging
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -582,7 +582,7 @@ Upstream example: [`examples/multilayer_perceptron`](https://github.com/huggingf
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -595,7 +595,7 @@ Upstream example: [`examples/oft_dreambooth`](https://github.com/huggingface/pef
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -608,7 +608,7 @@ Upstream example: [`examples/olora_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -621,7 +621,7 @@ Upstream example: [`examples/orthogonal_subspace_learning`](https://github.com/h
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -634,7 +634,7 @@ Upstream example: [`examples/paca_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -647,7 +647,7 @@ Upstream example: [`examples/peanut_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -660,7 +660,7 @@ Upstream example: [`examples/pissa_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -673,7 +673,7 @@ Upstream example: [`examples/poly`](https://github.com/huggingface/peft/tree/c77
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -686,7 +686,7 @@ Upstream example: [`examples/psoft_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -699,7 +699,7 @@ Upstream example: [`examples/pvera`](https://github.com/huggingface/peft/tree/c7
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -712,7 +712,7 @@ Upstream example: [`examples/qalora_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -725,7 +725,7 @@ Upstream example: [`examples/randlora_finetuning`](https://github.com/huggingfac
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -738,7 +738,7 @@ Upstream example: [`examples/road_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -751,7 +751,7 @@ Upstream example: [`examples/semantic_segmentation`](https://github.com/huggingf
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -764,7 +764,7 @@ Upstream example: [`examples/sequence_classification`](https://github.com/huggin
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -777,7 +777,7 @@ Upstream example: [`examples/sft`](https://github.com/huggingface/peft/tree/c77c
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -790,7 +790,7 @@ Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -803,7 +803,7 @@ Upstream example: [`examples/shira_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -816,7 +816,7 @@ Upstream example: [`examples/stable_diffusion`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -829,7 +829,7 @@ Upstream example: [`examples/supertuning_finetuning`](https://github.com/hugging
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -842,7 +842,7 @@ Upstream example: [`examples/token_classification`](https://github.com/huggingfa
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -855,7 +855,7 @@ Upstream example: [`examples/unilora_finetuning`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -868,7 +868,7 @@ Upstream example: [`examples/waveft_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -881,6 +881,6 @@ Upstream example: [`examples/xlora`](https://github.com/huggingface/peft/tree/c7
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: importing peft 0.21.3 goes through transformers -> torchao, where torchao/kernel/bsr_triton_ops.py runs from torch.sparse._triton_ops_meta import get_meta, minimize, update; jittor-compat does not provide that module (ModuleNotFoundError), reproduced with both transformers 4.56.2 and 5.9.0. Tracked in Jittor/jittor#18193. |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
