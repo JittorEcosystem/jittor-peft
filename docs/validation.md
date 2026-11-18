@@ -27,10 +27,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="adamss-finetuning"></a>
 
@@ -40,10 +40,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="alora-finetuning"></a>
 
@@ -53,10 +53,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="arrow-multitask"></a>
 
@@ -66,10 +66,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="astra-finetuning"></a>
 
@@ -79,10 +79,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="bdlora-finetuning"></a>
 
@@ -92,10 +92,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="beft-finetuning"></a>
 
@@ -105,10 +105,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="boft-controlnet"></a>
 
@@ -118,10 +118,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="boft-dreambooth"></a>
 
@@ -131,10 +131,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="cartridge-self-study"></a>
 
@@ -144,10 +144,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="causal-language-modeling"></a>
 
@@ -157,10 +157,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="conditional-generation"></a>
 
@@ -170,10 +170,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="corda-finetuning"></a>
 
@@ -183,10 +183,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="cpt-finetuning"></a>
 
@@ -196,10 +196,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="deft-dreambooth"></a>
 
@@ -209,10 +209,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="deft-finetuning"></a>
 
@@ -222,10 +222,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="delora-finetuning"></a>
 
@@ -235,10 +235,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="dna-language-models"></a>
 
@@ -248,10 +248,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="dora-finetuning"></a>
 
@@ -261,10 +261,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="ephemeral-gpu-offloading"></a>
 
@@ -274,10 +274,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="eva-finetuning"></a>
 
@@ -287,10 +287,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="evaluation"></a>
 
@@ -300,10 +300,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="feature-extraction"></a>
 
@@ -313,10 +313,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="fp4-finetuning"></a>
 
@@ -326,10 +326,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="frod-finetuning"></a>
 
@@ -339,10 +339,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="glora-finetuning"></a>
 
@@ -352,10 +352,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="gralora-finetuning"></a>
 
@@ -365,10 +365,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="hira-finetuning"></a>
 
@@ -378,10 +378,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="hra-dreambooth"></a>
 
@@ -391,10 +391,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="image-classification"></a>
 
@@ -404,10 +404,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="int8-training"></a>
 
@@ -417,10 +417,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="kasa-finetuning"></a>
 
@@ -430,10 +430,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="lily-finetuning"></a>
 
@@ -443,10 +443,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="loftq-finetuning"></a>
 
@@ -456,10 +456,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="lora-dreambooth"></a>
 
@@ -469,10 +469,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="lora-finetuning-transformer-engine"></a>
 
@@ -482,10 +482,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="lora-ga-finetuning"></a>
 
@@ -495,10 +495,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="lorafa-finetune"></a>
 
@@ -508,10 +508,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="mica-finetuning"></a>
 
@@ -521,10 +521,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="miss-finetuning"></a>
 
@@ -534,10 +534,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="monteclora-finetuning"></a>
 
@@ -547,10 +547,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="multi-adapter-examples"></a>
 
@@ -560,10 +560,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="multilayer-perceptron"></a>
 
@@ -573,10 +573,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="oft-dreambooth"></a>
 
@@ -586,10 +586,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="olora-finetuning"></a>
 
@@ -599,10 +599,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="orthogonal-subspace-learning"></a>
 
@@ -612,10 +612,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="paca-finetuning"></a>
 
@@ -625,10 +625,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="peanut-finetuning"></a>
 
@@ -638,10 +638,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="pissa-finetuning"></a>
 
@@ -651,10 +651,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="poly"></a>
 
@@ -664,10 +664,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="psoft-finetuning"></a>
 
@@ -677,10 +677,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="pvera"></a>
 
@@ -690,10 +690,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="qalora-finetuning"></a>
 
@@ -703,10 +703,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="randlora-finetuning"></a>
 
@@ -716,10 +716,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="road-finetuning"></a>
 
@@ -729,10 +729,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="semantic-segmentation"></a>
 
@@ -742,10 +742,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="sequence-classification"></a>
 
@@ -755,10 +755,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="sft"></a>
 
@@ -768,10 +768,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="shadow-finetuning"></a>
 
@@ -781,10 +781,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="shira-finetuning"></a>
 
@@ -794,10 +794,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="stable-diffusion"></a>
 
@@ -807,10 +807,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="supertuning-finetuning"></a>
 
@@ -820,10 +820,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="token-classification"></a>
 
@@ -833,10 +833,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="unilora-finetuning"></a>
 
@@ -846,10 +846,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="waveft-finetuning"></a>
 
@@ -859,10 +859,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 
 <a id="xlora"></a>
 
@@ -872,7 +872,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
+| NVIDIA / CUDA | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败 |
