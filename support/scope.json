@@ -10,5 +10,60 @@
     "modifying the upstream checkout",
     "device support claims without a recorded run",
     "ROCm"
-  ]
+  ],
+  "cases": [
+    {
+      "id": "tuners",
+      "title": {
+        "zh": "LoRA / IA3 等 tuner",
+        "en": "LoRA and the other tuners"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "transformers-integration",
+      "title": {
+        "zh": "与 transformers 的集成",
+        "en": "Integration with transformers"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    }
+  ],
+  "upstream_features": []
 }
