@@ -22,5 +22,11 @@
     "sequence-classification": [
       "tests/test_seq_classifier.py"
     ]
+  },
+  "not_applicable": {
+    "test_from_json_file_utf8_non_ascii": {
+      "zh": "上游把该 locale-encoding 回归限定在 Windows；Linux 上由官方测试自身 skip",
+      "en": "upstream limits this locale-encoding regression to Windows; the official test skips itself on Linux"
+    }
   }
 }

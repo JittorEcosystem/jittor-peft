@@ -17,11 +17,12 @@
 | CPU | 未验证 |
 | NVIDIA / CUDA | 未验证 |
 | AMD / ROCm | 未验证 |
-| Ascend | 部分验证 |
+| Ascend | 已验证 |
 
 **官方套件 / Ascend**
 
-- `smoke`：采集 22、通过 21、失败 0、跳过 1；硬件 Ascend 910B3 (probe)；commit `c77c81b9bfd0`
+- `smoke`：采集 21、通过 21、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `c77c81b9bfd0`
+  不适用：upstream.snapshot.tests.test_config.TestPeftConfig::test_from_json_file_utf8_non_ascii — 上游把该 locale-encoding 回归限定在 Windows；Linux 上由官方测试自身 skip
 
 <a id="kappatune"></a>
 
