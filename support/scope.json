@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "peft through Jittor and jittor-compat",
+  "in_scope": [
+    "the pinned peft checkout (c77c81b9bfd0947e855a81303129a7202842877a)",
+    "LoRA and QLoRA gate every fine-tune: adapter injection into nn.Linear, state-dict round trips and the transformers integration",
+    "the declared support boundary and validation state"
+  ],
+  "out_of_scope": [
+    "modifying the upstream checkout",
+    "device support claims without a recorded run",
+    "ROCm"
+  ]
+}
