@@ -17,7 +17,12 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | CPU | Unverified |
 | NVIDIA / CUDA | Unverified |
 | AMD / ROCm | Unverified |
-| Ascend | Unverified |
+| Ascend | Partially verified |
+
+**Official suites / Ascend**
+
+- `smoke`: 22 collected, 21 passed, 0 failed, 1 skipped; hardware Ascend 910B3; commit `c77c81b9bfd0`
+  runtime: `2.0.2 wheel + Wishart + Sampler/Dataset generics + nn.utils.fusion; torch API reported as 2.11.0; peft installed from the pinned commit` (the pinned 2.0.2 build plus the listed compatibility fixes)
 
 <a id="kappatune"></a>
 
@@ -27,10 +32,10 @@ Upstream example: [`examples/KappaTune`](https://github.com/huggingface/peft/tre
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="adamss-finetuning"></a>
 
@@ -40,10 +45,10 @@ Upstream example: [`examples/adamss_finetuning`](https://github.com/huggingface/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="alora-finetuning"></a>
 
@@ -53,10 +58,10 @@ Upstream example: [`examples/alora_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="arrow-multitask"></a>
 
@@ -66,10 +71,10 @@ Upstream example: [`examples/arrow_multitask`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="astra-finetuning"></a>
 
@@ -79,10 +84,10 @@ Upstream example: [`examples/astra_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="bdlora-finetuning"></a>
 
@@ -92,10 +97,10 @@ Upstream example: [`examples/bdlora_finetuning`](https://github.com/huggingface/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="beft-finetuning"></a>
 
@@ -105,10 +110,10 @@ Upstream example: [`examples/beft_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="boft-controlnet"></a>
 
@@ -118,10 +123,10 @@ Upstream example: [`examples/boft_controlnet`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="boft-dreambooth"></a>
 
@@ -131,10 +136,10 @@ Upstream example: [`examples/boft_dreambooth`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="cartridge-self-study"></a>
 
@@ -144,10 +149,10 @@ Upstream example: [`examples/cartridge_self_study`](https://github.com/huggingfa
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="causal-language-modeling"></a>
 
@@ -157,10 +162,10 @@ Upstream example: [`examples/causal_language_modeling`](https://github.com/huggi
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="conditional-generation"></a>
 
@@ -170,10 +175,10 @@ Upstream example: [`examples/conditional_generation`](https://github.com/hugging
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="corda-finetuning"></a>
 
@@ -183,10 +188,10 @@ Upstream example: [`examples/corda_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="cpt-finetuning"></a>
 
@@ -196,10 +201,10 @@ Upstream example: [`examples/cpt_finetuning`](https://github.com/huggingface/pef
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="deft-dreambooth"></a>
 
@@ -209,10 +214,10 @@ Upstream example: [`examples/deft_dreambooth`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="deft-finetuning"></a>
 
@@ -222,10 +227,10 @@ Upstream example: [`examples/deft_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="delora-finetuning"></a>
 
@@ -235,10 +240,10 @@ Upstream example: [`examples/delora_finetuning`](https://github.com/huggingface/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="dna-language-models"></a>
 
@@ -248,10 +253,10 @@ Upstream example: [`examples/dna_language_models`](https://github.com/huggingfac
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="dora-finetuning"></a>
 
@@ -261,10 +266,10 @@ Upstream example: [`examples/dora_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="ephemeral-gpu-offloading"></a>
 
@@ -274,10 +279,10 @@ Upstream example: [`examples/ephemeral_gpu_offloading`](https://github.com/huggi
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="eva-finetuning"></a>
 
@@ -287,10 +292,10 @@ Upstream example: [`examples/eva_finetuning`](https://github.com/huggingface/pef
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="evaluation"></a>
 
@@ -300,10 +305,10 @@ Upstream example: [`examples/evaluation`](https://github.com/huggingface/peft/tr
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="feature-extraction"></a>
 
@@ -313,10 +318,10 @@ Upstream example: [`examples/feature_extraction`](https://github.com/huggingface
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="fp4-finetuning"></a>
 
@@ -326,10 +331,10 @@ Upstream example: [`examples/fp4_finetuning`](https://github.com/huggingface/pef
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="frod-finetuning"></a>
 
@@ -339,10 +344,10 @@ Upstream example: [`examples/frod_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="glora-finetuning"></a>
 
@@ -352,10 +357,10 @@ Upstream example: [`examples/glora_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="gralora-finetuning"></a>
 
@@ -365,10 +370,10 @@ Upstream example: [`examples/gralora_finetuning`](https://github.com/huggingface
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="hira-finetuning"></a>
 
@@ -378,10 +383,10 @@ Upstream example: [`examples/hira_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="hra-dreambooth"></a>
 
@@ -391,10 +396,10 @@ Upstream example: [`examples/hra_dreambooth`](https://github.com/huggingface/pef
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="image-classification"></a>
 
@@ -404,10 +409,10 @@ Upstream example: [`examples/image_classification`](https://github.com/huggingfa
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="int8-training"></a>
 
@@ -417,10 +422,10 @@ Upstream example: [`examples/int8_training`](https://github.com/huggingface/peft
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="kasa-finetuning"></a>
 
@@ -430,10 +435,10 @@ Upstream example: [`examples/kasa_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="lily-finetuning"></a>
 
@@ -443,10 +448,10 @@ Upstream example: [`examples/lily_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="loftq-finetuning"></a>
 
@@ -456,10 +461,10 @@ Upstream example: [`examples/loftq_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="lora-dreambooth"></a>
 
@@ -469,10 +474,10 @@ Upstream example: [`examples/lora_dreambooth`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="lora-finetuning-transformer-engine"></a>
 
@@ -482,10 +487,10 @@ Upstream example: [`examples/lora_finetuning_transformer_engine`](https://github
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="lora-ga-finetuning"></a>
 
@@ -495,10 +500,10 @@ Upstream example: [`examples/lora_ga_finetuning`](https://github.com/huggingface
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="lorafa-finetune"></a>
 
@@ -508,10 +513,10 @@ Upstream example: [`examples/lorafa_finetune`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="mica-finetuning"></a>
 
@@ -521,10 +526,10 @@ Upstream example: [`examples/mica_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="miss-finetuning"></a>
 
@@ -534,10 +539,10 @@ Upstream example: [`examples/miss_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="monteclora-finetuning"></a>
 
@@ -547,10 +552,10 @@ Upstream example: [`examples/monteclora_finetuning`](https://github.com/huggingf
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="multi-adapter-examples"></a>
 
@@ -560,10 +565,10 @@ Upstream example: [`examples/multi_adapter_examples`](https://github.com/hugging
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="multilayer-perceptron"></a>
 
@@ -573,10 +578,10 @@ Upstream example: [`examples/multilayer_perceptron`](https://github.com/huggingf
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="oft-dreambooth"></a>
 
@@ -586,10 +591,10 @@ Upstream example: [`examples/oft_dreambooth`](https://github.com/huggingface/pef
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="olora-finetuning"></a>
 
@@ -599,10 +604,10 @@ Upstream example: [`examples/olora_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="orthogonal-subspace-learning"></a>
 
@@ -612,10 +617,10 @@ Upstream example: [`examples/orthogonal_subspace_learning`](https://github.com/h
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="paca-finetuning"></a>
 
@@ -625,10 +630,10 @@ Upstream example: [`examples/paca_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="peanut-finetuning"></a>
 
@@ -638,10 +643,10 @@ Upstream example: [`examples/peanut_finetuning`](https://github.com/huggingface/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="pissa-finetuning"></a>
 
@@ -651,10 +656,10 @@ Upstream example: [`examples/pissa_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="poly"></a>
 
@@ -664,10 +669,10 @@ Upstream example: [`examples/poly`](https://github.com/huggingface/peft/tree/c77
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="psoft-finetuning"></a>
 
@@ -677,10 +682,10 @@ Upstream example: [`examples/psoft_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="pvera"></a>
 
@@ -690,10 +695,10 @@ Upstream example: [`examples/pvera`](https://github.com/huggingface/peft/tree/c7
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="qalora-finetuning"></a>
 
@@ -703,10 +708,10 @@ Upstream example: [`examples/qalora_finetuning`](https://github.com/huggingface/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="randlora-finetuning"></a>
 
@@ -716,10 +721,10 @@ Upstream example: [`examples/randlora_finetuning`](https://github.com/huggingfac
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="road-finetuning"></a>
 
@@ -729,10 +734,10 @@ Upstream example: [`examples/road_finetuning`](https://github.com/huggingface/pe
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="semantic-segmentation"></a>
 
@@ -742,10 +747,10 @@ Upstream example: [`examples/semantic_segmentation`](https://github.com/huggingf
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="sequence-classification"></a>
 
@@ -755,10 +760,10 @@ Upstream example: [`examples/sequence_classification`](https://github.com/huggin
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="sft"></a>
 
@@ -768,10 +773,10 @@ Upstream example: [`examples/sft`](https://github.com/huggingface/peft/tree/c77c
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="shadow-finetuning"></a>
 
@@ -781,10 +786,10 @@ Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="shira-finetuning"></a>
 
@@ -794,10 +799,10 @@ Upstream example: [`examples/shira_finetuning`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="stable-diffusion"></a>
 
@@ -807,10 +812,10 @@ Upstream example: [`examples/stable_diffusion`](https://github.com/huggingface/p
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="supertuning-finetuning"></a>
 
@@ -820,10 +825,10 @@ Upstream example: [`examples/supertuning_finetuning`](https://github.com/hugging
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="token-classification"></a>
 
@@ -833,10 +838,10 @@ Upstream example: [`examples/token_classification`](https://github.com/huggingfa
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="unilora-finetuning"></a>
 
@@ -846,10 +851,10 @@ Upstream example: [`examples/unilora_finetuning`](https://github.com/huggingface
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="waveft-finetuning"></a>
 
@@ -859,10 +864,10 @@ Upstream example: [`examples/waveft_finetuning`](https://github.com/huggingface/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |
 
 <a id="xlora"></a>
 
@@ -872,7 +877,7 @@ Upstream example: [`examples/xlora`](https://github.com/huggingface/peft/tree/c7
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
-| NVIDIA / CUDA | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails |
+| Ascend | Unverified | All configurations unverified |

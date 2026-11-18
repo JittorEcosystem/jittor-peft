@@ -23,18 +23,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -44,11 +36,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -62,18 +50,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -83,11 +63,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -101,18 +77,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -122,11 +90,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -140,18 +104,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -161,11 +117,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -179,18 +131,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -200,11 +144,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -218,18 +158,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -239,11 +171,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -257,18 +185,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -278,11 +198,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -296,18 +212,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -317,11 +225,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -335,18 +239,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -356,11 +252,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -374,18 +266,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -395,11 +279,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -413,18 +293,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -434,11 +306,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -452,18 +320,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -473,11 +333,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -491,18 +347,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -512,11 +360,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -530,18 +374,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -551,11 +387,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -569,18 +401,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -590,11 +414,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -608,18 +428,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -629,11 +441,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -647,18 +455,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -668,11 +468,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -686,18 +482,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -707,11 +495,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -725,18 +509,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -746,11 +522,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -764,18 +536,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -785,11 +549,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -803,18 +563,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -824,11 +576,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -842,18 +590,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -863,11 +603,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -881,18 +617,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -902,11 +630,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -920,18 +644,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -941,11 +657,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -959,18 +671,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -980,11 +684,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -998,18 +698,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1019,11 +711,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1037,18 +725,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1058,11 +738,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1076,18 +752,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1097,11 +765,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1115,18 +779,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1136,11 +792,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1154,18 +806,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1175,11 +819,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1193,18 +833,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1214,11 +846,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1232,18 +860,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1253,11 +873,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1271,18 +887,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1292,11 +900,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1310,18 +914,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1331,11 +927,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1349,18 +941,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1370,11 +954,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1388,18 +968,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1409,11 +981,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1427,18 +995,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1448,11 +1008,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1466,18 +1022,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1487,11 +1035,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1505,18 +1049,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1526,11 +1062,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1544,18 +1076,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1565,11 +1089,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1583,18 +1103,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1604,11 +1116,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1622,18 +1130,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1643,11 +1143,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1661,18 +1157,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1682,11 +1170,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1700,18 +1184,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1721,11 +1197,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1739,18 +1211,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1760,11 +1224,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1778,18 +1238,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1799,11 +1251,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1817,18 +1265,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1838,11 +1278,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1856,18 +1292,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1877,11 +1305,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1895,18 +1319,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1916,11 +1332,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1934,18 +1346,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1955,11 +1359,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -1973,18 +1373,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -1994,11 +1386,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2012,18 +1400,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2033,11 +1413,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2051,18 +1427,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2072,11 +1440,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2090,18 +1454,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2111,11 +1467,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2129,18 +1481,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2150,11 +1494,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2168,18 +1508,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2189,11 +1521,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2207,18 +1535,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2228,11 +1548,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2246,18 +1562,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2267,11 +1575,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2285,18 +1589,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2306,11 +1602,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2324,18 +1616,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2345,11 +1629,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2363,18 +1643,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2384,11 +1656,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2402,18 +1670,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2423,11 +1683,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2441,18 +1697,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2462,11 +1710,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2480,18 +1724,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2501,11 +1737,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2519,18 +1751,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2540,11 +1764,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -2558,18 +1778,10 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         },
         "rocm": {
           "status": "not_applicable",
@@ -2579,11 +1791,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "peft v0.21.3 在导入时加载 `torch.distributions.wishart.Wishart`（MonteCLoRA），compat 尚未实现该分布，`import peft` 即失败",
-            "en": "peft v0.21.3 imports torch.distributions.wishart.Wishart (MonteCLoRA) at module scope; the compat layer does not implement that distribution, so `import peft` fails"
-          }
+          "status": "unverified"
         }
       }
     }

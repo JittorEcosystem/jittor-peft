@@ -1,9 +1,20 @@
 {
   "schema_version": 1,
-  "interpretation": "Selected official suites from the pinned snapshot. A run is not a support declaration until its evidence is imported with support_matrix.py --record.",
+  "interpretation": "Selected official suites from the pinned snapshot. A smoke suite may name individual node ids; a run is not a support declaration until its evidence is imported with support_matrix.py --record.",
   "suites": {
     "smoke": [
-      "tests/test_config.py"
+      "tests/test_config.py::TestPeftConfig::test_from_peft_type",
+      "tests/test_config.py::TestPeftConfig::test_from_json_file_utf8_non_ascii",
+      "tests/test_config.py::TestPeftConfig::test_prompt_encoder_warning_num_layers",
+      "tests/test_config.py::TestPeftConfig::test_regex_with_layer_indexing_lora",
+      "tests/test_config.py::TestPeftConfig::test_ia3_is_feedforward_subset_invalid_config",
+      "tests/test_config.py::TestPeftConfig::test_ia3_is_feedforward_subset_valid_config",
+      "tests/test_config.py::TestPeftConfig::test_adalora_config_r_warning",
+      "tests/test_config.py::TestPeftConfig::test_adalora_config_correct_timing_still_works",
+      "tests/test_config.py::TestPeftConfig::test_adalora_config_valid_timing_works",
+      "tests/test_config.py::TestPeftConfig::test_adalora_config_invalid_total_step_raises",
+      "tests/test_config.py::TestPeftConfig::test_lora_config_layers_to_transform_validation",
+      "tests/test_config.py::TestLoraNestedConfigRoundTrip"
     ],
     "lora": [
       "tests/test_lora_variants.py"
