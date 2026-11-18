@@ -7,5 +7,6 @@ Unit tests first, then the common core tasks. A state is the declared support bo
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
 | [Unit tests](testing.md) | Verified | Unverified | Unverified | Unverified |
-| [LoRA and the other tuners](../examples/tuners.py) | Unverified | Unverified | Not applicable | Unverified |
-| [Integration with transformers](../examples/transformers-integration.py) | Unverified | Unverified | Not applicable | Unverified |
+| [Causal-LM LoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | Unverified | Unverified | Not applicable | Unverified |
+| [Sequence-classification fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification) | Unverified | Unverified | Not applicable | Unverified |
+| [Image-classification fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/image_classification) | Unverified | Unverified | Not applicable | Unverified |

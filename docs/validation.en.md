@@ -10,7 +10,7 @@ Rendered from the same scope and evidence as the support table; every task has a
 
 ## Unit tests
 
-Recorded host: 8 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, example parsing and packaging only; no device acceptance.
+Recorded host: 7 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream example inventory and packaging only; no device acceptance.
 
 | Device | Result |
 | --- | --- |
@@ -19,11 +19,13 @@ Recorded host: 8 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the
 | AMD / ROCm | Unverified |
 | Ascend | Unverified |
 
-<a id="tuners"></a>
+<a id="causal-language-modeling"></a>
 
-## LoRA and the other tuners
+## Causal-LM LoRA fine-tuning
 
-Example: [`examples/tuners.py`](../examples/tuners.py)
+Upstream example: [`examples/causal_language_modeling`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling)
+
+Entry: `peft_lora_clm_accelerate_ds_zero3_offload.py`
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
@@ -32,11 +34,28 @@ Example: [`examples/tuners.py`](../examples/tuners.py)
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
-<a id="transformers-integration"></a>
+<a id="sequence-classification"></a>
 
-## Integration with transformers
+## Sequence-classification fine-tuning
 
-Example: [`examples/transformers-integration.py`](../examples/transformers-integration.py)
+Upstream example: [`examples/sequence_classification`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification)
+
+Entry: `LoRA.ipynb`
+
+| Device | Result | Uncovered |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Unverified | All configurations unverified |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+<a id="image-classification"></a>
+
+## Image-classification fine-tuning
+
+Upstream example: [`examples/image_classification`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/image_classification)
+
+Entry: `image_classification_peft_lora.ipynb`
 
 | Device | Result | Uncovered |
 | --- | --- | --- |

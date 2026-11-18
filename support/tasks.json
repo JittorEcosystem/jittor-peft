@@ -1,10 +1,14 @@
 {
-  "examples/tuners.py": {
-    "zh": "LoRA / IA3 等 tuner",
-    "en": "LoRA and the other tuners"
+  "examples/causal_language_modeling": {
+    "zh": "因果语言模型 LoRA 微调",
+    "en": "Causal-LM LoRA fine-tuning"
   },
-  "examples/transformers-integration.py": {
-    "zh": "与 transformers 的集成",
-    "en": "Integration with transformers"
+  "examples/sequence_classification": {
+    "zh": "序列分类微调",
+    "en": "Sequence-classification fine-tuning"
+  },
+  "examples/image_classification": {
+    "zh": "图像分类微调",
+    "en": "Image-classification fine-tuning"
   }
 }

@@ -4,19 +4,21 @@
   "in_scope": [
     "the pinned peft checkout (c77c81b9bfd0947e855a81303129a7202842877a)",
     "LoRA and QLoRA gate every fine-tune: adapter injection into nn.Linear, state-dict round trips and the transformers integration",
+    "the official upstream examples at that commit",
     "the declared support boundary and validation state"
   ],
   "out_of_scope": [
-    "modifying the upstream checkout",
+    "modifying or copying the upstream checkout",
     "device support claims without a recorded run",
     "ROCm"
   ],
   "cases": [
     {
-      "id": "tuners",
+      "id": "causal-language-modeling",
+      "example": "examples/causal_language_modeling",
       "title": {
-        "zh": "LoRA / IA3 等 tuner",
-        "en": "LoRA and the other tuners"
+        "zh": "因果语言模型 LoRA 微调",
+        "en": "Causal-LM LoRA fine-tuning"
       },
       "official_paths": [],
       "backends": {
@@ -36,13 +38,15 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "entry": "peft_lora_clm_accelerate_ds_zero3_offload.py"
     },
     {
-      "id": "transformers-integration",
+      "id": "sequence-classification",
+      "example": "examples/sequence_classification",
       "title": {
-        "zh": "与 transformers 的集成",
-        "en": "Integration with transformers"
+        "zh": "序列分类微调",
+        "en": "Sequence-classification fine-tuning"
       },
       "official_paths": [],
       "backends": {
@@ -62,7 +66,36 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "entry": "LoRA.ipynb"
+    },
+    {
+      "id": "image-classification",
+      "example": "examples/image_classification",
+      "title": {
+        "zh": "图像分类微调",
+        "en": "Image-classification fine-tuning"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "entry": "image_classification_peft_lora.ipynb"
     }
   ],
   "upstream_features": []

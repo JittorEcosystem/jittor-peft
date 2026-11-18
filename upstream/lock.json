@@ -5,5 +5,10 @@
   "version": "v0.21.3",
   "commit": "c77c81b9bfd0947e855a81303129a7202842877a",
   "snapshot": false,
-  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+  "examples": {
+    "examples/causal_language_modeling": "dir",
+    "examples/sequence_classification": "dir",
+    "examples/image_classification": "dir"
+  },
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
 }

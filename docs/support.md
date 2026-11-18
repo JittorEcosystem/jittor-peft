@@ -7,5 +7,6 @@
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
 | [单测](testing.md) | 已验证 | 未验证 | 未验证 | 未验证 |
-| [LoRA / IA3 等 tuner](../examples/tuners.py) | 未验证 | 未验证 | 不适用 | 未验证 |
-| [与 transformers 的集成](../examples/transformers-integration.py) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [因果语言模型 LoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [序列分类微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification) | 未验证 | 未验证 | 不适用 | 未验证 |
+| [图像分类微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/image_classification) | 未验证 | 未验证 | 不适用 | 未验证 |
