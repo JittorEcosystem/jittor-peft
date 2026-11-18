@@ -6,70 +6,70 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [Unit tests](testing.md) | Unverified | Unverified | Unverified | Unverified |
-| [KappaTune example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/KappaTune) | Blocked | Blocked | Not applicable | Blocked |
-| [AdaMSS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/adamss_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [ALoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/alora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Arrow multitask](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/arrow_multitask) | Blocked | Blocked | Not applicable | Blocked |
-| [ASTRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/astra_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [bdlora fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/bdlora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [BeFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/beft_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [BOFT ControlNet example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet) | Blocked | Blocked | Not applicable | Blocked |
-| [BOFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_dreambooth) | Blocked | Blocked | Not applicable | Blocked |
-| [Cartridge self-study](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cartridge_self_study) | Blocked | Blocked | Not applicable | Blocked |
-| [Causal language modeling](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | Blocked | Blocked | Not applicable | Blocked |
-| [Conditional generation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/conditional_generation) | Blocked | Blocked | Not applicable | Blocked |
-| [CorDA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [CPT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cpt_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [DEFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_dreambooth) | Blocked | Blocked | Not applicable | Blocked |
-| [DEFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [DeLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [DNA language models](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dna_language_models) | Blocked | Blocked | Not applicable | Blocked |
-| [DoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Ephemeral GPU offloading example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/ephemeral_gpu_offloading) | Blocked | Blocked | Not applicable | Blocked |
-| [EVA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/eva_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Evaluation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation) | Blocked | Blocked | Not applicable | Blocked |
-| [Feature extraction](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction) | Blocked | Blocked | Not applicable | Blocked |
-| [fp4 fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/fp4_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [FROD fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [GLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [GraLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [HiRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [HRA DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth) | Blocked | Blocked | Not applicable | Blocked |
-| [Image classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/image_classification) | Blocked | Blocked | Not applicable | Blocked |
-| [int8 training](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/int8_training) | Blocked | Blocked | Not applicable | Blocked |
-| [KaSA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/kasa_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Lily fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lily_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [LoftQ fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/loftq_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [LoRA DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_dreambooth) | Blocked | Blocked | Not applicable | Blocked |
-| [LoRA finetuning transformer engine example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_finetuning_transformer_engine) | Blocked | Blocked | Not applicable | Blocked |
-| [LoRA GA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_ga_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [LoRA-FA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lorafa_finetune) | Blocked | Blocked | Not applicable | Blocked |
-| [MICA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/mica_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [MISS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/miss_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [MonteCLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Multiple adapters](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multi_adapter_examples) | Blocked | Blocked | Not applicable | Blocked |
-| [Multilayer perceptron](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron) | Blocked | Blocked | Not applicable | Blocked |
-| [OFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/oft_dreambooth) | Blocked | Blocked | Not applicable | Blocked |
-| [OLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/olora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [orthogonal subspace learning example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/orthogonal_subspace_learning) | Blocked | Blocked | Not applicable | Blocked |
-| [PaCA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/paca_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [PEANUT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [PiSSA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pissa_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Poly](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/poly) | Blocked | Blocked | Not applicable | Blocked |
-| [PSoft fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/psoft_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [PVERA example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pvera) | Blocked | Blocked | Not applicable | Blocked |
-| [QALoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/qalora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [RandLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [RoAd fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Semantic segmentation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/semantic_segmentation) | Blocked | Blocked | Not applicable | Blocked |
-| [Sequence classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification) | Blocked | Blocked | Not applicable | Blocked |
-| [SFT](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft) | Blocked | Blocked | Not applicable | Blocked |
-| [Shadow fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shadow_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [ShiRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shira_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Stable Diffusion](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/stable_diffusion) | Blocked | Blocked | Not applicable | Blocked |
-| [SuperTuning fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [Token classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/token_classification) | Blocked | Blocked | Not applicable | Blocked |
-| [UniLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/unilora_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [WaveFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/waveft_finetuning) | Blocked | Blocked | Not applicable | Blocked |
-| [X-LoRA](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/xlora) | Blocked | Blocked | Not applicable | Blocked |
+| [Unit tests](testing.md) | Unverified | Unverified | Unverified | Partially verified |
+| [KappaTune example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/KappaTune) | Unverified | Unverified | Not applicable | Unverified |
+| [AdaMSS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/adamss_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [ALoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/alora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Arrow multitask](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/arrow_multitask) | Unverified | Unverified | Not applicable | Unverified |
+| [ASTRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/astra_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [bdlora fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/bdlora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [BeFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/beft_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [BOFT ControlNet example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet) | Unverified | Unverified | Not applicable | Unverified |
+| [BOFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_dreambooth) | Unverified | Unverified | Not applicable | Unverified |
+| [Cartridge self-study](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cartridge_self_study) | Unverified | Unverified | Not applicable | Unverified |
+| [Causal language modeling](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | Unverified | Unverified | Not applicable | Unverified |
+| [Conditional generation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/conditional_generation) | Unverified | Unverified | Not applicable | Unverified |
+| [CorDA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [CPT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cpt_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [DEFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_dreambooth) | Unverified | Unverified | Not applicable | Unverified |
+| [DEFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [DeLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [DNA language models](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dna_language_models) | Unverified | Unverified | Not applicable | Unverified |
+| [DoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Ephemeral GPU offloading example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/ephemeral_gpu_offloading) | Unverified | Unverified | Not applicable | Unverified |
+| [EVA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/eva_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Evaluation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation) | Unverified | Unverified | Not applicable | Unverified |
+| [Feature extraction](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction) | Unverified | Unverified | Not applicable | Unverified |
+| [fp4 fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/fp4_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [FROD fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [GLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [GraLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [HiRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [HRA DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth) | Unverified | Unverified | Not applicable | Unverified |
+| [Image classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/image_classification) | Unverified | Unverified | Not applicable | Unverified |
+| [int8 training](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/int8_training) | Unverified | Unverified | Not applicable | Unverified |
+| [KaSA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/kasa_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Lily fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lily_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [LoftQ fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/loftq_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [LoRA DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_dreambooth) | Unverified | Unverified | Not applicable | Unverified |
+| [LoRA finetuning transformer engine example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_finetuning_transformer_engine) | Unverified | Unverified | Not applicable | Unverified |
+| [LoRA GA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_ga_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [LoRA-FA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lorafa_finetune) | Unverified | Unverified | Not applicable | Unverified |
+| [MICA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/mica_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [MISS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/miss_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [MonteCLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Multiple adapters](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multi_adapter_examples) | Unverified | Unverified | Not applicable | Unverified |
+| [Multilayer perceptron](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron) | Unverified | Unverified | Not applicable | Unverified |
+| [OFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/oft_dreambooth) | Unverified | Unverified | Not applicable | Unverified |
+| [OLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/olora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [orthogonal subspace learning example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/orthogonal_subspace_learning) | Unverified | Unverified | Not applicable | Unverified |
+| [PaCA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/paca_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [PEANUT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [PiSSA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pissa_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Poly](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/poly) | Unverified | Unverified | Not applicable | Unverified |
+| [PSoft fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/psoft_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [PVERA example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pvera) | Unverified | Unverified | Not applicable | Unverified |
+| [QALoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/qalora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [RandLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [RoAd fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Semantic segmentation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/semantic_segmentation) | Unverified | Unverified | Not applicable | Unverified |
+| [Sequence classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification) | Unverified | Unverified | Not applicable | Unverified |
+| [SFT](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft) | Unverified | Unverified | Not applicable | Unverified |
+| [Shadow fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shadow_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [ShiRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shira_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Stable Diffusion](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/stable_diffusion) | Unverified | Unverified | Not applicable | Unverified |
+| [SuperTuning fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [Token classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/token_classification) | Unverified | Unverified | Not applicable | Unverified |
+| [UniLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/unilora_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [WaveFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/waveft_finetuning) | Unverified | Unverified | Not applicable | Unverified |
+| [X-LoRA](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/xlora) | Unverified | Unverified | Not applicable | Unverified |
