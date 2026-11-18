@@ -21,8 +21,7 @@
 
 **官方套件 / Ascend**
 
-- `smoke`：采集 22、通过 21、失败 0、跳过 1；硬件 Ascend 910B3；commit `c77c81b9bfd0`
-  运行时：`2.0.2 wheel + Wishart + Sampler/Dataset generics + nn.utils.fusion; torch API reported as 2.11.0; peft installed from the pinned commit`（固定的 2.0.2 构建加上所列提交的兼容修复）
+- `smoke`：采集 22、通过 21、失败 0、跳过 1；硬件 Ascend 910B3 (probe)；commit `c77c81b9bfd0`
 
 <a id="kappatune"></a>
 

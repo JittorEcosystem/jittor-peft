@@ -12,6 +12,11 @@
       "backend": "jittor",
       "device": "ascend",
       "hardware": "Ascend 910B3",
+      "hardware_source": "probe",
+      "hardware_probe": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.5.1                   Version: 25.5.1                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 0     910B3               | OK            | 97.7        37                0    / 0             |\n| 0                         | 0000:C1:00.0  | 0           0    / 0          3465 / 65536         |\n+===========================+===============+====================================================+\n| 1     910B3               | OK            | 88.9        35                0    / 0             |\n| 0                         | 0000:C2:00.0  | 0           0    / 0          57279/ 65536         |\n+===========================+===============+====================================================+\n| 2     910B3               | OK            | 87.7        37                0    / 0             |\n| 0                         | 0000:81:00.0  | 0           0    / 0          3471 / 65536         |\n+===========================+===============+====================================================+\n| 3     910B3               | OK            | 95.5        37                0    / 0             |\n| 0                         | 0000:82:00.0  | 0           0    / 0          3463 / 65536         |\n+===========================+===============+====================================================+\n| 4     910B3               | OK            | 94.5        43                0    / 0             |\n| 0                         | 0000:01:00.0  | 0           0    / 0          60594/ 65536         |\n+===========================+===============+====================================================+\n| 5     910B3               | OK            | 95.3        42                0    / 0             |\n| 0                         | 0000:02:00.0  | 0           0    / 0          3755 / 65536         |\n+===========================+===============+====================================================+\n| 6     910B3               | OK            | 91.0        45                0    / 0             |\n| 0                         | 0000:41:00.0  | 0           0    / 0          3432 / 65536         |\n+===========================+===============+====================================================+\n| 7     910B3               | OK            | 92.5        43                0    / 0             |\n| 0                         | 0000:42:00.0  | 0           0    / 0          60585/ 65536         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| No running processes found in NPU 0                                                            |\n+===========================+===============+====================================================+\n| 1       0                 | 177980        | VLLMEngineCor            | 53761                   |\n+===========================+===============+====================================================+\n| No running processes found in NPU 2                                                            |\n+===========================+===============+====================================================+\n| No running processes found in NPU 3                                                            |\n+===========================+===========",
+      "framework_commit": "c5af1af9581669669cc2dce5965cd7367d486274",
+      "framework_repository": "https://github.com/uyzhang/jittor",
+      "integration_branch": "task/compat-ascend-2.0.2",
       "suite": "smoke",
       "suites": {
         "smoke": [
@@ -37,7 +42,7 @@
         "-p",
         "no:cacheprovider",
         "--junitxml",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/peft-smoke.json.junit.xml",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/jittor-peft-smoke.json.junit.xml",
         "-p",
         "torch_api_report",
         "tests/test_config.py::TestPeftConfig::test_from_peft_type",
@@ -89,29 +94,12 @@
         "jittor-compat": "2.0.2",
         "peft": "0.21.4.dev0"
       },
-      "recorded_at": "2026-11-18T17:48:24.152439+00:00",
+      "recorded_at": "2026-11-18T21:16:35.475555+00:00",
       "collected": 22,
       "passed": 21,
       "failed": 0,
       "skipped": 1,
-      "errors": 0,
-      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
-      "cherry_picks": [
-        {
-          "commit": "local",
-          "summary": "torch.distributions.Wishart (Bartlett sampling) for peft's MonteCLoRA import"
-        },
-        {
-          "commit": "local",
-          "summary": "Sampler/Dataset __class_getitem__"
-        },
-        {
-          "commit": "local",
-          "summary": "nn.utils.fusion"
-        }
-      ],
-      "runtime_patch": "2.0.2 wheel + Wishart + Sampler/Dataset generics + nn.utils.fusion; torch API reported as 2.11.0; peft installed from the pinned commit",
-      "upstream_install": "peft @ c77c81b9bfd0947e855a81303129a7202842877a (tarball)"
+      "errors": 0
     }
   }
 }

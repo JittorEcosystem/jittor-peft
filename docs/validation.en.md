@@ -21,8 +21,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 **Official suites / Ascend**
 
-- `smoke`: 22 collected, 21 passed, 0 failed, 1 skipped; hardware Ascend 910B3; commit `c77c81b9bfd0`
-  runtime: `2.0.2 wheel + Wishart + Sampler/Dataset generics + nn.utils.fusion; torch API reported as 2.11.0; peft installed from the pinned commit` (the pinned 2.0.2 build plus the listed compatibility fixes)
+- `smoke`: 22 collected, 21 passed, 0 failed, 1 skipped; hardware Ascend 910B3 (probe); commit `c77c81b9bfd0`
 
 <a id="kappatune"></a>
 
