@@ -4,11 +4,34 @@
   "repository": "https://github.com/huggingface/peft",
   "version": "v0.21.3",
   "commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-  "snapshot": false,
+  "snapshot": "selected-tests",
   "examples": {
     "examples/causal_language_modeling": "dir",
     "examples/sequence_classification": "dir",
     "examples/image_classification": "dir"
   },
-  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit. This repository vendors no package code and no examples; upstream/snapshot/ keeps only the selected official tests and the licence, each with its SHA-256 in files.",
+  "files": {
+    "tests/conftest.py": "8e4adab0b52ac4851b67498383a217dc9d577d40796980eb5e6a61efa91d8d2e",
+    "tests/test_config.py": "8811974b04922cc804a46717cfa54fa9e115176185f16cf18e1b04f1f534d78d",
+    "tests/test_lora_variants.py": "b8ceab04868494da88d12e80c65cbb31fd7a5868335b25c6200c96ad0e94cb20",
+    "tests/test_seq_classifier.py": "f23c51a1d82e178c591ce9a0d2fd29a0d8bc336476a224472511fcb753a6ff5d"
+  },
+  "snapshot_root": "upstream/snapshot",
+  "license": {
+    "path": "LICENSE",
+    "source": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "test_suites": {
+    "smoke": [
+      "tests/test_config.py"
+    ],
+    "lora": [
+      "tests/test_lora_variants.py"
+    ],
+    "sequence-classification": [
+      "tests/test_seq_classifier.py"
+    ]
+  }
 }
