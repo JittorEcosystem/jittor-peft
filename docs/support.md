@@ -29,7 +29,7 @@
 | [Ephemeral GPU offloading 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/ephemeral_gpu_offloading) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [EVA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/eva_finetuning) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [评估](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation) | 未验证 | 阻塞 | 不适用 | 未验证 |
-| [特征提取](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction) | 未验证 | 阻塞 | 不适用 | 未验证 |
+| [特征提取](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction) | 未验证 | 已验证 | 不适用 | 未验证 |
 | [fp4 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/fp4_finetuning) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [FROD 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | 未验证 | 阻塞 | 不适用 | 未验证 |
 | [GLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning) | 未验证 | 阻塞 | 不适用 | 未验证 |
