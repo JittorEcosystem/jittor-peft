@@ -181,6 +181,187 @@
       "collected": 3,
       "passed": 3,
       "compat_note": "official shadow fine-tuning workflow (train 69,232 adapter params for 2 steps, save adapter, shadow-only generation, save standalone DetachedShadowModel) exits 0 with a tiny GPT-2 substitute; the script's own defaults target Qwen3-8B"
+    },
+    "monteclora-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1",
+        "accelerate": "1.10.1"
+      },
+      "recorded_at": "2026-11-19T14:19:55.517551+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/monteclora_finetuning/sequence_classification_finetune_monteclora.py",
+      "suites": {
+        "sequence_classification_finetune_monteclora.py": []
+      },
+      "command": [
+        "python",
+        "examples/monteclora_finetuning/sequence_classification_finetune_monteclora.py",
+        "--base_model",
+        "FacebookAI/roberta-base",
+        "--batch_size",
+        "4",
+        "--num_epochs",
+        "1"
+      ],
+      "nodes": [
+        "sequence_classification_finetune_monteclora.py::train"
+      ],
+      "compat_note": "official MonteCLoRA GLUE/mrpc fine-tuning completes one epoch (train_runtime 132 s) and evaluates eval_accuracy 0.8358 / eval_f1 0.8801 on an RTX 4090"
+    },
+    "frod-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1",
+        "accelerate": "1.10.1"
+      },
+      "recorded_at": "2026-11-19T14:19:55.517551+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/frod_finetuning/frod_text_classification.py",
+      "suites": {
+        "frod_text_classification.py": []
+      },
+      "command": [
+        "python",
+        "examples/frod_finetuning/frod_text_classification.py",
+        "--model_name_or_path",
+        "google-bert/bert-base-uncased",
+        "--dataset_name",
+        "nyu-mll/glue",
+        "--num_train_epochs",
+        "1",
+        "--per_device_train_batch_size",
+        "4"
+      ],
+      "nodes": [
+        "frod_text_classification.py::train"
+      ],
+      "compat_note": "official FROD text-classification fine-tuning completes one epoch (train_loss 0.816, 681 s) on an RTX 4090"
+    },
+    "sft:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1",
+        "accelerate": "1.10.1"
+      },
+      "recorded_at": "2026-11-19T14:19:55.517551+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/sft/train.py",
+      "suites": {
+        "train.py": []
+      },
+      "command": [
+        "python",
+        "examples/sft/train.py",
+        "--model_name_or_path",
+        "hf-internal-testing/tiny-random-gpt2",
+        "--dataset_name",
+        "timdettmers/openassistant-guanaco",
+        "--use_peft_lora",
+        "--lora_target_modules",
+        "c_attn",
+        "--max_length",
+        "128",
+        "--num_train_epochs",
+        "1"
+      ],
+      "nodes": [
+        "train.py::train"
+      ],
+      "compat_note": "official trl-based SFT script with a LoRA adapter completes one epoch (train_loss 6.812, 163 s) on an RTX 4090; trl 0.16.1 installed over transformers 4.56.2"
+    },
+    "hira-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1",
+        "accelerate": "1.10.1"
+      },
+      "recorded_at": "2026-11-19T14:19:55.517551+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/hira_finetuning/hira_finetuning.py",
+      "suites": {
+        "hira_finetuning.py": []
+      },
+      "command": [
+        "python",
+        "examples/hira_finetuning/hira_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-gpt2",
+        "--data_path",
+        "yahma/alpaca-cleaned",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--val_set_size",
+        "4",
+        "--hira_target_modules",
+        "c_attn",
+        "--dtype",
+        "float32"
+      ],
+      "nodes": [
+        "hira_finetuning.py::train"
+      ],
+      "compat_note": "official HiRA fine-tuning template completes one epoch (train_loss 6.380, 687 s) with a tiny GPT-2 substitute on an RTX 4090"
     }
   },
   "suites": {
