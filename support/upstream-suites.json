@@ -13,7 +13,8 @@
       "tests/test_config.py::TestPeftConfig::test_adalora_config_valid_timing_works",
       "tests/test_config.py::TestPeftConfig::test_adalora_config_invalid_total_step_raises",
       "tests/test_config.py::TestPeftConfig::test_lora_config_layers_to_transform_validation",
-      "tests/test_config.py::TestLoraNestedConfigRoundTrip"
+      "tests/test_config.py::TestLoraNestedConfigRoundTrip",
+      "tests/test_config.py::TestPeftConfig::test_from_json_file_utf8_non_ascii"
     ],
     "lora": [
       "tests/test_lora_variants.py"
@@ -23,7 +24,10 @@
     ]
   },
   "selection_note": {
-    "zh": "有界 smoke 选择；upstream 标注为 Windows-only 的 locale-encoding 节点不在本平台的选择内",
-    "en": "Bounded smoke selection; the upstream Windows-only locale-encoding node is not selected on this platform"
-  }
+    "zh": "有界 smoke 选择；上游标注为 Windows-only 的 locale-encoding 节点在本平台显式运行（断言不变）",
+    "en": "Bounded smoke selection; the upstream Windows-only locale-encoding node is executed here explicitly with unchanged assertions"
+  },
+  "run_platform_skips": [
+    "locale-encoding regression only manifests on Windows"
+  ]
 }
