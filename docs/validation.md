@@ -25,7 +25,8 @@
 
 **官方套件 / Ascend**
 
-- `smoke`：采集 21、通过 21、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `c77c81b9bfd0`
+- `smoke`：采集 22、通过 22、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `c77c81b9bfd0`
+  已显式运行平台 skip：locale-encoding regression only manifests on Windows（官方断言原样执行）
 
 <a id="kappatune"></a>
 

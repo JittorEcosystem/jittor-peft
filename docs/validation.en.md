@@ -25,7 +25,8 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 **Official suites / Ascend**
 
-- `smoke`: 21 collected, 21 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `c77c81b9bfd0`
+- `smoke`: 22 collected, 22 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `c77c81b9bfd0`
+  platform skip executed: locale-encoding regression only manifests on Windows (official assertions unchanged)
 
 <a id="kappatune"></a>
 
