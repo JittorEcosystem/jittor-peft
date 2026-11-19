@@ -251,7 +251,7 @@ Upstream example: [`examples/delora_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Blocked | With the pinned Jittor version on an RTX 4090, the original DeLoRA script ran one epoch and four reported steps with tiny Llama and a local fixture and saved TensorBoard events and an adapter. There were zero backend fallbacks. Six of eight saved adapter tensors contain NaN, so training still needs validation. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

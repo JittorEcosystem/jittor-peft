@@ -251,7 +251,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 阻塞 | 在固定 Jittor 版本和 RTX 4090 上，原 DeLoRA 脚本使用 tiny Llama 和本地样本完成一轮、四步，写出 TensorBoard 文件和 adapter。后端回退 0 次。保存的 8 个 adapter 张量中 6 个含 NaN，训练结果待验证。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

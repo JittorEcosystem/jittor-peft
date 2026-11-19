@@ -23,7 +23,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [CPT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cpt_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [DEFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_dreambooth) | Unverified | Blocked | Not applicable | Blocked |
 | [DEFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning) | Unverified | Unverified | Not applicable | Blocked |
-| [DeLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning) | Unverified | Unverified | Not applicable | Blocked |
+| [DeLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [DNA language models](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dna_language_models) | Unverified | Blocked | Not applicable | Blocked |
 | [DoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dora_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [Ephemeral GPU offloading example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/ephemeral_gpu_offloading) | Unverified | Blocked | Not applicable | Blocked |

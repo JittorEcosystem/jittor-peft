@@ -589,10 +589,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "blocked",
           "scope": {
-            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
-            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+            "zh": "在固定 Jittor 版本和 RTX 4090 上，原 DeLoRA 脚本使用 tiny Llama 和本地样本完成一轮、四步，写出 TensorBoard 文件和 adapter。后端回退 0 次。保存的 8 个 adapter 张量中 6 个含 NaN，训练结果待验证。",
+            "en": "With the pinned Jittor version on an RTX 4090, the original DeLoRA script ran one epoch and four reported steps with tiny Llama and a local fixture and saved TensorBoard events and an adapter. There were zero backend fallbacks. Six of eight saved adapter tensors contain NaN, so training still needs validation."
           }
         },
         "rocm": {
