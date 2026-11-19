@@ -362,6 +362,312 @@
         "hira_finetuning.py::train"
       ],
       "compat_note": "official HiRA fine-tuning template completes one epoch (train_loss 6.380, 687 s) with a tiny GPT-2 substitute on an RTX 4090"
+    },
+    "glora-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/glora_finetuning/glora_finetuning.py",
+      "suites": {
+        "glora_finetuning.py": []
+      },
+      "nodes": [
+        "glora_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/glora_finetuning/glora_finetuning.py"
+      ],
+      "compat_note": "official glora_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.21926777638666"
+    },
+    "delora-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/delora_finetuning/delora_finetuning.py",
+      "suites": {
+        "delora_finetuning.py": []
+      },
+      "nodes": [
+        "delora_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/delora_finetuning/delora_finetuning.py"
+      ],
+      "compat_note": "official delora_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.38968563079834"
+    },
+    "gralora-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/gralora_finetuning/gralora_finetuning.py",
+      "suites": {
+        "gralora_finetuning.py": []
+      },
+      "nodes": [
+        "gralora_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/gralora_finetuning/gralora_finetuning.py"
+      ],
+      "compat_note": "official gralora_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.39658260345459"
+    },
+    "randlora-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/randlora_finetuning/randlora_finetuning.py",
+      "suites": {
+        "randlora_finetuning.py": []
+      },
+      "nodes": [
+        "randlora_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/randlora_finetuning/randlora_finetuning.py"
+      ],
+      "compat_note": "official randlora_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.396608352661133"
+    },
+    "peanut-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/peanut_finetuning/peanut_finetuning.py",
+      "suites": {
+        "peanut_finetuning.py": []
+      },
+      "nodes": [
+        "peanut_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/peanut_finetuning/peanut_finetuning.py"
+      ],
+      "compat_note": "official peanut_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.39658260345459"
+    },
+    "lily-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/lily_finetuning/lily_finetuning.py",
+      "suites": {
+        "lily_finetuning.py": []
+      },
+      "nodes": [
+        "lily_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/lily_finetuning/lily_finetuning.py"
+      ],
+      "compat_note": "official lily_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.39658260345459"
+    },
+    "deft-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/deft_finetuning/deft_finetuning.py",
+      "suites": {
+        "deft_finetuning.py": []
+      },
+      "nodes": [
+        "deft_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/deft_finetuning/deft_finetuning.py"
+      ],
+      "compat_note": "official deft_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.396631240844727"
+    },
+    "supertuning-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/supertuning_finetuning/supertuning_finetuning.py",
+      "suites": {
+        "supertuning_finetuning.py": []
+      },
+      "nodes": [
+        "supertuning_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/supertuning_finetuning/supertuning_finetuning.py"
+      ],
+      "compat_note": "official supertuning_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.396636962890625"
+    },
+    "road-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "4.56.2",
+        "datasets": "4.4.1"
+      },
+      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "collected": 1,
+      "passed": 1,
+      "suite": "examples/road_finetuning/road_finetuning.py",
+      "suites": {
+        "road_finetuning.py": []
+      },
+      "nodes": [
+        "road_finetuning.py::train"
+      ],
+      "command": [
+        "python",
+        "examples/road_finetuning/road_finetuning.py"
+      ],
+      "compat_note": "official road_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 5.715515613555908"
     }
   },
   "suites": {
