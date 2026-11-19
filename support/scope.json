@@ -550,10 +550,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "deft-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite deft_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -584,10 +585,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "delora-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite delora_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -862,10 +864,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "frod-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite frod_text_classification.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -896,10 +899,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "glora-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite glora_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -930,10 +934,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "gralora-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite gralora_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -964,10 +969,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "hira-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite hira_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -1138,10 +1144,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "lily-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite lily_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -1417,10 +1424,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "monteclora-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite sequence_classification_finetune_monteclora.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -1661,10 +1669,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "peanut-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite peanut_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -1870,10 +1879,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "randlora-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite randlora_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -1904,10 +1914,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "road-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite road_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -2007,10 +2018,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "sft:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite train.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -2145,10 +2157,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "supertuning-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite supertuning_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
+            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
