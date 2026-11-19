@@ -2183,8 +2183,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本在 RTX 4090 运行官方 SuperTuning 脚本。第一次训练迭代的前向路径访问 Linear._forward_hooks 时缺少此属性。",
-            "en": "The official SuperTuning script on the pinned Jittor version and an RTX 4090 reached the first training iteration. Its forward path failed while accessing Linear._forward_hooks."
+            "zh": "固定 Jittor 版本在 RTX 4090 运行官方 SuperTuning 脚本。第一次训练迭代的前向路径访问 Linear._forward_hooks 时缺少此属性。 在独立上游候选中调整警告逻辑以检查实际 hook 表后，同样的官方训练脚本完成一轮、4 次优化器更新，保存的 adapter 与优化器均为有限值，回退 0 次。",
+            "en": "The official SuperTuning script on the pinned Jittor version and an RTX 4090 reached the first training iteration. Its forward path failed while accessing Linear._forward_hooks. With the downstream candidate checking the available hook tables, the same training recipe finished one epoch and four optimizer updates. The adapter and optimizer tensors were finite, with zero backend fallback."
           }
         },
         "rocm": {

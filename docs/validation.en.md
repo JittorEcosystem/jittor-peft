@@ -862,7 +862,7 @@ Upstream example: [`examples/supertuning_finetuning`](https://github.com/hugging
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The official SuperTuning script on the pinned Jittor version and an RTX 4090 reached the first training iteration. Its forward path failed while accessing Linear._forward_hooks. |
+| NVIDIA / CUDA | Blocked | The official SuperTuning script on the pinned Jittor version and an RTX 4090 reached the first training iteration. Its forward path failed while accessing Linear._forward_hooks. With the downstream candidate checking the available hook tables, the same training recipe finished one epoch and four optimizer updates. The adapter and optimizer tensors were finite, with zero backend fallback. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

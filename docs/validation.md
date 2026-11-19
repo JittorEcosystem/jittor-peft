@@ -862,7 +862,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定 Jittor 版本在 RTX 4090 运行官方 SuperTuning 脚本。第一次训练迭代的前向路径访问 Linear._forward_hooks 时缺少此属性。 |
+| NVIDIA / CUDA | 阻塞 | 固定 Jittor 版本在 RTX 4090 运行官方 SuperTuning 脚本。第一次训练迭代的前向路径访问 Linear._forward_hooks 时缺少此属性。 在独立上游候选中调整警告逻辑以检查实际 hook 表后，同样的官方训练脚本完成一轮、4 次优化器更新，保存的 adapter 与优化器均为有限值，回退 0 次。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
