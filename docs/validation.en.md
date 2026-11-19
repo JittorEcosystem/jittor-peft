@@ -583,7 +583,7 @@ Upstream example: [`examples/multilayer_perceptron`](https://github.com/huggingf
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the first 16 notebook cells (including the LoRA training and parameter checks) all run; the last cell pulls `BenjaminB/peft-lora-with-custom-model` from the Hub for the round-trip check, which needs HF write credentials and a public artifact (ValueError: Can't find 'adapter_config.json'). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
