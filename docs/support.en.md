@@ -20,7 +20,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Causal language modeling](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | Unverified | Verified | Not applicable | Blocked |
 | [Conditional generation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/conditional_generation) | Unverified | Blocked | Not applicable | Blocked |
 | [CorDA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning) | Unverified | Blocked | Not applicable | Blocked |
-| [CPT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cpt_finetuning) | Unverified | Blocked | Not applicable | Blocked |
+| [CPT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cpt_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [DEFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_dreambooth) | Unverified | Blocked | Not applicable | Blocked |
 | [DEFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning) | Unverified | Unverified | Not applicable | Blocked |
 | [DeLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning) | Unverified | Unverified | Not applicable | Blocked |

@@ -600,6 +600,58 @@
         "backend_fallback_attempts": 0,
         "log_sha256": "5d86aeee07d659a6dbd89621841beb3d08d5274a8a0b370a7679a2e54cafea24"
       }
+    },
+    "example:cpt-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/cpt_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "entry": "examples/cpt_finetuning/cpt_train_and_inference.ipynb",
+      "exit_code": 0,
+      "slurm_job_id": "193355",
+      "model_repository": "bigscience/bloom-1b7",
+      "model_revision": "cc72a88036c2fb937d65efeacc57a0c2ef5d6fe5",
+      "dataset": "glue/sst2",
+      "training_steps": 500,
+      "epochs": 5,
+      "training_loss": 0.09787586641311645,
+      "evaluation_mode": "notebook quick_review",
+      "evaluation_rows": 100,
+      "evaluation_accuracy_percent": 88.0,
+      "notebook_executed_cells": [
+        "d6KZ5REDrFiM",
+        "Y0pETNFBl963",
+        "STK5N0LJrZmA",
+        "C3oq4lDDrcUf",
+        "yXoBN6EwTmNX",
+        "icJb6-Uqrf8p",
+        "aef03bbd5d86d3d8",
+        "17ac445134919a39",
+        "b0fac840f060e3aa",
+        "1a865c2ad2dc7218",
+        "48e7d976e6e01212"
+      ],
+      "notebook_sha256": "bc274b28d12a8cc005a3d894b0c665dbb62ed895c802e4cd6926bf37e4bb576a",
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 5457240576,
+      "run_log_sha256": "238b02c13ea94fbc7bd199664e6c7f2db3ea95536a77aa0d600c415130f37204",
+      "scope": {
+        "zh": "单张 RTX 4090 上执行原始 CPT notebook 的 11 个代码单元。使用 BLOOM-1b7 和 SST-2 完成原配方的五轮共 500 步训练，并在 notebook 的 quick_review 配置下评估前 100 条验证样本，得到 88.0% 准确率。后端回退 0 次。",
+        "en": "The unchanged CPT notebook completed all 11 code cells on one RTX 4090. The original BLOOM-1b7 and SST-2 recipe ran five epochs and 500 training steps. The notebook's quick_review setting evaluated the first 100 validation examples with 88.0% accuracy. Zero backend fallback attempts were recorded."
+      }
     }
   }
 }
