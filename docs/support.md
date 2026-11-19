@@ -9,7 +9,7 @@
 | [单测](testing.md) | 未验证 | 部分验证 | 未验证 | 已验证 |
 | [KappaTune 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/KappaTune) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [AdaMSS 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/adamss_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [ALoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/alora_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [ALoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/alora_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
 | [Arrow 多任务](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/arrow_multitask) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [ASTRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/astra_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [bdlora 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/bdlora_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
