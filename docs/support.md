@@ -45,7 +45,7 @@
 | [LoRA finetuning transformer engine 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_finetuning_transformer_engine) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [LoRA GA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_ga_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [LoRA-FA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lorafa_finetune) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [MICA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/mica_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [MICA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/mica_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [MISS 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/miss_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [MonteCLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
 | [多适配器](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multi_adapter_examples) | 未验证 | 阻塞 | 不适用 | 阻塞 |
@@ -70,6 +70,6 @@
 | [Stable Diffusion](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/stable_diffusion) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [SuperTuning 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
 | [词元分类](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/token_classification) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [UniLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/unilora_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [UniLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/unilora_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [WaveFT 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/waveft_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [X-LoRA](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/xlora) | 未验证 | 阻塞 | 不适用 | 阻塞 |
