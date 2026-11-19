@@ -1,6 +1,6 @@
 # Quickstart
 
-1. Install Jittor `2.0.2` (`e172580fd985390d48e83df4458d2a8436240213`) and enable `jittor.compat` (`JITTOR_TORCH_SHIM=1`);
+1. Install Jittor `2.0.2` (`f0e8625527aa39b62280ba936ada1c791ac2158d`) and enable `jittor.compat` (`JITTOR_TORCH_SHIM=1`);
 2. Check out upstream `https://github.com/huggingface/peft` at the pinned commit `c77c81b9bfd0947e855a81303129a7202842877a`;
 3. Confirm the integration with `python examples/minimal.py`, then run the official
    examples inside that checkout as their own documentation says (task list and entry
