@@ -238,7 +238,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 已验证 | 官方 DEFT 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、4 次迭代，优化器更新 4 次。保存的 adapter 权重均为有限值，loss 10.3965，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:deft-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -370,7 +372,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 已验证 | 官方 GLoRA 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、52 次迭代，优化器更新 52 次。保存的 adapter 权重均为有限值，loss 10.4070，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:glora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -398,7 +402,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 已验证 | 官方 HiRA 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、52 次迭代，优化器更新 52 次。保存的 adapter 权重均为有限值，loss 10.4070，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:hira-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -465,7 +471,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 已验证 | 官方 Lily 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、4 次迭代，优化器更新 3 次。保存的 adapter 权重均为有限值，loss 10.3964，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:lily-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -662,7 +670,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 已验证 | 官方 Peanut 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、4 次迭代，优化器更新 3 次。保存的 adapter 权重均为有限值，loss 10.3964，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:peanut-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -755,7 +765,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 已验证 | 固定 Jittor 版本和 RTX 4090 上，原 RoAD 脚本使用逐字节核验的 OPT-125M safetensors 转换及 56 条训练、8 条测试的合成输入，完成一轮、4 次迭代和 3 次优化器更新。adapter 和优化器状态为有限值，loss 5.7132，回退 0 次。 |
+
+证据：`support/results.json` 的 `example:road-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -850,7 +862,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 阻塞 | 固定 Jittor 版本在 RTX 4090 运行官方 SuperTuning 脚本。第一次训练迭代的前向路径访问 Linear._forward_hooks 时缺少此属性。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -863,7 +875,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 已验证 | 固定 Jittor 版本在 RTX 4090 上运行官方 BERT LoRA NER notebook，使用完整 CoNLL-2003 数据，完成 5 轮、2195 步，验证 F1 0.9143。adapter 权重均为有限值，已本地重载并在 CUDA 上得到实体识别结果。跳过 Hub 登录和上传，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:token-classification:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

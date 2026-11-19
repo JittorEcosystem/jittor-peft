@@ -238,7 +238,9 @@ Upstream example: [`examples/deft_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Verified | The official DEFT script completed one epoch, 4 reported steps, and 4 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.3965, with zero backend fallback. |
+
+Evidence: `example:deft-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -370,7 +372,9 @@ Upstream example: [`examples/glora_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Verified | The official GLoRA script completed one epoch, 52 reported steps, and 52 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.4070, with zero backend fallback. |
+
+Evidence: `example:glora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -398,7 +402,9 @@ Upstream example: [`examples/hira_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Verified | The official HiRA script completed one epoch, 52 reported steps, and 52 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.4070, with zero backend fallback. |
+
+Evidence: `example:hira-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -465,7 +471,9 @@ Upstream example: [`examples/lily_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Verified | The official Lily script completed one epoch, 4 reported steps, and 3 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.3964, with zero backend fallback. |
+
+Evidence: `example:lily-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -662,7 +670,9 @@ Upstream example: [`examples/peanut_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Verified | The official Peanut script completed one epoch, 4 reported steps, and 3 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.3964, with zero backend fallback. |
+
+Evidence: `example:peanut-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -755,7 +765,9 @@ Upstream example: [`examples/road_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Verified | On the pinned Jittor version and an RTX 4090, the original RoAD script completed one epoch, four reported steps, and three optimizer updates using the byte-verified OPT-125M safetensors conversion and synthetic 56-train/8-test inputs. The adapter and optimizer tensors were finite. Training loss was 5.7132, and backend fallback was zero. |
+
+Evidence: `example:road-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -850,7 +862,7 @@ Upstream example: [`examples/supertuning_finetuning`](https://github.com/hugging
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Blocked | The official SuperTuning script on the pinned Jittor version and an RTX 4090 reached the first training iteration. Its forward path failed while accessing Linear._forward_hooks. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -863,7 +875,9 @@ Upstream example: [`examples/token_classification`](https://github.com/huggingfa
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Verified | On the pinned Jittor version, the upstream BERT LoRA NER notebook ran on an RTX 4090 with the complete CoNLL-2003 dataset. Five epochs and 2195 steps finished with validation F1 0.9143. The saved adapter was finite, reloaded locally, and produced a CUDA entity prediction. Hub login and upload were skipped. Backend fallback was zero. |
+
+Evidence: `example:token-classification:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
