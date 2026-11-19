@@ -99,6 +99,88 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes; the datasets torch formatter needed a hasattr guard because torchvision 0.29 removed VideoReader"
+    },
+    "causal-language-modeling:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "5.5.3",
+        "datasets": "4.4.1",
+        "accelerate": "1.10.1"
+      },
+      "recorded_at": "2026-11-19T13:05:01.246418+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "causal_language_modeling notebooks",
+      "suites": {
+        "peft_prefix_tuning_clm.ipynb": [],
+        "peft_prompt_tuning_clm.ipynb": [],
+        "peft_ln_tuning_clm.ipynb": []
+      },
+      "command": [
+        "python run_notebook.py",
+        "examples/causal_language_modeling/{peft_prefix_tuning_clm,peft_prompt_tuning_clm,peft_ln_tuning_clm}.ipynb"
+      ],
+      "nodes": [
+        "peft_prefix_tuning_clm.ipynb::cells",
+        "peft_prompt_tuning_clm.ipynb::cells",
+        "peft_ln_tuning_clm.ipynb::cells"
+      ],
+      "collected": 3,
+      "passed": 3,
+      "compat_note": "three official Bloomz-560m notebooks (prefix tuning 17 cells, prompt tuning 15, LN tuning 12) run to exit 0 on an RTX 4090 under jittor-compat; no cell was skipped"
+    },
+    "shadow-finetuning:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.3",
+        "transformers": "5.5.3",
+        "datasets": "4.4.1",
+        "accelerate": "1.10.1"
+      },
+      "recorded_at": "2026-11-19T13:05:01.246418+00:00",
+      "exit_code": 0,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "examples/shadow_finetuning/shadow_finetuning.py",
+      "suites": {
+        "shadow_finetuning.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "examples/shadow_finetuning/shadow_finetuning.py",
+        "--base_model_name_or_path",
+        "hf-internal-testing/tiny-random-gpt2",
+        "--num_steps",
+        "2",
+        "--output_dir",
+        "/tmp/eco-peft/shadow"
+      ],
+      "nodes": [
+        "shadow_finetuning.py::train",
+        "shadow_finetuning.py::generate",
+        "shadow_finetuning.py::save_standalone"
+      ],
+      "collected": 3,
+      "passed": 3,
+      "compat_note": "official shadow fine-tuning workflow (train 69,232 adapter params for 2 steps, save adapter, shadow-only generation, save standalone DetachedShadowModel) exits 0 with a tiny GPT-2 substitute; the script's own defaults target Qwen3-8B"
     }
   },
   "suites": {
