@@ -63,7 +63,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [RandLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning) | Unverified | Blocked | Not applicable | Unverified |
 | [RoAd fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning) | Unverified | Blocked | Not applicable | Unverified |
 | [Semantic segmentation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/semantic_segmentation) | Unverified | Blocked | Not applicable | Unverified |
-| [Sequence classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification) | Unverified | Blocked | Not applicable | Unverified |
+| [Sequence classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification) | Unverified | Verified | Not applicable | Unverified |
 | [SFT](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft) | Unverified | Blocked | Not applicable | Unverified |
 | [Shadow fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shadow_finetuning) | Unverified | Blocked | Not applicable | Unverified |
 | [ShiRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shira_finetuning) | Unverified | Blocked | Not applicable | Unverified |

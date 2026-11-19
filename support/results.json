@@ -5,7 +5,54 @@
     "skipped": 0,
     "command": "python tools/run_host_tests.py"
   },
-  "official_runs": {},
+  "official_runs": {
+    "sequence-classification:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "examples/sequence_classification/peft_no_lora_accelerate.py",
+      "suites": {
+        "examples/sequence_classification/peft_no_lora_accelerate.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "examples/sequence_classification/peft_no_lora_accelerate.py",
+        "--model_name_or_path",
+        "hf-internal-testing/tiny-random-bert",
+        "--num_train_epochs",
+        "1",
+        "--per_device_train_batch_size",
+        "8",
+        "--per_device_eval_batch_size",
+        "8",
+        "--learning_rate",
+        "3e-4",
+        "--output_dir",
+        "/tmp/peft-sc"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "examples/sequence_classification/peft_no_lora_accelerate.py::run"
+      ],
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_version": "v0.21.3",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "peft": "0.21.4.dev0",
+        "transformers": "5.5.3",
+        "datasets": "3.6.0"
+      },
+      "recorded_at": "2026-11-19T10:48:46.218874+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes; the datasets torch formatter needed a hasattr guard because torchvision 0.29 removed VideoReader"
+    }
+  },
   "suites": {
     "smoke:ascend": {
       "schema_version": 1,
