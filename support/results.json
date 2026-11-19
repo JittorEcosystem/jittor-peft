@@ -859,5 +859,41 @@
       "skipped": 1,
       "errors": 0
     }
+  },
+  "example_runs": {
+    "example:shadow-finetuning:ascend": {
+      "schema_version": 1,
+      "kind": "example",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "upstream_path": "examples/shadow_finetuning",
+      "command": [
+        "python",
+        "<strict-ascend-runner>",
+        "examples/shadow_finetuning/shadow_finetuning.py",
+        "--base_model_name_or_path",
+        "<tiny-gpt2>",
+        "--num_steps",
+        "2",
+        "--output_dir",
+        "<output>"
+      ],
+      "runtime_flags": {
+        "use_cuda": 1,
+        "backend_fallback": "error",
+        "auto_graph_replay": 0
+      },
+      "exit_code": 0,
+      "recorded_at": "2026-11-19T19:17:20+00:00",
+      "input_weights_sha256": "b95b51bacda07dfb739670350e350d0f12fd433bd67d642598e1b8c8cc55c45c",
+      "standalone_weights_sha256": "6d6b674fc06faf4ec294ae6f959a2de121f351a223d53eaf23f3d97e60c054ec",
+      "log_sha256": "0114eb5bae375f7fcec05d8111400dd3c981178aca42017e55a64081e31346d7",
+      "scope": {
+        "zh": "Ascend 910B3 上用合成 tiny GPT-2 和示例内置文本完成两步训练、适配器重载、生成和独立 shadow 模型保存。启用零回退策略，关闭自动图回放，退出码为 0。启用自动图回放的对照在写出产物后于 aclmdlRIDestroy 触发 SIGSEGV。",
+        "en": "On Ascend 910B3, the official script completed two training steps, adapter reload, generation and standalone shadow save with synthetic tiny GPT-2 and the built-in text. The run forbade backend fallback, disabled automatic graph replay and exited with status 0. The run with automatic graph replay enabled hit SIGSEGV in aclmdlRIDestroy after saving artifacts."
+      }
+    }
   }
 }

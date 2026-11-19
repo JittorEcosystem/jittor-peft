@@ -823,9 +823,11 @@ Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite shadow_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Partially verified | The official ShadowPEFT script completed two training steps, adapter reload, generation and standalone shadow save on Ascend 910B3 with both a local GPT-2 and a synthetic tiny GPT-2. Both runs enabled backend_fallback=error and exited with status 1 after saving artifacts. Clean process exit remains unverified. |
+| Ascend | Verified | On Ascend 910B3, the official script completed two training steps, adapter reload, generation and standalone shadow save with synthetic tiny GPT-2 and the built-in text. The run forbade backend fallback, disabled automatic graph replay and exited with status 0. The run with automatic graph replay enabled hit SIGSEGV in aclmdlRIDestroy after saving artifacts. |
 
 Evidence: `shadow-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+
+Evidence: `example:shadow-finetuning:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="shira-finetuning"></a>
 

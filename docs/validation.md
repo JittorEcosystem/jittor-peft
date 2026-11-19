@@ -823,9 +823,11 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite shadow_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 部分验证 | 官方 ShadowPEFT 在 Ascend 910B3 上分别用本地 GPT-2 和合成 tiny GPT-2 完成两步训练、适配器重载、生成和独立 shadow 模型保存，运行开启 backend_fallback=error。两次进程均在产物写出后以状态 1 退出，仍需确认退出行为。 |
+| Ascend | 已验证 | Ascend 910B3 上用合成 tiny GPT-2 和示例内置文本完成两步训练、适配器重载、生成和独立 shadow 模型保存。启用零回退策略，关闭自动图回放，退出码为 0。启用自动图回放的对照在写出产物后于 aclmdlRIDestroy 触发 SIGSEGV。 |
 
 证据：`support/results.json` 的 `shadow-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+证据：`support/results.json` 的 `example:shadow-finetuning:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="shira-finetuning"></a>
 
