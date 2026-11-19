@@ -823,7 +823,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite shadow_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 官方 ShadowPEFT 脚本使用本地 GPT-2 checkpoint 和脚本自带的三条训练文本。原生 PyTorch 对照已完成两步训练、保存和重载适配器、生成及保存独立 shadow 模型。该配置的 Jittor Ascend 验收待完成。 |
+| Ascend | 部分验证 | 官方 ShadowPEFT 在 Ascend 910B3 上分别用本地 GPT-2 和合成 tiny GPT-2 完成两步训练、适配器重载、生成和独立 shadow 模型保存，运行开启 backend_fallback=error。两次进程均在产物写出后以状态 1 退出，仍需确认退出行为。 |
 
 证据：`support/results.json` 的 `shadow-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 

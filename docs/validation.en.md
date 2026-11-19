@@ -823,7 +823,7 @@ Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite shadow_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | The official ShadowPEFT script uses a local GPT-2 checkpoint and three built-in training texts. The native PyTorch reference completed two training steps, saved and reloaded the adapter, ran generation and saved a standalone shadow model. Jittor Ascend validation for this configuration is pending. |
+| Ascend | Partially verified | The official ShadowPEFT script completed two training steps, adapter reload, generation and standalone shadow save on Ascend 910B3 with both a local GPT-2 and a synthetic tiny GPT-2. Both runs enabled backend_fallback=error and exited with status 1 after saving artifacts. Clean process exit remains unverified. |
 
 Evidence: `shadow-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 

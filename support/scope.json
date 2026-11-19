@@ -2054,10 +2054,10 @@
           }
         },
         "ascend": {
-          "status": "unverified",
+          "status": "partial",
           "scope": {
-            "zh": "官方 ShadowPEFT 脚本使用本地 GPT-2 checkpoint 和脚本自带的三条训练文本。原生 PyTorch 对照已完成两步训练、保存和重载适配器、生成及保存独立 shadow 模型。该配置的 Jittor Ascend 验收待完成。",
-            "en": "The official ShadowPEFT script uses a local GPT-2 checkpoint and three built-in training texts. The native PyTorch reference completed two training steps, saved and reloaded the adapter, ran generation and saved a standalone shadow model. Jittor Ascend validation for this configuration is pending."
+            "zh": "官方 ShadowPEFT 在 Ascend 910B3 上分别用本地 GPT-2 和合成 tiny GPT-2 完成两步训练、适配器重载、生成和独立 shadow 模型保存，运行开启 backend_fallback=error。两次进程均在产物写出后以状态 1 退出，仍需确认退出行为。",
+            "en": "The official ShadowPEFT script completed two training steps, adapter reload, generation and standalone shadow save on Ascend 910B3 with both a local GPT-2 and a synthetic tiny GPT-2. Both runs enabled backend_fallback=error and exited with status 1 after saving artifacts. Clean process exit remains unverified."
           }
         }
       }
