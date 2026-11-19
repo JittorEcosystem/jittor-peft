@@ -383,7 +383,9 @@ Upstream example: [`examples/gralora_finetuning`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Verified | The official GraLoRA script completed one four-step epoch on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite, zero-initialized parameters changed, and training loss was 10.3964, with zero backend fallback. |
+
+Evidence: `example:gralora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -738,7 +740,9 @@ Upstream example: [`examples/randlora_finetuning`](https://github.com/huggingfac
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Verified | The official RandLoRA script completed one four-step epoch on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite, zero-initialized parameters changed, and training loss was 10.3965, with zero backend fallback. |
+
+Evidence: `example:randlora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

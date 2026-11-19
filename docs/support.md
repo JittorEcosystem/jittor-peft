@@ -33,7 +33,7 @@
 | [fp4 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/fp4_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [FROD 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
 | [GLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
-| [GraLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
+| [GraLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [HiRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
 | [HRA DreamBooth 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [图像分类](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/image_classification) | 未验证 | 阻塞 | 不适用 | 阻塞 |
@@ -60,7 +60,7 @@
 | [PSoft 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/psoft_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [PVERA 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pvera) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [QALoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/qalora_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [RandLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
+| [RandLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [RoAd 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
 | [语义分割](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/semantic_segmentation) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [序列分类](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification) | 未验证 | 已验证 | 不适用 | 阻塞 |

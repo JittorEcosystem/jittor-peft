@@ -938,10 +938,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:gralora-finetuning:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
-            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+            "zh": "官方 GraLoRA 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、四步。保存的 adapter 权重均为有限值，初始为零的参数发生更新，loss 10.3964，后端回退 0 次。",
+            "en": "The official GraLoRA script completed one four-step epoch on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite, zero-initialized parameters changed, and training loss was 10.3964, with zero backend fallback."
           }
         },
         "rocm": {
@@ -1887,10 +1889,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:randlora-finetuning:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
-            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+            "zh": "官方 RandLoRA 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、四步。保存的 adapter 权重均为有限值，初始为零的参数发生更新，loss 10.3965，后端回退 0 次。",
+            "en": "The official RandLoRA script completed one four-step epoch on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite, zero-initialized parameters changed, and training loss was 10.3965, with zero backend fallback."
           }
         },
         "rocm": {
