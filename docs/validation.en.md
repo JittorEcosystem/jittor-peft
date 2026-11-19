@@ -169,9 +169,7 @@ Upstream example: [`examples/causal_language_modeling`](https://github.com/huggi
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite peft_ln_tuning_clm.ipynb,peft_prefix_tuning_clm.ipynb,peft_prompt_tuning_clm.ipynb |
-
-Evidence: `causal-language-modeling:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -331,9 +329,7 @@ Upstream example: [`examples/feature_extraction`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite examples/feature_extraction/peft_lora_embedding_semantic_search.py |
-
-Evidence: `feature-extraction:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -793,9 +789,7 @@ Upstream example: [`examples/sequence_classification`](https://github.com/huggin
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite examples/sequence_classification/peft_no_lora_accelerate.py |
-
-Evidence: `sequence-classification:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -821,9 +815,7 @@ Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite shadow_finetuning.py |
-
-Evidence: `shadow-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

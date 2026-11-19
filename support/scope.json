@@ -378,10 +378,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "causal-language-modeling:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite peft_ln_tuning_clm.ipynb,peft_prefix_tuning_clm.ipynb,peft_prompt_tuning_clm.ipynb"
+          "status": "unverified",
+          "scope": {
+            "zh": "原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。",
+            "en": "The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -801,10 +802,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "feature-extraction:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/feature_extraction/peft_lora_embedding_semantic_search.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。",
+            "en": "The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -2008,10 +2010,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "sequence-classification:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite examples/sequence_classification/peft_no_lora_accelerate.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。",
+            "en": "The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -2077,10 +2080,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "shadow-finetuning:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite shadow_finetuning.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。",
+            "en": "The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback."
+          }
         },
         "rocm": {
           "status": "not_applicable",
