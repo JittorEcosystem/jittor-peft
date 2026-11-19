@@ -2054,10 +2054,10 @@
           }
         },
         "ascend": {
-          "status": "blocked",
+          "status": "unverified",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "官方 ShadowPEFT 脚本使用本地 GPT-2 checkpoint 和脚本自带的三条训练文本。原生 PyTorch 对照已完成两步训练、保存和重载适配器、生成及保存独立 shadow 模型。该配置的 Jittor Ascend 验收待完成。",
+            "en": "The official ShadowPEFT script uses a local GPT-2 checkpoint and three built-in training texts. The native PyTorch reference completed two training steps, saved and reloaded the adapter, ran generation and saved a standalone shadow model. Jittor Ascend validation for this configuration is pending."
           }
         }
       }

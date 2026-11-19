@@ -823,7 +823,7 @@ Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite shadow_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Unverified | The official ShadowPEFT script uses a local GPT-2 checkpoint and three built-in training texts. The native PyTorch reference completed two training steps, saved and reloaded the adapter, ran generation and saved a standalone shadow model. Jittor Ascend validation for this configuration is pending. |
 
 Evidence: `shadow-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 

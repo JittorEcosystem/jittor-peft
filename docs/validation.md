@@ -823,7 +823,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite shadow_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 未验证 | 官方 ShadowPEFT 脚本使用本地 GPT-2 checkpoint 和脚本自带的三条训练文本。原生 PyTorch 对照已完成两步训练、保存和重载适配器、生成及保存独立 shadow 模型。该配置的 Jittor Ascend 验收待完成。 |
 
 证据：`support/results.json` 的 `shadow-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
