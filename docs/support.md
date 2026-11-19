@@ -38,7 +38,7 @@
 | [HRA DreamBooth 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [图像分类](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/image_classification) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [int8 训练](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/int8_training) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [KaSA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/kasa_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [KaSA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/kasa_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [Lily 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lily_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
 | [LoftQ 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/loftq_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [LoRA DreamBooth 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_dreambooth) | 未验证 | 阻塞 | 不适用 | 阻塞 |

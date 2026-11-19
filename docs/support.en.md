@@ -38,7 +38,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [HRA DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth) | Unverified | Blocked | Not applicable | Blocked |
 | [Image classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/image_classification) | Unverified | Blocked | Not applicable | Blocked |
 | [int8 training](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/int8_training) | Unverified | Blocked | Not applicable | Blocked |
-| [KaSA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/kasa_finetuning) | Unverified | Blocked | Not applicable | Blocked |
+| [KaSA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/kasa_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [Lily fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lily_finetuning) | Unverified | Unverified | Not applicable | Blocked |
 | [LoftQ fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/loftq_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [LoRA DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_dreambooth) | Unverified | Blocked | Not applicable | Blocked |
