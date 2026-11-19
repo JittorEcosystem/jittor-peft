@@ -569,8 +569,7 @@
       "slurm_job_id": "193326",
       "training_steps": 2,
       "train_loss": 10.388104438781738,
-      "verified_cuda_phase": "training",
-      "final_generation_phase": "default CPU placement",
+      "verified_cuda_phase": "training and generation",
       "torch_namespace_owned": true,
       "native_torch_modules": [],
       "peak_cuda_bytes": 17721856,
@@ -582,8 +581,24 @@
         "train.json": "5c82ce8851c91f85162ec1b36869dbe552f624d221935734d89b9d868a300e2e"
       },
       "scope": {
-        "zh": "单张 RTX 4090 上完成上游 ALoRA 脚本的两步训练并保存 adapter。使用 tiny-random-LlamaForCausalLM 和 24 条本地训练样本。训练 loss 10.3881，后端回退 0 次。后续推理生成使用默认 CPU 放置。",
-        "en": "The upstream ALoRA script completed two training steps and saved the adapter on one RTX 4090 with tiny-random-LlamaForCausalLM and a 24-row local training fixture. Training loss was 10.3881 with zero backend fallback attempts. The final generation example uses default CPU placement."
+        "zh": "单张 RTX 4090 上完成上游 ALoRA 两步训练并保存适配器。使用 tiny-random-LlamaForCausalLM 与 24 条本地训练样本。同一适配器在上游 model_inference 中完成 CUDA 生成。模型、输入 token、生成 token 均在 CUDA，两个阶段后端回退均为 0。",
+        "en": "The upstream ALoRA script completed two training steps on one RTX 4090 and saved the adapter using tiny-random-LlamaForCausalLM and a 24-row local training fixture. The upstream model_inference entry point generated with the same adapter and CUDA as the default device. The model, input tokens and generated tokens were on CUDA. Both phases recorded zero backend fallback attempts."
+      },
+      "original_script_generation_phase": "default CPU placement",
+      "final_generation_phase": "verified CUDA placement with the saved adapter",
+      "generation_run": {
+        "upstream_entry": "examples/alora_finetuning/alora_finetuning.py::model_inference",
+        "wrapper": "alora-inference-placement.py",
+        "default_device": "cuda:0",
+        "tensor_placement": {
+          "base_model": "cuda",
+          "input_ids": "cuda",
+          "generated_tokens": "cuda"
+        },
+        "slurm_job_id": "193355",
+        "peak_cuda_bytes": 6180864,
+        "backend_fallback_attempts": 0,
+        "log_sha256": "5d86aeee07d659a6dbd89621841beb3d08d5274a8a0b370a7679a2e54cafea24"
       }
     }
   }

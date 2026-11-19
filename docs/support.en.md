@@ -9,7 +9,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Unit tests](testing.md) | Unverified | Partially verified | Unverified | Verified |
 | [KappaTune example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/KappaTune) | Unverified | Blocked | Not applicable | Blocked |
 | [AdaMSS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/adamss_finetuning) | Unverified | Blocked | Not applicable | Blocked |
-| [ALoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/alora_finetuning) | Unverified | Unverified | Not applicable | Blocked |
+| [ALoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/alora_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [Arrow multitask](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/arrow_multitask) | Unverified | Blocked | Not applicable | Blocked |
 | [ASTRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/astra_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [bdlora fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/bdlora_finetuning) | Unverified | Blocked | Not applicable | Blocked |

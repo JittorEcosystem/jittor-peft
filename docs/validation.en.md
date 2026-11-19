@@ -63,7 +63,7 @@ Upstream example: [`examples/alora_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The upstream ALoRA script completed two training steps and saved the adapter on one RTX 4090 with tiny-random-LlamaForCausalLM and a 24-row local training fixture. Training loss was 10.3881 with zero backend fallback attempts. The final generation example uses default CPU placement. |
+| NVIDIA / CUDA | Verified | The upstream ALoRA script completed two training steps on one RTX 4090 and saved the adapter using tiny-random-LlamaForCausalLM and a 24-row local training fixture. The upstream model_inference entry point generated with the same adapter and CUDA as the default device. The model, input tokens and generated tokens were on CUDA. Both phases recorded zero backend fallback attempts. |
 
 Evidence: `example:alora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |

@@ -63,7 +63,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 单张 RTX 4090 上完成上游 ALoRA 脚本的两步训练并保存 adapter。使用 tiny-random-LlamaForCausalLM 和 24 条本地训练样本。训练 loss 10.3881，后端回退 0 次。后续推理生成使用默认 CPU 放置。 |
+| NVIDIA / CUDA | 已验证 | 单张 RTX 4090 上完成上游 ALoRA 两步训练并保存适配器。使用 tiny-random-LlamaForCausalLM 与 24 条本地训练样本。同一适配器在上游 model_inference 中完成 CUDA 生成。模型、输入 token、生成 token 均在 CUDA，两个阶段后端回退均为 0。 |
 
 证据：`support/results.json` 的 `example:alora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
