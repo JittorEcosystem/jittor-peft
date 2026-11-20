@@ -144,7 +144,7 @@ Upstream example: [`examples/hira_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite hira_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | The official HiRA script loaded the model and tokenized the data on the pinned framework, then exited with status 1 because Transformers Trainer initialization requires torch.npu.manual_seed_all. Candidate 3aab00449f221dfe5924fa739a11e98fab68c23d used q_proj in a two-layer tiny Llama and four synthetic samples on one Ascend 910B3. It completed two optimization steps, evaluation, adapter save and reload with zero CPU fallback and exit status 0. |
 
 See `hira-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 

@@ -144,7 +144,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite hira_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 阻塞 | 官方 HiRA 脚本在固定框架版本上完成模型加载和数据分词，随后 Transformers Trainer 初始化因缺少 torch.npu.manual_seed_all 停止，退出码为 1。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上用两层 tiny Llama 的 q_proj 和四条合成样本完成两次优化更新、评估、适配器保存和重载，CPU 回退为零，退出码为 0。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `hira-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 

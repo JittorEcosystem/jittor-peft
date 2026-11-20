@@ -979,8 +979,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "官方 HiRA 脚本在固定框架版本上完成模型加载和数据分词，随后 Transformers Trainer 初始化因缺少 torch.npu.manual_seed_all 停止，退出码为 1。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上用两层 tiny Llama 的 q_proj 和四条合成样本完成两次优化更新、评估、适配器保存和重载，CPU 回退为零，退出码为 0。",
+            "en": "The official HiRA script loaded the model and tokenized the data on the pinned framework, then exited with status 1 because Transformers Trainer initialization requires torch.npu.manual_seed_all. Candidate 3aab00449f221dfe5924fa739a11e98fab68c23d used q_proj in a two-layer tiny Llama and four synthetic samples on one Ascend 910B3. It completed two optimization steps, evaluation, adapter save and reload with zero CPU fallback and exit status 0."
           }
         }
       }
