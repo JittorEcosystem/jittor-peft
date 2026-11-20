@@ -581,7 +581,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 锁定框架在 RTX 4090 执行原 MonteCLoRA MRPC 脚本，标量 lgamma CUDA 内核引用不存在的 stride 字段。作业 194674。标量修复通过定向测试，继续运行时旧 Wishart 采样器在矩阵乘法混用了 CPU 和 CUDA 张量。作业 194804。 |
+| NVIDIA / CUDA | 阻塞 | 锁定框架在 RTX 4090 执行原 MonteCLoRA MRPC 脚本，标量 lgamma CUDA 内核引用不存在的 stride 字段。作业 194674。标量修复通过定向测试，继续运行时旧 Wishart 采样器在矩阵乘法混用了 CPU 和 CUDA 张量。作业 194804。 CUDA Gamma 采样和梯度已通过设备回归，作业 195258。完整 MRPC 训练仍待 Wishart 路径验证。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -866,7 +866,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 锁定框架与集成提交 10ba0dd8 上，原 SuperTuning 在首次训练前向访问 Linear 的 hook 表时停止。加入框架 hook 表修复后，RTX 4090 上的未修改上游脚本在同一 tiny Llama 和本地样本上完成一轮及 4 次更新，4 个 adapter 张量和 6 个优化器张量均为有限值，后端回退 0 次。作业 195075 和 195090。 |
+| NVIDIA / CUDA | 阻塞 | 锁定框架与集成提交 10ba0dd8 上，原 SuperTuning 在首次训练前向访问 Linear 的 hook 表时停止。加入框架 hook 表修复后，RTX 4090 上的未修改上游脚本在同一 tiny Llama 和本地样本上完成一轮及 4 次更新，4 个 adapter 张量和 6 个优化器张量均为有限值，后端回退 0 次。作业 195075 和 195090。 合并模块钩子与版本化权重候选 71c31c46 后，作业 195143 通过 51 项回归，并复现四次更新及逐字节一致的 adapter。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

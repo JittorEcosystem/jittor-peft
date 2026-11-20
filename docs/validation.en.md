@@ -581,7 +581,7 @@ Upstream example: [`examples/monteclora_finetuning`](https://github.com/huggingf
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The original MonteCLoRA MRPC script on the locked framework failed on RTX 4090 because the scalar lgamma kernel referenced a missing stride field, job 194674. The scalar fix passed targeted testing. A later replay exposed mixed CPU/CUDA operands in the legacy Wishart sampler, job 194804. |
+| NVIDIA / CUDA | Blocked | The original MonteCLoRA MRPC script on the locked framework failed on RTX 4090 because the scalar lgamma kernel referenced a missing stride field, job 194674. The scalar fix passed targeted testing. A later replay exposed mixed CPU/CUDA operands in the legacy Wishart sampler, job 194804. The CUDA Gamma sampler and its pathwise gradient passed the device regression in job 195258. The full MRPC run still needs the Wishart path validated. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -866,7 +866,7 @@ Upstream example: [`examples/supertuning_finetuning`](https://github.com/hugging
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The stock SuperTuning script stopped on the locked framework and integrated commit 10ba0dd8 while accessing Linear hook tables during its first training forward. With the framework hook-table fix, the unchanged script completed one epoch and four updates with the same tiny Llama and local fixture on one RTX 4090. All four adapter tensors and six optimizer tensors were finite, with zero backend fallbacks. Slurm jobs 195075 and 195090. |
+| NVIDIA / CUDA | Blocked | The stock SuperTuning script stopped on the locked framework and integrated commit 10ba0dd8 while accessing Linear hook tables during its first training forward. With the framework hook-table fix, the unchanged script completed one epoch and four updates with the same tiny Llama and local fixture on one RTX 4090. All four adapter tensors and six optimizer tensors were finite, with zero backend fallbacks. Slurm jobs 195075 and 195090. The combined module-hook and versioned state-dict snapshot 71c31c46 passed 51 regressions in job 195143 and reproduced all four optimizer updates and a byte-identical adapter. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

@@ -1452,8 +1452,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "锁定框架在 RTX 4090 执行原 MonteCLoRA MRPC 脚本，标量 lgamma CUDA 内核引用不存在的 stride 字段。作业 194674。标量修复通过定向测试，继续运行时旧 Wishart 采样器在矩阵乘法混用了 CPU 和 CUDA 张量。作业 194804。",
-            "en": "The original MonteCLoRA MRPC script on the locked framework failed on RTX 4090 because the scalar lgamma kernel referenced a missing stride field, job 194674. The scalar fix passed targeted testing. A later replay exposed mixed CPU/CUDA operands in the legacy Wishart sampler, job 194804."
+            "zh": "锁定框架在 RTX 4090 执行原 MonteCLoRA MRPC 脚本，标量 lgamma CUDA 内核引用不存在的 stride 字段。作业 194674。标量修复通过定向测试，继续运行时旧 Wishart 采样器在矩阵乘法混用了 CPU 和 CUDA 张量。作业 194804。 CUDA Gamma 采样和梯度已通过设备回归，作业 195258。完整 MRPC 训练仍待 Wishart 路径验证。",
+            "en": "The original MonteCLoRA MRPC script on the locked framework failed on RTX 4090 because the scalar lgamma kernel referenced a missing stride field, job 194674. The scalar fix passed targeted testing. A later replay exposed mixed CPU/CUDA operands in the legacy Wishart sampler, job 194804. The CUDA Gamma sampler and its pathwise gradient passed the device regression in job 195258. The full MRPC run still needs the Wishart path validated."
           }
         },
         "rocm": {
@@ -2199,8 +2199,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "锁定框架与集成提交 10ba0dd8 上，原 SuperTuning 在首次训练前向访问 Linear 的 hook 表时停止。加入框架 hook 表修复后，RTX 4090 上的未修改上游脚本在同一 tiny Llama 和本地样本上完成一轮及 4 次更新，4 个 adapter 张量和 6 个优化器张量均为有限值，后端回退 0 次。作业 195075 和 195090。",
-            "en": "The stock SuperTuning script stopped on the locked framework and integrated commit 10ba0dd8 while accessing Linear hook tables during its first training forward. With the framework hook-table fix, the unchanged script completed one epoch and four updates with the same tiny Llama and local fixture on one RTX 4090. All four adapter tensors and six optimizer tensors were finite, with zero backend fallbacks. Slurm jobs 195075 and 195090."
+            "zh": "锁定框架与集成提交 10ba0dd8 上，原 SuperTuning 在首次训练前向访问 Linear 的 hook 表时停止。加入框架 hook 表修复后，RTX 4090 上的未修改上游脚本在同一 tiny Llama 和本地样本上完成一轮及 4 次更新，4 个 adapter 张量和 6 个优化器张量均为有限值，后端回退 0 次。作业 195075 和 195090。 合并模块钩子与版本化权重候选 71c31c46 后，作业 195143 通过 51 项回归，并复现四次更新及逐字节一致的 adapter。",
+            "en": "The stock SuperTuning script stopped on the locked framework and integrated commit 10ba0dd8 while accessing Linear hook tables during its first training forward. With the framework hook-table fix, the unchanged script completed one epoch and four updates with the same tiny Llama and local fixture on one RTX 4090. All four adapter tensors and six optimizer tensors were finite, with zero backend fallbacks. Slurm jobs 195075 and 195090. The combined module-hook and versioned state-dict snapshot 71c31c46 passed 51 regressions in job 195143 and reproduced all four optimizer updates and a byte-identical adapter."
           }
         },
         "rocm": {
