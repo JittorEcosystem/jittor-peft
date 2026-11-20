@@ -570,7 +570,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 已验证 | 锁定 Jittor 在单张 RTX 4090 上执行原版 MiSS 脚本。Qwen2.5-0.5B 在默认 IMDb train[:1%] 的 250 条样本上训练一轮，序列长度 128，完成 63 次更新和 31,265 个 token。保存 168 个有限、非零的适配器张量，训练损失 3.27265，后端回退 0 次。作业 195786。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7046966379) |
+
+证据：`support/results.json` 的 `example:miss-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

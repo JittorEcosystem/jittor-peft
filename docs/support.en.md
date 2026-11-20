@@ -46,7 +46,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [LoRA GA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lora_ga_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [LoRA-FA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lorafa_finetune) | Unverified | Blocked | Not applicable | Blocked |
 | [MICA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/mica_finetuning) | Unverified | Verified | Not applicable | Blocked |
-| [MISS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/miss_finetuning) | Unverified | Blocked | Not applicable | Blocked |
+| [MISS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/miss_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [MonteCLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [Multiple adapters](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multi_adapter_examples) | Unverified | Blocked | Not applicable | Blocked |
 | [Multilayer perceptron](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron) | Unverified | Blocked | Not applicable | Blocked |
