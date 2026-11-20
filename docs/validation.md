@@ -688,7 +688,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器。MiCA 的 SVD 初始化使用框架的主机 NumPy 回调。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。使用候选 d1876c79328d1c4c6f223a2b5632035cc8a7b739 禁用 NumPy SVD 后，原脚本仍在初始化适配器时触发主机 SVD 调用，设备端初始化待验证。 |
+| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器。MiCA 的 SVD 初始化使用框架的主机 NumPy 回调。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。使用候选 d1876c79328d1c4c6f223a2b5632035cc8a7b739 禁用 NumPy SVD 后，原脚本仍在初始化适配器时触发主机 SVD 调用，本地副本将模型加载位置显式设为 npu:0，并关闭梯度检查点。该配置在禁用 NumPy SVD 的情况下完成设备端初始化、两次更新和适配器保存。 |
 
 <a id="miss-finetuning"></a>
 
