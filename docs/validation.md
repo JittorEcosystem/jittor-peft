@@ -791,7 +791,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。 |
+| NVIDIA / CUDA | 已验证 | 固定 Jittor 在 RTX 4090 运行原 Accelerate P-Tuning 分类脚本，使用 tiny BERT 和完整 GLUE MRPC，完成一轮、459 个训练批次和 51 个验证批次。F1 0.8122，准确率 0.6838。保存的 prompt adapter 和分类头为有限值，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:sequence-classification:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

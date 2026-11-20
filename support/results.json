@@ -1106,6 +1106,42 @@
         "zh": "固定 Jittor 在 RTX 4090 以 tiny BERT 和缓存的 Amazon ESCI 数据运行官方语义检索脚本的默认全参数分支。完成两步和验证，ROC AUC 0.5580。权重为有限值，85 个张量与初始值不同，后端回退 0 次。",
         "en": "The official semantic search script's default full-parameter branch ran on pinned Jittor and an RTX 4090 with tiny BERT and cached Amazon ESCI. It completed two steps and validation with ROC AUC 0.5580. Saved tensors were finite, 85 changed from initialization, and fallback was zero."
       }
+    },
+    "example:sequence-classification:cuda": {
+      "kind": "example",
+      "device": "cuda",
+      "backend": "jittor",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_path": "examples/sequence_classification",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "194520",
+      "training_steps": 459,
+      "epoch": 1,
+      "evaluation": {
+        "accuracy": 0.6838235294117647,
+        "f1": 0.8122270742358079
+      },
+      "adapter_type": "P_TUNING",
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 33812480,
+      "run_log_sha256": "4065eb7496a7d5991c995f8ca6903ed0708eda1914deb00e9f285b16714ea26c",
+      "adapter_checkpoint_sha256": "6b05e501cc62c4f334f5ea3dcdfc0d67cf228e4ba8863a2cdfd2bc3292835b0c",
+      "scope": {
+        "zh": "固定 Jittor 在 RTX 4090 运行原 Accelerate P-Tuning 分类脚本，使用 tiny BERT 和完整 GLUE MRPC，完成一轮、459 个训练批次和 51 个验证批次。F1 0.8122，准确率 0.6838。保存的 prompt adapter 和分类头为有限值，后端回退 0 次。",
+        "en": "The original Accelerate P-Tuning classification script ran on pinned Jittor and RTX 4090 with tiny BERT and full GLUE MRPC. It completed one epoch with 459 training and 51 validation batches, F1 0.8122, and accuracy 0.6838. The saved prompt adapter and classifier tensors were finite, with zero backend fallback."
+      }
     }
   }
 }

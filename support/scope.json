@@ -2012,10 +2012,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:sequence-classification:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。",
-            "en": "The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback."
+            "zh": "固定 Jittor 在 RTX 4090 运行原 Accelerate P-Tuning 分类脚本，使用 tiny BERT 和完整 GLUE MRPC，完成一轮、459 个训练批次和 51 个验证批次。F1 0.8122，准确率 0.6838。保存的 prompt adapter 和分类头为有限值，后端回退 0 次。",
+            "en": "The original Accelerate P-Tuning classification script ran on pinned Jittor and RTX 4090 with tiny BERT and full GLUE MRPC. It completed one epoch with 459 training and 51 validation batches, F1 0.8122, and accuracy 0.6838. The saved prompt adapter and classifier tensors were finite, with zero backend fallback."
           }
         },
         "rocm": {
