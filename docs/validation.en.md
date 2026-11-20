@@ -39,7 +39,7 @@ Upstream example: [`examples/causal_language_modeling`](https://github.com/huggi
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite peft_ln_tuning_clm.ipynb,peft_prefix_tuning_clm.ipynb,peft_prompt_tuning_clm.ipynb |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Running official peft_lora_clm_accelerate_ds_zero3_offload.py in the pinned Jittor environment on Ascend 910B3 exited with status 1. The missing torch.npu.manual_seed_all raised AttributeError. |
 
 See `causal-language-modeling:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -84,7 +84,7 @@ Upstream example: [`examples/feature_extraction`](https://github.com/huggingface
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite examples/feature_extraction/peft_lora_embedding_semantic_search.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of official peft_lora_embedding_semantic_search.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading intfloat/e5-large-v2. The required model config or tokenizer files were absent from the local cache. |
 
 See `feature-extraction:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -99,7 +99,7 @@ Upstream example: [`examples/frod_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite frod_text_classification.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of official frod_text_classification.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading data. The local cache did not contain nyu-mll/glue. |
 
 See `frod-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -249,7 +249,7 @@ Upstream example: [`examples/sequence_classification`](https://github.com/huggin
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite examples/sequence_classification/peft_no_lora_accelerate.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from Prompt_Tuning.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the tokenizer for roberta-large from the local cache. |
 
 See `sequence-classification:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -264,7 +264,7 @@ Upstream example: [`examples/sft`](https://github.com/huggingface/peft/tree/c77c
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Running official train.py --help in the pinned Jittor environment on Ascend 910B3 exited with status 1. The missing trl raised ModuleNotFoundError. |
 
 See `sft:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -311,7 +311,7 @@ Upstream example: [`examples/KappaTune`](https://github.com/huggingface/peft/tre
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of official experiments_kappatune_peft.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading Mixtral-8x7B-Instruct-v0.1. The required model config or tokenizer files were absent from the local cache. |
 
 <a id="adamss-finetuning"></a>
 
@@ -350,7 +350,7 @@ Upstream example: [`examples/arrow_multitask`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of official arrow_phi3_mini.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading microsoft/Phi-3-mini-4k-instruct. The required model config or tokenizer files were absent from the local cache. |
 
 <a id="astra-finetuning"></a>
 
@@ -376,7 +376,7 @@ Upstream example: [`examples/bdlora_finetuning`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from bdlora_peft_demo.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the config for meta-llama/Llama-3.2-1B from the local cache. |
 
 <a id="beft-finetuning"></a>
 
@@ -441,7 +441,7 @@ Upstream example: [`examples/conditional_generation`](https://github.com/hugging
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of official peft_adalora_seq2seq.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading data. The local cache did not contain zeroshot/twitter-financial-news-sentiment. |
 
 <a id="corda-finetuning"></a>
 
@@ -467,7 +467,7 @@ Upstream example: [`examples/cpt_finetuning`](https://github.com/huggingface/pef
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from cpt_train_and_inference.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the tokenizer for bigscience/bloom-1b7 from the local cache. |
 
 <a id="deft-dreambooth"></a>
 
@@ -545,7 +545,7 @@ Upstream example: [`examples/evaluation`](https://github.com/huggingface/peft/tr
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from lora-lm-eval.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the config for bert-base-cased from the local cache. |
 
 <a id="fp4-finetuning"></a>
 
@@ -558,7 +558,7 @@ Upstream example: [`examples/fp4_finetuning`](https://github.com/huggingface/pef
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of official finetune_fp4_opt_bnb_peft.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading facebook/opt-350m. The required model config or tokenizer files were absent from the local cache. |
 
 <a id="hra-dreambooth"></a>
 
@@ -584,7 +584,7 @@ Upstream example: [`examples/image_classification`](https://github.com/huggingfa
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from image_classification_peft_lora.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the dataset for food101 from the local cache. |
 
 <a id="int8-training"></a>
 
@@ -597,7 +597,7 @@ Upstream example: [`examples/int8_training`](https://github.com/huggingface/peft
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from Finetune_flan_t5_large_bnb_peft.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the config for google/flan-t5-large from the local cache. |
 
 <a id="kasa-finetuning"></a>
 
@@ -623,7 +623,7 @@ Upstream example: [`examples/loftq_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of official quantize_save_load.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading TinyLlama-1.1B-Chat-v1.0. The required model config or tokenizer files were absent from the local cache. |
 
 <a id="lora-dreambooth"></a>
 
@@ -649,7 +649,7 @@ Upstream example: [`examples/lora_finetuning_transformer_engine`](https://github
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Official lora_finetuning_te.py on pinned Jittor and Ascend 910B3 exited with status 1. The default nvidia/esm2_t6_8M_UR50D checkpoint requested --trust_remote_code and raised ValueError before loading. |
 
 <a id="lora-ga-finetuning"></a>
 
@@ -714,7 +714,7 @@ Upstream example: [`examples/multi_adapter_examples`](https://github.com/hugging
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from Lora_Merging.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the adapter_config.json for smangrul/tinyllama_lora_norobots from the local cache. |
 
 <a id="oft-dreambooth"></a>
 
@@ -753,7 +753,7 @@ Upstream example: [`examples/orthogonal_subspace_learning`](https://github.com/h
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of official osf_continual_learning.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading meta-llama/Llama-3.1-8B-Instruct. The required model config or tokenizer files were absent from the local cache. |
 
 <a id="paca-finetuning"></a>
 
@@ -792,7 +792,7 @@ Upstream example: [`examples/poly`](https://github.com/huggingface/peft/tree/c77
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from peft_poly_seq2seq_with_generate.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the tokenizer for google/flan-t5-xl from the local cache. |
 
 <a id="psoft-finetuning"></a>
 
@@ -818,7 +818,7 @@ Upstream example: [`examples/pvera`](https://github.com/huggingface/peft/tree/c7
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Running official confidence_interval_generation.py in the pinned Jittor environment on Ascend 910B3 exited with status 1. The missing torch.nn.LazyLinear raised ImportError. |
 
 <a id="qalora-finetuning"></a>
 
@@ -844,7 +844,7 @@ Upstream example: [`examples/semantic_segmentation`](https://github.com/huggingf
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from semantic_segmentation_peft_lora.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the dataset for scene_parse_150 from the local cache. |
 
 <a id="shira-finetuning"></a>
 
@@ -883,7 +883,7 @@ Upstream example: [`examples/token_classification`](https://github.com/huggingfa
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline check of asset loading from peft_lora_ner.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the dataset for conll2003 from the local cache. |
 
 <a id="unilora-finetuning"></a>
 
@@ -922,4 +922,4 @@ Upstream example: [`examples/xlora`](https://github.com/huggingface/peft/tree/c7
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Running official xlora_inference_mistralrs.py in the pinned Jittor environment on Ascend 910B3 exited with status 1. The missing mistralrs raised ModuleNotFoundError. |
