@@ -461,8 +461,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "候选 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 补齐 torch.dist 后，在单张 Ascend 910B3 上使用 tiny Llama 和四条合成校准样本完成官方 CorDA 预处理，保存残差模型和初始适配器。使用相同模型、合成校准输入和依赖版本的原生 torch_npu 对照也完成了预处理和保存。原始训练脚本使用 Datasets 5.2.0 时，即使 num_proc=1，分词子进程仍发生段错误。本地副本省略 Dataset.map 的 num_proc 参数后，以四条合成指令完成两次更新并保存适配器。原生 torch_npu 使用同一串行配置也完成两次更新和保存，两侧日志报告的训练损失均为 10.76。预处理和串行训练均零回退、退出码为 0。固定版本也完成了四条校准样本的前向，随后在协方差逆检查中触发 AttributeError，缺少 torch.dist。",
-            "en": "With torch.dist available, candidate 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 ran official CorDA preprocessing on one Ascend 910B3 with tiny Llama and four synthetic calibration samples, saving the residual model and initial adapter. The native torch_npu control with the same model, synthetic calibration inputs, and dependency versions also completed preprocessing and saved both outputs. The original training script hit a tokenizer subprocess segmentation fault with Datasets 5.2.0 even at num_proc=1. A local copy omitting num_proc from Dataset.map completed two updates on four synthetic instructions and saved the trained adapter. Native torch_npu completed the same two updates and save with serial tokenization. Both logs reported a training loss of 10.76. Preprocessing and serial training both exited with status 0 and zero CPU fallback. The pinned framework also completed the four calibration forwards before raising AttributeError at the covariance inverse check because torch.dist was missing."
+            "zh": "候选 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 补齐 torch.dist 后，在单张 Ascend 910B3 上使用 tiny Llama 和四条合成校准样本完成官方 CorDA 预处理，保存残差模型和初始适配器。使用相同模型、合成校准输入和依赖版本的原生 torch_npu 对照也完成了预处理和保存。原始训练脚本使用 Datasets 5.2.0 时，即使 num_proc=1，分词子进程仍发生段错误。本地副本省略 Dataset.map 的 num_proc 参数后，以四条合成指令完成两次更新并保存适配器。原生 torch_npu 使用同一串行配置也完成两次更新和保存，两侧日志报告的训练损失均为 10.76。预处理和串行训练均退出码为 0。协方差矩阵求逆和 SVD 使用主机 NumPy 回调。固定版本也完成了四条校准样本的前向，随后在协方差逆检查中触发 AttributeError，缺少 torch.dist。",
+            "en": "With torch.dist available, candidate 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 ran official CorDA preprocessing on one Ascend 910B3 with tiny Llama and four synthetic calibration samples, saving the residual model and initial adapter. The native torch_npu control with the same model, synthetic calibration inputs, and dependency versions also completed preprocessing and saved both outputs. The original training script hit a tokenizer subprocess segmentation fault with Datasets 5.2.0 even at num_proc=1. A local copy omitting num_proc from Dataset.map completed two updates on four synthetic instructions and saved the trained adapter. Native torch_npu completed the same two updates and save with serial tokenization. Both logs reported a training loss of 10.76. Preprocessing and serial training both exited with status 0. Covariance inversion and SVD used host NumPy callbacks. The pinned framework also completed the four calibration forwards before raising AttributeError at the covariance inverse check because torch.dist was missing."
           }
         }
       }
@@ -1363,8 +1363,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
-            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器。MiCA 的 SVD 初始化使用框架的主机 NumPy 回调。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter. MiCA used the framework's host NumPy callback for SVD initialization. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
           }
         }
       }
@@ -1574,8 +1574,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。集成固定版本仍待复验。",
-            "en": "Local candidate f1b442c10 ran the official OLoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed QR initialization, two optimizer steps, evaluation and adapter export. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending."
+            "zh": "本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。QR 初始化使用框架的主机 NumPy 回调。集成固定版本仍待复验。",
+            "en": "Local candidate f1b442c10 ran the official OLoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed QR initialization, two optimizer steps, evaluation and adapter export. Backend fallback was forbidden and the exit status was 0. QR initialization used the framework's host NumPy callback. Validation against the integration pin is pending."
           }
         }
       }
@@ -1713,8 +1713,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
-            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器。PiSSA 的 SVD 初始化使用框架的主机 NumPy 回调。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter. PiSSA used the framework's host NumPy callback for SVD initialization. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
           }
         }
       }
