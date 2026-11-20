@@ -691,7 +691,9 @@ Upstream example: [`examples/pissa_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Verified | Stock PiSSA ran with default PiSSA initialization and Qwen2.5-0.5B on locked Jittor and one RTX 4090. One epoch over all 250 IMDb train[:1%] examples at sequence length 128 completed 63 updates and 31,265 tokens. It saved 336 finite, nonzero adapter tensors with a training loss of 3.30957 and zero backend fallback. Slurm 195809. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047071209) |
+
+Evidence: `example:pissa-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

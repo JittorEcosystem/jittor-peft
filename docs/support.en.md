@@ -55,7 +55,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [orthogonal subspace learning example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/orthogonal_subspace_learning) | Unverified | Blocked | Not applicable | Blocked |
 | [PaCA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/paca_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [PEANUT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning) | Unverified | Verified | Not applicable | Blocked |
-| [PiSSA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pissa_finetuning) | Unverified | Blocked | Not applicable | Blocked |
+| [PiSSA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pissa_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [Poly](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/poly) | Unverified | Blocked | Not applicable | Blocked |
 | [PSoft fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/psoft_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [PVERA example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pvera) | Unverified | Blocked | Not applicable | Blocked |

@@ -55,7 +55,7 @@
 | [orthogonal subspace learning 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/orthogonal_subspace_learning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [PaCA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/paca_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [PEANUT 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
-| [PiSSA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pissa_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [PiSSA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pissa_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [Poly 多适配器](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/poly) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [PSoft 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/psoft_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [PVERA 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/pvera) | 未验证 | 阻塞 | 不适用 | 阻塞 |

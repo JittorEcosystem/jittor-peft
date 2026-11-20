@@ -1551,6 +1551,98 @@
         "zh": "锁定 Jittor 在单张 RTX 4090 上执行原版 MiSS 脚本。Qwen2.5-0.5B 在默认 IMDb train[:1%] 的 250 条样本上训练一轮，序列长度 128，完成 63 次更新和 31,265 个 token。保存 168 个有限、非零的适配器张量，训练损失 3.27265，后端回退 0 次。作业 195786。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7046966379)",
         "en": "The stock MiSS script ran on locked Jittor and one RTX 4090 with Qwen2.5-0.5B, all 250 IMDb train[:1%] examples, and sequence length 128. One epoch completed 63 updates and 31,265 tokens. The script saved 168 finite, nonzero adapter tensors. Training loss was 3.27265 with zero backend fallback. Slurm 195786. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7046966379)"
       }
+    },
+    "example:pissa-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/pissa_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "trl": "0.16.1"
+      },
+      "command": [
+        "python",
+        "examples/pissa_finetuning/pissa_finetuning.py",
+        "--base_model_name_or_path",
+        "Qwen/Qwen2.5-0.5B",
+        "--data_path",
+        "stanfordnlp/imdb",
+        "--dataset_split",
+        "train[:1%]",
+        "--dataset_field",
+        "text",
+        "label",
+        "--bits",
+        "fp32",
+        "--num_train_epochs",
+        "1",
+        "--per_device_train_batch_size",
+        "4",
+        "--max_length",
+        "128",
+        "--seed",
+        "42",
+        "--logging_steps",
+        "5",
+        "--report_to",
+        "none",
+        "--save_strategy",
+        "no",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "runtime_conditions": {
+        "JT_AUTO_FLUSH_OPS": 0,
+        "JT_NO_FUSE": 0,
+        "init_lora_weights": "pissa"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "195809",
+      "training_rows": 250,
+      "optimizer_steps": 63,
+      "training_tokens": 31265,
+      "epochs": 1,
+      "training_metrics": {
+        "epoch": 1.0,
+        "mean_token_accuracy": 0.39413822690645856,
+        "num_tokens": 31265.0,
+        "step": 63,
+        "total_flos": 70405693440000.0,
+        "train_loss": 3.309572492327009,
+        "train_runtime": 47.5485,
+        "train_samples_per_second": 5.258,
+        "train_steps_per_second": 1.325
+      },
+      "input_manifest": {
+        "model": "Qwen/Qwen2.5-0.5B",
+        "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+        "dataset": "stanfordnlp/imdb",
+        "dataset_revision": "e6281661ce1c48d982bc483cf8a173c1bbeb5d31",
+        "sha256": {
+          "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+          "train-00000-of-00001.parquet": "db47d16b5c297cc0dd625e519c81319c24c9149e70e8496de5475f6fa928342c"
+        }
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 4522520576,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "f2b8b704d744132d54dfb18491cee9185a6ed01175cc3031925052bbf20cde3f",
+      "adapter_checkpoint_sha256": "95d908ca452e55c9073db32688bafba38e550946fd1f15fe5ba2f8daf8727b54",
+      "finite_nonzero_adapter_tensors": 336,
+      "scope": {
+        "zh": "锁定 Jittor 在单张 RTX 4090 上执行原版 PiSSA 脚本，使用默认 PiSSA 初始化和 Qwen2.5-0.5B。默认 IMDb train[:1%] 的 250 条样本完成一轮，序列长度 128，63 次更新和 31,265 个 token。保存 336 个有限、非零的适配器张量，训练损失 3.30957，后端回退 0 次。作业 195809。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047071209)",
+        "en": "Stock PiSSA ran with default PiSSA initialization and Qwen2.5-0.5B on locked Jittor and one RTX 4090. One epoch over all 250 IMDb train[:1%] examples at sequence length 128 completed 63 updates and 31,265 tokens. It saved 336 finite, nonzero adapter tensors with a training loss of 3.30957 and zero backend fallback. Slurm 195809. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047071209)"
+      }
     }
   }
 }
