@@ -281,7 +281,7 @@ Upstream example: [`examples/supertuning_finetuning`](https://github.com/hugging
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite supertuning_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Local candidate 112755ab1a41ab5153521ba081bf25e3b8610560 loaded a two-layer tiny Llama and synthetic data on one Ascend 910B3. The official Super-Tuning script exited with status 1 on the first forward pass when the adapter inspected the base Linear's missing _forward_hooks attribute. |
+| Ascend | Blocked | With module hook tables exposed in local candidate 53e6172fe9b9b3db2583fcefd499caea3610920f, the official Super-Tuning script completed one epoch on one Ascend 910B3 with a two-layer tiny Llama, q_proj and four synthetic training records. It saved the adapter and RNG checkpoint with fallback forbidden and exit status 0. Validation against the integration pin is pending. |
 
 See `supertuning-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 

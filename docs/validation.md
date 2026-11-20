@@ -281,7 +281,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite supertuning_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上加载两层 tiny Llama 和合成数据，进入官方 Super-Tuning 训练。适配器在首次前向读取基座 Linear 的 _forward_hooks 时因属性缺失中止，退出码为 1。 |
+| Ascend | 阻塞 | 本地候选 53e6172fe9b9b3db2583fcefd499caea3610920f 发布模块钩子表后，官方 Super-Tuning 脚本在 1 张 Ascend 910B3 上使用两层 tiny Llama、q_proj 和 4 条合成训练记录完成一轮训练，保存了适配器与随机状态检查点。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `supertuning-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 

@@ -2162,8 +2162,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上加载两层 tiny Llama 和合成数据，进入官方 Super-Tuning 训练。适配器在首次前向读取基座 Linear 的 _forward_hooks 时因属性缺失中止，退出码为 1。",
-            "en": "Local candidate 112755ab1a41ab5153521ba081bf25e3b8610560 loaded a two-layer tiny Llama and synthetic data on one Ascend 910B3. The official Super-Tuning script exited with status 1 on the first forward pass when the adapter inspected the base Linear's missing _forward_hooks attribute."
+            "zh": "本地候选 53e6172fe9b9b3db2583fcefd499caea3610920f 发布模块钩子表后，官方 Super-Tuning 脚本在 1 张 Ascend 910B3 上使用两层 tiny Llama、q_proj 和 4 条合成训练记录完成一轮训练，保存了适配器与随机状态检查点。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "With module hook tables exposed in local candidate 53e6172fe9b9b3db2583fcefd499caea3610920f, the official Super-Tuning script completed one epoch on one Ascend 910B3 with a two-layer tiny Llama, q_proj and four synthetic training records. It saved the adapter and RNG checkpoint with fallback forbidden and exit status 0. Validation against the integration pin is pending."
           }
         }
       }
