@@ -805,7 +805,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 使用 TRL 1.2.0 和本地 tiny Llama 运行官方 PSoft 脚本。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在 Ascend Trainer 迁移模型时遇到 setitem 的 CPU 与 NPU 设备不匹配错误，尚未开始训练。固定版本使用完整训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。 |
+| Ascend | 阻塞 | 固定框架版本在 Trainer 初始化时因缺少 torch.npu.manual_seed_all 退出。候选 f22015a061489625fe551161326456745aac3baa 修复了非持久 buffer 视图从 CPU 向 NPU 的迁移。在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，官方 PSoft 脚本完成两次更新和适配器保存，CPU 回退为零，退出码为 0。 |
 
 <a id="pvera"></a>
 

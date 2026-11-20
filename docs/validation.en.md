@@ -805,7 +805,7 @@ Upstream example: [`examples/psoft_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Ran the official PSoft script with TRL 1.2.0 and local tiny Llama. On Ascend, candidate 3aab00449f221dfe5924fa739a11e98fab68c23d hit a CPU and NPU setitem device mismatch while Trainer moved the model, before training began. With full training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. |
+| Ascend | Blocked | The pinned framework exited during Trainer initialization because torch.npu.manual_seed_all was missing. Candidate f22015a061489625fe551161326456745aac3baa corrected CPU-to-NPU migration of a non-persistent buffer view. With TRL 1.2.0, a two-layer tiny Llama, four synthetic samples, and gradient checkpointing disabled, the official PSoft script completed two updates and saved the adapter on one Ascend 910B3 with zero CPU fallback and exit status 0. |
 
 <a id="pvera"></a>
 

@@ -1783,8 +1783,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "使用 TRL 1.2.0 和本地 tiny Llama 运行官方 PSoft 脚本。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在 Ascend Trainer 迁移模型时遇到 setitem 的 CPU 与 NPU 设备不匹配错误，尚未开始训练。固定版本使用完整训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
-            "en": "Ran the official PSoft script with TRL 1.2.0 and local tiny Llama. On Ascend, candidate 3aab00449f221dfe5924fa739a11e98fab68c23d hit a CPU and NPU setitem device mismatch while Trainer moved the model, before training began. With full training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
+            "zh": "固定框架版本在 Trainer 初始化时因缺少 torch.npu.manual_seed_all 退出。候选 f22015a061489625fe551161326456745aac3baa 修复了非持久 buffer 视图从 CPU 向 NPU 的迁移。在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，官方 PSoft 脚本完成两次更新和适配器保存，CPU 回退为零，退出码为 0。",
+            "en": "The pinned framework exited during Trainer initialization because torch.npu.manual_seed_all was missing. Candidate f22015a061489625fe551161326456745aac3baa corrected CPU-to-NPU migration of a non-persistent buffer view. With TRL 1.2.0, a two-layer tiny Llama, four synthetic samples, and gradient checkpointing disabled, the official PSoft script completed two updates and saved the adapter on one Ascend 910B3 with zero CPU fallback and exit status 0."
           }
         }
       }
