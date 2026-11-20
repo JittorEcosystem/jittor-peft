@@ -461,8 +461,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "候选 b3eb2b387c31ae591d7846750be8107ce3f06919 在单张 Ascend 910B3 上运行官方 CorDA 预处理脚本，使用 tiny Llama 和预先写入上游校准缓存的四条合成样本。四条样本均完成前向计算，随后在检查协方差矩阵的逆时因缺少 torch.dist 退出，退出码为 1，微调尚未开始。固定框架版本待复验。",
+            "en": "On one Ascend 910B3, candidate b3eb2b387c31ae591d7846750be8107ce3f06919 ran the official CorDA preprocessing script with tiny Llama and four synthetic samples supplied through the upstream calibration cache. All four forward passes completed. The script exited with status 1 when checking the covariance inverse because torch.dist was missing. Fine-tuning and verification on the pinned framework remain pending."
           }
         }
       }

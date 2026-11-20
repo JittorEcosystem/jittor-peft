@@ -454,7 +454,7 @@ Upstream example: [`examples/corda_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | On one Ascend 910B3, candidate b3eb2b387c31ae591d7846750be8107ce3f06919 ran the official CorDA preprocessing script with tiny Llama and four synthetic samples supplied through the upstream calibration cache. All four forward passes completed. The script exited with status 1 when checking the covariance inverse because torch.dist was missing. Fine-tuning and verification on the pinned framework remain pending. |
 
 <a id="cpt-finetuning"></a>
 
