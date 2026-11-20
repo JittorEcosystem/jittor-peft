@@ -186,7 +186,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 AdaLoRA 序列到序列脚本使用官方 BART-base 和 Twitter Financial News Sentiment。原生 PyTorch 在单张 RTX 4090 完成 8 个 epoch、8,592 次更新与 955 条验证样本，保存并重载 288 个 adapter 张量进行生成。Datasets 3.6.0 的单进程预处理让锁定 Jittor f0e862552 进入训练，随后在动态 rank 分配的 kthvalue 调用内因 cub_argsort 输入设备混用停止。该结果覆盖本目录的 AdaLoRA 脚本。作业 195962、195965、195972、195973。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7050462939) 集成候选加 CUDA 排序和布尔列表索引后完成 8 轮、8,592 次更新、955 条验证记录，并保存 288 个有限张量，CUDA 回退 0 次。原生 PyTorch 用同一产物在 CUDA 生成成功。Jittor 重载生成时在零秩矩阵乘法的 reshape 处报错。作业 196100、196234。 [保存和重载记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053147140) |
+| NVIDIA / CUDA | 阻塞 | 原版 AdaLoRA 序列到序列脚本使用官方 BART-base 和 Twitter Financial News Sentiment。原生 PyTorch 在单张 RTX 4090 完成 8 个 epoch、8,592 次更新与 955 条验证样本，保存并重载 288 个 adapter 张量进行生成。Datasets 3.6.0 的单进程预处理让锁定 Jittor f0e862552 进入训练，随后在动态 rank 分配的 kthvalue 调用内因 cub_argsort 输入设备混用停止。该结果覆盖本目录的 AdaLoRA 脚本。作业 195962、195965、195972、195973。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7050462939) 集成候选加 CUDA 排序和布尔列表索引后完成 8 轮、8,592 次更新、955 条验证记录，并保存 288 个有限张量，CUDA 回退 0 次。用同一产物在 CUDA 重载后，Jittor 与原生生成的 token 完全一致。原版最后一段 CPU 生成在零秩矩阵乘法的 reshape 处报错。 [CUDA 重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053241880)作业 196100、196234。 [保存和重载记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053147140) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
