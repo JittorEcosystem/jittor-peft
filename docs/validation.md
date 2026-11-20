@@ -810,7 +810,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。 |
+| NVIDIA / CUDA | 已验证 | 固定版本 Jittor 在 RTX 4090 上运行原 PEFT/TRL SFT 脚本。使用 tiny-random-GPT2、LoRA c_attn 和完整 9,846 条 Guanaco 训练集，完成一轮、9,846 次优化器更新及 1,243,461 个训练 token。Loss 为 6.8121，adapter 与 Adam 动量张量均为有限值，后端回退 0 次。Slurm 194682。 |
+
+证据：`support/results.json` 的 `example:sft:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

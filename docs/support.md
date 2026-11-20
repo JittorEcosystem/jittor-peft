@@ -64,7 +64,7 @@
 | [RoAd 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [语义分割](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/semantic_segmentation) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [序列分类](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification) | 未验证 | 已验证 | 不适用 | 阻塞 |
-| [SFT](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft) | 未验证 | 未验证 | 不适用 | 阻塞 |
+| [SFT](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [Shadow 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shadow_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [ShiRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shira_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [Stable Diffusion](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/stable_diffusion) | 未验证 | 阻塞 | 不适用 | 阻塞 |

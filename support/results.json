@@ -1333,6 +1333,73 @@
         "zh": "官方非量化 DoRA 脚本在 RTX 4090 上用 tiny Llama 和 56 条合成训练样本完成一轮，启用 DoRA 和 FP16。4 个训练步中，梯度缩放器因首步溢出跳过一次更新，随后完成 3 次有限优化器更新。6 个 adapter 张量均为有限值，两个零初始化的 B 权重已更新，CUDA 回退 0 次。",
         "en": "The official non-quantized DoRA script completed one epoch with tiny Llama and 56 synthetic training rows on an RTX 4090 with DoRA and FP16 enabled. The loss scaler skipped one of four steps after an initial gradient overflow, then completed three finite optimizer updates. All six adapter tensors were finite, both zero-initialized B weights changed, and CUDA fallback was zero."
       }
+    },
+    "example:sft:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/sft",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/sft/train.py",
+        "--model_name_or_path",
+        "hf-internal-testing/tiny-random-gpt2",
+        "--dataset_name",
+        "timdettmers/openassistant-guanaco",
+        "--use_peft_lora",
+        "--lora_target_modules",
+        "c_attn",
+        "--max_length",
+        "128",
+        "--num_train_epochs",
+        "1",
+        "--per_device_train_batch_size",
+        "1",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "194682",
+      "training_steps": 9846,
+      "optimizer_steps": 9846,
+      "train_loss": 6.812142715593579,
+      "input_manifest": {
+        "model_revision": "71034c5d8bde858ff824298bdedc65515b97d2b9",
+        "dataset_revision": "831dabac2283d99420cda0b673d7a2a43849f17a",
+        "parts": {
+          "openassistant_best_replies_eval.jsonl": {
+            "rows": 518,
+            "sha256": "2a4e3f246789fffd5362d4b554ceb44348dd281862222f8237ae8c1f6d13bc3c"
+          },
+          "openassistant_best_replies_train.jsonl": {
+            "rows": 9846,
+            "sha256": "1f618537b3577f7863450b6f2e9121a2dc783f00a29e47cc7500e4ec7d646101"
+          }
+        }
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 4946432,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "d62ad200ff71a06a8a72c48149b9bae27927a14eb3731e5f8bc0b64aa159d229",
+      "adapter_checkpoint_sha256": "739304c07602476eb88d623030cf27a475382539a25eefe00d6796f4b5561d08",
+      "finite_adapter_tensors": 10,
+      "nonzero_lora_b_tensors": 5,
+      "scope": {
+        "zh": "固定版本 Jittor 在 RTX 4090 上运行原 PEFT/TRL SFT 脚本。使用 tiny-random-GPT2、LoRA c_attn 和完整 9,846 条 Guanaco 训练集，完成一轮、9,846 次优化器更新及 1,243,461 个训练 token。Loss 为 6.8121，adapter 与 Adam 动量张量均为有限值，后端回退 0 次。Slurm 194682。",
+        "en": "The unchanged PEFT/TRL SFT script ran on pinned Jittor and RTX 4090. Using tiny-random-GPT2, LoRA on c_attn and the complete 9,846-row Guanaco training split, it completed one epoch, 9,846 optimizer updates and 1,243,461 training tokens. Training loss was 6.8121. The adapter and Adam moment tensors were finite, with zero backend fallback. Slurm 194682."
+      }
     }
   }
 }

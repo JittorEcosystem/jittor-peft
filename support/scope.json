@@ -2053,10 +2053,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:sft:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
-            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+            "zh": "固定版本 Jittor 在 RTX 4090 上运行原 PEFT/TRL SFT 脚本。使用 tiny-random-GPT2、LoRA c_attn 和完整 9,846 条 Guanaco 训练集，完成一轮、9,846 次优化器更新及 1,243,461 个训练 token。Loss 为 6.8121，adapter 与 Adam 动量张量均为有限值，后端回退 0 次。Slurm 194682。",
+            "en": "The unchanged PEFT/TRL SFT script ran on pinned Jittor and RTX 4090. Using tiny-random-GPT2, LoRA on c_attn and the complete 9,846-row Guanaco training split, it completed one epoch, 9,846 optimizer updates and 1,243,461 training tokens. Training loss was 6.8121. The adapter and Adam moment tensors were finite, with zero backend fallback. Slurm 194682."
           }
         },
         "rocm": {
