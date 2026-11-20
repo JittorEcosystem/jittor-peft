@@ -1312,8 +1312,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "原版 GPT-2 / WikiText-2 流程在锁定 Jittor f0e86255 和 RTX 4090 上使用 Conv1D 注册 register_full_backward_hook 时失败（作业 195741）。框架 PR #18233 补齐回调，候选版在 CUDA 上完成 64 批梯度估计并进入正式训练。原生 PyTorch 完成三轮 6,885 步训练并保存 24 个有限的适配器张量。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7046319732)",
-            "en": "The stock GPT-2 and WikiText-2 workflow failed on the exact locked Jittor f0e86255 and RTX 4090 when Conv1D registered register_full_backward_hook (Slurm 195741). Framework PR #18233 adds the hook. The candidate completed all 64 gradient-estimation batches and entered CUDA training. Native PyTorch completed three epochs and 6,885 updates and saved 24 finite adapter tensors. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7046319732)"
+            "zh": "锁定 Jittor f0e86255 在 RTX 4090 上运行原版 GPT-2 / WikiText-2 脚本时，Conv1D 缺少 register_full_backward_hook（作业 195741）。框架 PR #18233 的候选版在序列长度 512 下完成梯度估计、三轮训练、验证和保存，批大小 16 和 8 分别完成 6,885 和 13,770 次更新。两组最终适配器均含 24 个有限张量，且与各自最佳检查点一致，后端回退 0 次。作业 195737、195746。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047925773)",
+            "en": "Locked Jittor f0e86255 on RTX 4090 fails because Conv1D lacks register_full_backward_hook in the stock GPT-2 and WikiText-2 example (Slurm 195741). The framework PR #18233 candidate completed gradient estimation, three training epochs, validation, and saving at sequence length 512. Batch sizes 16 and 8 completed 6,885 and 13,770 updates. Each final adapter has 24 finite tensors and matches its best checkpoint with zero backend fallback. Slurm 195737 and 195746. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047925773)"
           }
         },
         "rocm": {
