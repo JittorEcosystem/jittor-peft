@@ -251,7 +251,7 @@ Upstream example: [`examples/delora_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | With the pinned Jittor version on an RTX 4090, the original DeLoRA script ran one epoch and four reported steps with tiny Llama and a local fixture and saved TensorBoard events and an adapter. There were zero backend fallbacks. Six of eight saved adapter tensors contain NaN, so training still needs validation. |
+| NVIDIA / CUDA | Blocked | With the pinned Jittor version on an RTX 4090, the original DeLoRA script ran one epoch and four reported steps with tiny Llama and a local fixture and saved TensorBoard events and an adapter. There were zero backend fallbacks. Six of eight saved adapter tensors contain NaN, so training still needs validation. With the L2 zero-norm gradient fix on `0ab80932e`, the same recipe completed with all eight adapter tensors finite, updated delora_B weights, and zero backend fallback. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -329,7 +329,9 @@ Upstream example: [`examples/feature_extraction`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback. |
+| NVIDIA / CUDA | Verified | The official semantic search script's default full-parameter branch ran on pinned Jittor and an RTX 4090 with tiny BERT and cached Amazon ESCI. It completed two steps and validation with ROC AUC 0.5580. Saved tensors were finite, 85 changed from initialization, and fallback was zero. |
+
+Evidence: `example:feature-extraction:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -815,7 +817,9 @@ Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback. |
+| NVIDIA / CUDA | Verified | The original Shadow script ran on pinned Jittor and an RTX 4090 with tiny GPT-2. It completed two steps, saved and locally reloaded the adapter, ran shadow-only generation, and saved the standalone model. Both checkpoints were finite, with zero backend fallback. |
+
+Evidence: `example:shadow-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

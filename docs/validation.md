@@ -251,7 +251,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 在固定 Jittor 版本和 RTX 4090 上，原 DeLoRA 脚本使用 tiny Llama 和本地样本完成一轮、四步，写出 TensorBoard 文件和 adapter。后端回退 0 次。保存的 8 个 adapter 张量中 6 个含 NaN，训练结果待验证。 |
+| NVIDIA / CUDA | 阻塞 | 在固定 Jittor 版本和 RTX 4090 上，原 DeLoRA 脚本使用 tiny Llama 和本地样本完成一轮、四步，写出 TensorBoard 文件和 adapter。后端回退 0 次。保存的 8 个 adapter 张量中 6 个含 NaN，训练结果待验证。 在 `0ab80932e` 加 L2 零范数梯度修复后，同样的训练完成，8 个 adapter 张量均为有限值，delora_B 发生更新，后端回退 0 次。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -329,7 +329,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。 |
+| NVIDIA / CUDA | 已验证 | 固定 Jittor 在 RTX 4090 以 tiny BERT 和缓存的 Amazon ESCI 数据运行官方语义检索脚本的默认全参数分支。完成两步和验证，ROC AUC 0.5580。权重为有限值，85 个张量与初始值不同，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:feature-extraction:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -815,7 +817,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。 |
+| NVIDIA / CUDA | 已验证 | 固定 Jittor 在 RTX 4090 以 tiny GPT-2 运行原 Shadow 脚本，完成两步、保存并本地重载 adapter、运行 shadow-only 生成并导出独立模型。两份权重全部为有限值，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:shadow-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

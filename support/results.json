@@ -1036,6 +1036,76 @@
         "zh": "固定 Jittor 版本和 RTX 4090 上，原 RoAD 脚本使用逐字节核验的 OPT-125M safetensors 转换及 56 条训练、8 条测试的合成输入，完成一轮、4 次迭代和 3 次优化器更新。adapter 和优化器状态为有限值，loss 5.7132，回退 0 次。",
         "en": "On the pinned Jittor version and an RTX 4090, the original RoAD script completed one epoch, four reported steps, and three optimizer updates using the byte-verified OPT-125M safetensors conversion and synthetic 56-train/8-test inputs. The adapter and optimizer tensors were finite. Training loss was 5.7132, and backend fallback was zero."
       }
+    },
+    "example:shadow-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_path": "examples/shadow_finetuning",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "slurm_job_id": "193936",
+      "exit_code": 0,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 7211008,
+      "run_log_sha256": "32897ec30cc735c487f9c4576ed7230c02ad012e9fd057bfcaec45ec5277a1f3",
+      "training_steps": 2,
+      "step_losses": [
+        7.2553,
+        7.2393
+      ],
+      "output_sha256": [
+        "012d4d54c0898521ca9673ffeb32a59f82ac74952a548398ceae0aed83c97e7f",
+        "cdc07216e22db4359479b266b253e0294fdfb36294b12f8761dc67411eb60bef"
+      ],
+      "scope": {
+        "zh": "固定 Jittor 在 RTX 4090 以 tiny GPT-2 运行原 Shadow 脚本，完成两步、保存并本地重载 adapter、运行 shadow-only 生成并导出独立模型。两份权重全部为有限值，后端回退 0 次。",
+        "en": "The original Shadow script ran on pinned Jittor and an RTX 4090 with tiny GPT-2. It completed two steps, saved and locally reloaded the adapter, ran shadow-only generation, and saved the standalone model. Both checkpoints were finite, with zero backend fallback."
+      }
+    },
+    "example:feature-extraction:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_path": "examples/feature_extraction",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "slurm_job_id": "193936",
+      "exit_code": 0,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 10014208,
+      "run_log_sha256": "c395ac2c69cb65248eeaa2b5f5f2596d34b74349596bbbb0c642cafb7ab5f481",
+      "training_steps": 2,
+      "eval_roc_auc": 0.5580398521730271,
+      "changed_tensors": 85,
+      "model_revision": "f171d7baecaf37b5da5a3616d8833b9969753535",
+      "model_checkpoint_sha256": "b8c561b07b4647c820655d2277f92cdac1bb9ecd08dda8984a1b266cf738821d",
+      "scope": {
+        "zh": "固定 Jittor 在 RTX 4090 以 tiny BERT 和缓存的 Amazon ESCI 数据运行官方语义检索脚本的默认全参数分支。完成两步和验证，ROC AUC 0.5580。权重为有限值，85 个张量与初始值不同，后端回退 0 次。",
+        "en": "The official semantic search script's default full-parameter branch ran on pinned Jittor and an RTX 4090 with tiny BERT and cached Amazon ESCI. It completed two steps and validation with ROC AUC 0.5580. Saved tensors were finite, 85 changed from initialization, and fallback was zero."
+      }
     }
   }
 }
