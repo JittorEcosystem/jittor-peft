@@ -610,7 +610,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。 |
+| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。 |
 
 <a id="loftq-finetuning"></a>
 
@@ -688,7 +688,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。 |
+| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。 |
 
 <a id="miss-finetuning"></a>
 
@@ -701,7 +701,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。 |
+| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。 |
 
 <a id="multi-adapter-examples"></a>
 
@@ -779,7 +779,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。 |
+| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。 |
 
 <a id="poly"></a>
 
@@ -805,7 +805,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 使用 TRL 1.2.0 和本地 tiny Llama 运行官方 PSoft 脚本。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在 Ascend Trainer 迁移模型时遇到 setitem 的 CPU 与 NPU 设备不匹配错误，尚未开始训练。固定版本的命令行帮助因上游帮助文本中的百分号格式错误退出。 |
+| Ascend | 阻塞 | 使用 TRL 1.2.0 和本地 tiny Llama 运行官方 PSoft 脚本。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在 Ascend Trainer 迁移模型时遇到 setitem 的 CPU 与 NPU 设备不匹配错误，尚未开始训练。固定版本使用完整训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。 |
 
 <a id="pvera"></a>
 
@@ -896,7 +896,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。 |
+| Ascend | 阻塞 | 本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。 |
 
 <a id="waveft-finetuning"></a>
 

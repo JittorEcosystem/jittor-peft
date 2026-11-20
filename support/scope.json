@@ -1119,8 +1119,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
-            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. The pinned runtime completed the CLI preflight. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
           }
         }
       }
@@ -1363,8 +1363,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
-            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. The pinned runtime completed the CLI preflight. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
           }
         }
       }
@@ -1398,8 +1398,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。",
-            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. The pinned runtime completed the CLI preflight."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
           }
         }
       }
@@ -1713,8 +1713,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。",
-            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. The pinned runtime completed the CLI preflight."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
           }
         }
       }
@@ -1783,8 +1783,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "使用 TRL 1.2.0 和本地 tiny Llama 运行官方 PSoft 脚本。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在 Ascend Trainer 迁移模型时遇到 setitem 的 CPU 与 NPU 设备不匹配错误，尚未开始训练。固定版本的命令行帮助因上游帮助文本中的百分号格式错误退出。",
-            "en": "Ran the official PSoft script with TRL 1.2.0 and local tiny Llama. On Ascend, candidate 3aab00449f221dfe5924fa739a11e98fab68c23d hit a CPU and NPU setitem device mismatch while Trainer moved the model, before training began. The pinned runtime could not print CLI help because the upstream help text contains an unescaped percent sign."
+            "zh": "使用 TRL 1.2.0 和本地 tiny Llama 运行官方 PSoft 脚本。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在 Ascend Trainer 迁移模型时遇到 setitem 的 CPU 与 NPU 设备不匹配错误，尚未开始训练。固定版本使用完整训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
+            "en": "Ran the official PSoft script with TRL 1.2.0 and local tiny Llama. On Ascend, candidate 3aab00449f221dfe5924fa739a11e98fab68c23d hit a CPU and NPU setitem device mismatch while Trainer moved the model, before training began. With full training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
           }
         }
       }
@@ -2234,8 +2234,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本已完成命令行预检。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
-            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. The pinned runtime completed the CLI preflight. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
           }
         }
       }
