@@ -675,7 +675,7 @@ Upstream example: [`examples/lorafa_finetune`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Ran the official script with --lorafa, a two-layer tiny Llama, and five synthetic samples on Ascend 910B3. The pinned framework stopped during Trainer initialization because torch.npu.manual_seed_all was missing. Candidate 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 reached the first optimizer step and stopped because Optimizer.state rejected the LoRA-FA string key. The native torch_npu control completed two updates and adapter save with the same model, data, Transformers, Accelerate, and Datasets versions. |
 
 <a id="mica-finetuning"></a>
 
