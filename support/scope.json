@@ -1572,8 +1572,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "候选 d241a7b9f 在 Ascend 910B3 上运行官方 OLoRA 脚本。QR 初始化后，PEFT 冻结基座模型时遇到非叶参数，因修改 requires_grad 失败，尚未进入训练。",
-            "en": "Candidate d241a7b9f ran the official OLoRA script on Ascend 910B3. After QR initialization, PEFT tried to change requires_grad on a non-leaf parameter while freezing the base model and stopped before training."
+            "zh": "本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。集成固定版本仍待复验。",
+            "en": "Local candidate f1b442c10 ran the official OLoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed QR initialization, two optimizer steps, evaluation and adapter export. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending."
           }
         }
       }

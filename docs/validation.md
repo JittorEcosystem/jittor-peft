@@ -738,7 +738,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 候选 d241a7b9f 在 Ascend 910B3 上运行官方 OLoRA 脚本。QR 初始化后，PEFT 冻结基座模型时遇到非叶参数，因修改 requires_grad 失败，尚未进入训练。 |
+| Ascend | 阻塞 | 本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。集成固定版本仍待复验。 |
 
 <a id="orthogonal-subspace-learning"></a>
 

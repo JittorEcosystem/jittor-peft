@@ -738,7 +738,7 @@ Upstream example: [`examples/olora_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Candidate d241a7b9f ran the official OLoRA script on Ascend 910B3. After QR initialization, PEFT tried to change requires_grad on a non-leaf parameter while freezing the base model and stopped before training. |
+| Ascend | Blocked | Local candidate f1b442c10 ran the official OLoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed QR initialization, two optimizer steps, evaluation and adapter export. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending. |
 
 <a id="orthogonal-subspace-learning"></a>
 
