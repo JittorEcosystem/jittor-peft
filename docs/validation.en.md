@@ -529,7 +529,7 @@ Upstream example: [`examples/lora_ga_finetuning`](https://github.com/huggingface
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The stock GPT-2 and WikiText-2 workflow failed on the exact locked Jittor f0e86255 and RTX 4090 when Conv1D registered register_full_backward_hook (Slurm 195741). Framework PR #18233 adds the hook. The candidate completed all 64 gradient-estimation batches and entered CUDA training. Native PyTorch completed three epochs and 6,885 updates and saved 24 finite adapter tensors. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7046319732) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
