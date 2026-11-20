@@ -117,7 +117,9 @@ Upstream example: [`examples/beft_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Verified | The stock BEFT script ran on the locked Jittor revision and one RTX 4090 with mT0-small and Financial PhraseBank all-agree. One epoch covered 500 training examples in 63 batches and all 159 validation examples in 20 batches. Eval loss was 0.76252, all 24 trainable tensors were finite, and JT_NO_FUSE=1 gave zero backend fallbacks. Slurm 195716. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7045986920) |
+
+Evidence: `example:beft-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

@@ -13,7 +13,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Arrow multitask](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/arrow_multitask) | Unverified | Blocked | Not applicable | Blocked |
 | [ASTRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/astra_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [bdlora fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/bdlora_finetuning) | Unverified | Blocked | Not applicable | Blocked |
-| [BeFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/beft_finetuning) | Unverified | Blocked | Not applicable | Blocked |
+| [BeFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/beft_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [BOFT ControlNet example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet) | Unverified | Blocked | Not applicable | Blocked |
 | [BOFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_dreambooth) | Unverified | Blocked | Not applicable | Blocked |
 | [Cartridge self-study](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cartridge_self_study) | Unverified | Blocked | Not applicable | Blocked |
