@@ -252,8 +252,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "固定框架离线运行原始 BEFT 脚本时，首个数据集加载调用因缺少本地 Financial PhraseBank 缓存而退出。候选 4952e8ee2e43d18ebe8201e2322e5fe754622baf 用本地脚本副本、随机初始化的 tiny MT5 和 15 条合成语句，在单张 Ascend 910B3 上完成两次更新和一次评估。相同权重、分割和训练配置的原生 torch_npu 对照也通过。两侧均确认参数位于 NPU。候选与原生训练损失分别为 23.8275 和 23.8453，评估损失分别为 25.7028 和 25.6819。原示例的模型和数据仍待验收。",
+            "en": "An offline run of the original BEFT script on the pinned framework exited at the first dataset load because Financial PhraseBank was absent from the local cache. Candidate 4952e8ee2e43d18ebe8201e2322e5fe754622baf ran a local script copy with a randomly initialized tiny MT5 checkpoint and 15 synthetic sentences. On one Ascend 910B3 it completed two updates and evaluation. Native torch_npu passed with the same checkpoint, split and training settings. Both confirmed NPU parameter placement. Candidate and native training losses were 23.8275 and 23.8453, and evaluation losses were 25.7028 and 25.6819. The original checkpoint and dataset remain unverified."
           }
         }
       }

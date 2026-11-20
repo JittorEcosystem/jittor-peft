@@ -389,7 +389,7 @@ Upstream example: [`examples/beft_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | An offline run of the original BEFT script on the pinned framework exited at the first dataset load because Financial PhraseBank was absent from the local cache. Candidate 4952e8ee2e43d18ebe8201e2322e5fe754622baf ran a local script copy with a randomly initialized tiny MT5 checkpoint and 15 synthetic sentences. On one Ascend 910B3 it completed two updates and evaluation. Native torch_npu passed with the same checkpoint, split and training settings. Both confirmed NPU parameter placement. Candidate and native training losses were 23.8275 and 23.8453, and evaluation losses were 25.7028 and 25.6819. The original checkpoint and dataset remain unverified. |
 
 <a id="boft-controlnet"></a>
 

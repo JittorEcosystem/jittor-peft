@@ -389,7 +389,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 阻塞 | 固定框架离线运行原始 BEFT 脚本时，首个数据集加载调用因缺少本地 Financial PhraseBank 缓存而退出。候选 4952e8ee2e43d18ebe8201e2322e5fe754622baf 用本地脚本副本、随机初始化的 tiny MT5 和 15 条合成语句，在单张 Ascend 910B3 上完成两次更新和一次评估。相同权重、分割和训练配置的原生 torch_npu 对照也通过。两侧均确认参数位于 NPU。候选与原生训练损失分别为 23.8275 和 23.8453，评估损失分别为 25.7028 和 25.6819。原示例的模型和数据仍待验收。 |
 
 <a id="boft-controlnet"></a>
 
