@@ -454,7 +454,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 候选 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 补齐 torch.dist 后，在单张 Ascend 910B3 上使用 tiny Llama 和四条合成校准样本完成官方 CorDA 预处理，保存残差模型和初始适配器。使用相同模型、合成校准输入和依赖版本的原生 torch_npu 对照也完成了预处理和保存。原始训练脚本使用 Datasets 5.2.0 时，即使 num_proc=1，分词子进程仍发生段错误。本地副本省略 Dataset.map 的 num_proc 参数后，以四条合成指令完成两次更新并保存适配器。原生 torch_npu 使用同一串行配置也完成两次更新和保存，两侧日志报告的训练损失均为 10.76。预处理和串行训练均退出码为 0。该次协方差矩阵求逆和 SVD 使用主机 NumPy。候选 ae41af2d8366510e10cc50f2454bcb2cfc34ae3d 的原版预处理脚本使用 device_map=auto 时，实测求逆和 SVD 的输入均在 CPU。本地副本显式将模型加载到 NPU 后，禁用 NumPy SVD 仍可完成预处理和保存。14 次协方差矩阵求逆仍调用 NumPy。固定版本也完成了四条校准样本的前向，随后在协方差逆检查中触发 AttributeError，缺少 torch.dist。 |
+| Ascend | 阻塞 | 候选 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 补齐 torch.dist 后，在单张 Ascend 910B3 上使用 tiny Llama 和四条合成校准样本完成官方 CorDA 预处理，保存残差模型和初始适配器。使用相同模型、合成校准输入和依赖版本的原生 torch_npu 对照也完成了预处理和保存。原始训练脚本使用 Datasets 5.2.0 时，即使 num_proc=1，分词子进程仍发生段错误。本地副本省略 Dataset.map 的 num_proc 参数后，以四条合成指令完成两次更新并保存适配器。原生 torch_npu 使用同一串行配置也完成两次更新和保存，两侧日志报告的训练损失均为 10.76。预处理和串行训练均退出码为 0。该次协方差矩阵求逆和 SVD 使用主机 NumPy。候选 ae41af2d8366510e10cc50f2454bcb2cfc34ae3d 的原版预处理脚本使用 device_map=auto 时，实测求逆和 SVD 的输入均在 CPU。本地副本显式将模型加载到 NPU 后，禁用 NumPy SVD 仍可完成预处理和保存。14 次协方差矩阵求逆仍调用 NumPy。后续在候选 4952e8ee2e43d18ebe8201e2322e5fe754622baf 上，实验入口用设备端 SVD 重构这些加阻尼的协方差逆矩阵，封住 NumPy 的 inv、pinv 和 SVD 后完成了 14 次求逆和保存。14 层的残差权重与初始适配器合并后，与原生 torch_npu 预处理结果的最大绝对差为 5.73e-5。使用该产物和串行分词的脚本副本完成两次更新并保存适配器，日志训练损失为 10.76。固定版本也完成了四条校准样本的前向，随后在协方差逆检查中触发 AttributeError，缺少 torch.dist。 |
 
 <a id="cpt-finetuning"></a>
 
