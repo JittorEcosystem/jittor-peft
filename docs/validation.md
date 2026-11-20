@@ -454,7 +454,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 候选 b3eb2b387c31ae591d7846750be8107ce3f06919 在单张 Ascend 910B3 上运行官方 CorDA 预处理脚本，使用 tiny Llama 和预先写入上游校准缓存的四条合成样本。四条样本均完成前向计算，随后在检查协方差矩阵的逆时因缺少 torch.dist 退出，退出码为 1，微调尚未开始。固定框架版本待复验。 |
+| Ascend | 阻塞 | 候选 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 补齐 torch.dist 后，在单张 Ascend 910B3 上使用 tiny Llama 和四条合成校准样本完成官方 CorDA 预处理，保存残差模型和初始适配器。原始训练脚本使用 Datasets 5.2.0 时，即使 num_proc=1，分词子进程仍发生段错误。本地副本省略 Dataset.map 的 num_proc 参数后，以四条合成指令完成两次更新并保存适配器。预处理和串行训练均零回退、退出码为 0。固定框架版本待复验。 |
 
 <a id="cpt-finetuning"></a>
 

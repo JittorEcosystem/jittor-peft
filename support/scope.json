@@ -461,8 +461,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "候选 b3eb2b387c31ae591d7846750be8107ce3f06919 在单张 Ascend 910B3 上运行官方 CorDA 预处理脚本，使用 tiny Llama 和预先写入上游校准缓存的四条合成样本。四条样本均完成前向计算，随后在检查协方差矩阵的逆时因缺少 torch.dist 退出，退出码为 1，微调尚未开始。固定框架版本待复验。",
-            "en": "On one Ascend 910B3, candidate b3eb2b387c31ae591d7846750be8107ce3f06919 ran the official CorDA preprocessing script with tiny Llama and four synthetic samples supplied through the upstream calibration cache. All four forward passes completed. The script exited with status 1 when checking the covariance inverse because torch.dist was missing. Fine-tuning and verification on the pinned framework remain pending."
+            "zh": "候选 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 补齐 torch.dist 后，在单张 Ascend 910B3 上使用 tiny Llama 和四条合成校准样本完成官方 CorDA 预处理，保存残差模型和初始适配器。原始训练脚本使用 Datasets 5.2.0 时，即使 num_proc=1，分词子进程仍发生段错误。本地副本省略 Dataset.map 的 num_proc 参数后，以四条合成指令完成两次更新并保存适配器。预处理和串行训练均零回退、退出码为 0。固定框架版本待复验。",
+            "en": "With torch.dist available, candidate 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 ran official CorDA preprocessing on one Ascend 910B3 with tiny Llama and four synthetic calibration samples, saving the residual model and initial adapter. The original training script hit a tokenizer subprocess segmentation fault with Datasets 5.2.0 even at num_proc=1. A local copy omitting num_proc from Dataset.map completed two updates on four synthetic instructions and saved the trained adapter. Preprocessing and serial training both exited with status 0 and zero CPU fallback. Verification on the pinned framework remains pending."
           }
         }
       }

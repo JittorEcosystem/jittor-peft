@@ -454,7 +454,7 @@ Upstream example: [`examples/corda_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | On one Ascend 910B3, candidate b3eb2b387c31ae591d7846750be8107ce3f06919 ran the official CorDA preprocessing script with tiny Llama and four synthetic samples supplied through the upstream calibration cache. All four forward passes completed. The script exited with status 1 when checking the covariance inverse because torch.dist was missing. Fine-tuning and verification on the pinned framework remain pending. |
+| Ascend | Blocked | With torch.dist available, candidate 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 ran official CorDA preprocessing on one Ascend 910B3 with tiny Llama and four synthetic calibration samples, saving the residual model and initial adapter. The original training script hit a tokenizer subprocess segmentation fault with Datasets 5.2.0 even at num_proc=1. A local copy omitting num_proc from Dataset.map completed two updates on four synthetic instructions and saved the trained adapter. Preprocessing and serial training both exited with status 0 and zero CPU fallback. Verification on the pinned framework remains pending. |
 
 <a id="cpt-finetuning"></a>
 
