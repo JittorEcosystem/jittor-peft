@@ -25,7 +25,7 @@
 | [DEFT 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [DeLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [DNA 语言模型](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dna_language_models) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [DoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dora_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [DoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dora_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [Ephemeral GPU offloading 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/ephemeral_gpu_offloading) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [EVA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/eva_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [评估](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation) | 未验证 | 阻塞 | 不适用 | 阻塞 |

@@ -1252,6 +1252,87 @@
         "zh": "固定 Jittor 在 RTX 4090 上运行 BLOOMZ-560m 和 RAFT Twitter Complaints 的三个官方 notebook。Prefix、Prompt 和 LayerNorm Tuning 各完成 50 轮及 350 个训练批次，按原 notebook 在训练集上执行验证，并各完成 adapter 本地保存、重载和生成。训练进程使用原始 Parquet 的本地缓存，保存的 adapter 均为有限值，CUDA 回退 0 次。",
         "en": "Pinned Jittor ran the three BLOOMZ-560m and RAFT Twitter Complaints notebooks on an RTX 4090. Prefix, Prompt and LayerNorm Tuning each completed 50 epochs and 350 training batches. The notebooks use the training split for validation. Each saved and reloaded a finite adapter and generated locally. Data mapping read the original cached Parquet files in the training process, with zero CUDA fallback."
       }
+    },
+    "example:dora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/dora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/dora_finetuning/dora_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--device",
+        "cuda",
+        "--use_dora",
+        "--lora_r",
+        "4",
+        "--lora_target_modules",
+        "q_proj",
+        "--batch_size",
+        "1",
+        "--val_set_size",
+        "4",
+        "--eval_step",
+        "1",
+        "--save_step",
+        "4",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "194547",
+      "fixture": {
+        "train": {
+          "rows": 56,
+          "sha256": "c374c883ba6c794e6e2f6d57b3bcd433d72468923f6881fe01fcb851f0a07dc9"
+        },
+        "test": {
+          "rows": 8,
+          "sha256": "cb2cb04fc4a072241d7a90558467e50b53b9975d23d8dbbec31882423c303580"
+        }
+      },
+      "model_revision": "9fb191250dd56d0ba7ec9785a025ed29c03d5998",
+      "training_steps": 4,
+      "optimizer_steps": 3,
+      "fp16_gradient_overflow_skips": 1,
+      "fp16_scale_after_overflow": 32768.0,
+      "train_loss": 10.396358251571655,
+      "finite_adapter_tensors": 6,
+      "updated_initially_zero_tensors": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+        "base_model.model.model.layers.1.self_attn.q_proj.lora_B.weight"
+      ],
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 17660416,
+      "run_log_sha256": "d9402efeac81446b2c5969611a9ee140730851af2edafe71bf3b5ea3b824a949",
+      "adapter_checkpoint_sha256": "a8e2f4968c9d52f99f71b0da68fe76fca2688dac9d9d6756ef3ec8769fa760b2",
+      "tensorboard_event_sha256": "8de356f9152ea1110bd9d4b57bc131bff5acea211e5737a7e84c1bf857eb0c20",
+      "scope": {
+        "zh": "官方非量化 DoRA 脚本在 RTX 4090 上用 tiny Llama 和 56 条合成训练样本完成一轮，启用 DoRA 和 FP16。4 个训练步中，梯度缩放器因首步溢出跳过一次更新，随后完成 3 次有限优化器更新。6 个 adapter 张量均为有限值，两个零初始化的 B 权重已更新，CUDA 回退 0 次。",
+        "en": "The official non-quantized DoRA script completed one epoch with tiny Llama and 56 synthetic training rows on an RTX 4090 with DoRA and FP16 enabled. The loss scaler skipped one of four steps after an initial gradient overflow, then completed three finite optimizer updates. All six adapter tensors were finite, both zero-initialized B weights changed, and CUDA fallback was zero."
+      }
     }
   }
 }
