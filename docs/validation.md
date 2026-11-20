@@ -54,7 +54,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite deft_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 阻塞 | 固定 Jittor 版本在 Ascend 910B3 上加载 tiny GPT-2 和本地合成数据，但 Trainer 初始化时缺少 torch.npu.manual_seed_all。补齐设置种子的接口后，官方脚本使用两层 tiny Llama 的 q_proj 进入训练，反向传播遇到实数 unary/conj 的 ACL 回退，严格模式下中止。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `deft-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -114,7 +114,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite glora_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 阻塞 | 在 Ascend 910B3 上，用两层 tiny Llama 的 q_proj 和四条本地合成记录运行官方脚本。加入设置种子的接口后，训练和评估完成，Trainer 写检查点时缺少 torch.npu.random.get_rng_state。将候选提交 9bbffeff19a6fa8bb2c345f4d07c123bfafd3325 的 NPU 随机状态接口应用到固定运行时后，以零回退完成两步训练、评估、保存检查点及重载适配器，退出码为 0。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `glora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -159,7 +159,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite lily_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 阻塞 | 在 Ascend 910B3 上以两层 tiny Llama 的 q_proj 运行官方脚本。补齐设置种子的接口后，训练中的 ACL 矩阵乘遇到 float16 激活与 float32 适配器权重，因操作数 dtype 不一致而中止。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `lily-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 

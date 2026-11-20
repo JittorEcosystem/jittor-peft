@@ -54,7 +54,7 @@ Upstream example: [`examples/deft_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite deft_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | The pinned Jittor build loaded tiny GPT-2 and local synthetic data on Ascend 910B3, then Trainer initialization failed because torch.npu.manual_seed_all was missing. With device seeding supplied, the official script targeted q_proj in a two-layer tiny Llama and reached training. Backward requested an ACL fallback for real-valued unary/conj and exited under strict mode. |
 
 See `deft-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -114,7 +114,7 @@ Upstream example: [`examples/glora_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite glora_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | On Ascend 910B3, the official script targeted q_proj in a two-layer tiny Llama with four local synthetic records. With device seeding supplied, it completed training and evaluation, then checkpointing stopped at missing torch.npu.random.get_rng_state. Applying the NPU RNG API changes from candidate 9bbffeff19a6fa8bb2c345f4d07c123bfafd3325 to the pinned runtime completed two training steps, evaluation, checkpoint save and adapter reload with zero fallback and exit status 0. |
 
 See `glora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -159,7 +159,7 @@ Upstream example: [`examples/lily_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite lily_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | On Ascend 910B3, the official script targeted q_proj in a two-layer tiny Llama. With device seeding supplied, an ACL matmul during training rejected float16 activations paired with float32 adapter weights. |
 
 See `lily-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
