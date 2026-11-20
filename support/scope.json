@@ -454,8 +454,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。",
-            "en": "Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row)."
+            "zh": "原版 CorDA 使用 Qwen2.5-0.5B 和默认的 256 条 WikiText-2 校准样本。锁定 Jittor 和集成提交 10ba0dd82 在 RTX 4090 上均因 CUDA 后端缺少确定性算法策略而停止。原生 PyTorch 完成分解和残差模型重载，336 个适配器张量和 290 个残差张量均为有限值。重载模型与原模型的末 token Top-1 在 256 条样本中一致 254 条。作业 195951、195952、195956、195957。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7049418060)",
+            "en": "Stock CorDA used Qwen2.5-0.5B and the default 256 WikiText-2 calibration examples. Locked Jittor and integrated 10ba0dd82 both stop on RTX 4090 because the CUDA backend lacks deterministic-algorithm policy. Native PyTorch completed decomposition and residual-model reload with 336 finite adapter tensors and 290 finite residual tensors. The original and reloaded models agreed on 254 of 256 last-token top-1 predictions. Slurm 195951, 195952, 195956 and 195957. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7049418060)"
           }
         },
         "rocm": {

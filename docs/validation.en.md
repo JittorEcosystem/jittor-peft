@@ -199,7 +199,7 @@ Upstream example: [`examples/corda_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | Stock CorDA used Qwen2.5-0.5B and the default 256 WikiText-2 calibration examples. Locked Jittor and integrated 10ba0dd82 both stop on RTX 4090 because the CUDA backend lacks deterministic-algorithm policy. Native PyTorch completed decomposition and residual-model reload with 336 finite adapter tensors and 290 finite residual tensors. The original and reloaded models agreed on 254 of 256 last-token top-1 predictions. Slurm 195951, 195952, 195956 and 195957. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7049418060) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
