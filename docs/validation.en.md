@@ -54,7 +54,7 @@ Upstream example: [`examples/deft_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite deft_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | The pinned Jittor build loaded tiny GPT-2 and local synthetic data on Ascend 910B3, then Trainer initialization failed because torch.npu.manual_seed_all was missing. With device seeding supplied, the official script targeted q_proj in a two-layer tiny Llama and reached training. Backward requested an ACL fallback for real-valued unary/conj and exited under strict mode. |
+| Ascend | Blocked | The official DEFT script ran on one Ascend 910B3 with local candidate 39c0109549ae437356ba073c5b1a008674506bf3. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending. |
 
 See `deft-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -69,7 +69,7 @@ Upstream example: [`examples/delora_finetuning`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite delora_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | The official DeLoRA script ran on one Ascend 910B3 with local candidate 39c0109549ae437356ba073c5b1a008674506bf3. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending. |
 
 See `delora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -129,7 +129,7 @@ Upstream example: [`examples/gralora_finetuning`](https://github.com/huggingface
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite gralora_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | The official GraLoRA script ran on one Ascend 910B3 with the attention and matmul changes from local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending. |
 
 See `gralora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -159,7 +159,7 @@ Upstream example: [`examples/lily_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite lily_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | On Ascend 910B3, the official script targeted q_proj in a two-layer tiny Llama. With device seeding supplied, an ACL matmul during training rejected float16 activations paired with float32 adapter weights. |
+| Ascend | Blocked | The official Lily script ran on one Ascend 910B3 with local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending. |
 
 See `lily-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -189,7 +189,7 @@ Upstream example: [`examples/peanut_finetuning`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite peanut_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | The official PEANuT script ran on one Ascend 910B3 with the attention and matmul changes from local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending. |
 
 See `peanut-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
