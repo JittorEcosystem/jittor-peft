@@ -491,7 +491,7 @@ Upstream example: [`examples/dora_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Candidate d241a7b9f ran the official DoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed one optimizer step and saved the adapter, with backend fallback forbidden and exit status 0. Validation against the integration pin is pending. |
 
 <a id="ephemeral-gpu-offloading"></a>
 
@@ -738,7 +738,7 @@ Upstream example: [`examples/olora_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Candidate d241a7b9f ran the official OLoRA script on Ascend 910B3. After QR initialization, PEFT tried to change requires_grad on a non-leaf parameter while freezing the base model and stopped before training. |
 
 <a id="orthogonal-subspace-learning"></a>
 
@@ -764,7 +764,7 @@ Upstream example: [`examples/paca_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Candidate d241a7b9f ran the official PaCA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed one optimizer step and saved the adapter, with backend fallback forbidden and exit status 0. Validation against the integration pin is pending. |
 
 <a id="pissa-finetuning"></a>
 
@@ -907,7 +907,7 @@ Upstream example: [`examples/waveft_finetuning`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Candidate d241a7b9f ran the official script with tiny Llama and synthetic samples on Ascend 910B3. Strict execution rejected CPU fallback from reindex_reduce/add during inverse wavelet reconstruction. |
 
 <a id="xlora"></a>
 
