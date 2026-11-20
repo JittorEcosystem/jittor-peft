@@ -857,7 +857,7 @@ Upstream example: [`examples/shira_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | The official script hit a missing torch.npu.manual_seed_all while setting the seed on the pinned framework. Local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d ran on one Ascend 910B3 with a two-layer tiny Llama and four synthetic samples, completing two optimizer steps, evaluation, and adapter save and reload with zero CPU fallback. |
+| Ascend | Blocked | The official script hit a missing torch.npu.manual_seed_all while setting the seed on the pinned framework. Local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d ran on one Ascend 910B3 with a two-layer tiny Llama and four synthetic samples, completing two optimizer steps, evaluation, and adapter save and reload with both the default and example-defined random masks. Both runs had zero CPU fallback. |
 
 <a id="stable-diffusion"></a>
 

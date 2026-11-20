@@ -857,7 +857,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定框架版本在官方脚本设置随机种子时缺少 torch.npu.manual_seed_all。本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用两层 tiny Llama 和四条合成样本，完成两次优化更新、评估、适配器保存和重载，CPU 回退为零。 |
+| Ascend | 阻塞 | 固定框架版本在官方脚本设置随机种子时缺少 torch.npu.manual_seed_all。本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用两层 tiny Llama 和四条合成样本，完成两次优化更新、评估、适配器保存和重载，默认随机掩码和官方脚本的自定义随机掩码各完成一次运行，CPU 回退均为零。 |
 
 <a id="stable-diffusion"></a>
 

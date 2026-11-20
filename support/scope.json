@@ -2095,8 +2095,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "固定框架版本在官方脚本设置随机种子时缺少 torch.npu.manual_seed_all。本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用两层 tiny Llama 和四条合成样本，完成两次优化更新、评估、适配器保存和重载，CPU 回退为零。",
-            "en": "The official script hit a missing torch.npu.manual_seed_all while setting the seed on the pinned framework. Local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d ran on one Ascend 910B3 with a two-layer tiny Llama and four synthetic samples, completing two optimizer steps, evaluation, and adapter save and reload with zero CPU fallback."
+            "zh": "固定框架版本在官方脚本设置随机种子时缺少 torch.npu.manual_seed_all。本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用两层 tiny Llama 和四条合成样本，完成两次优化更新、评估、适配器保存和重载，默认随机掩码和官方脚本的自定义随机掩码各完成一次运行，CPU 回退均为零。",
+            "en": "The official script hit a missing torch.npu.manual_seed_all while setting the seed on the pinned framework. Local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d ran on one Ascend 910B3 with a two-layer tiny Llama and four synthetic samples, completing two optimizer steps, evaluation, and adapter save and reload with both the default and example-defined random masks. Both runs had zero CPU fallback."
           }
         }
       }
