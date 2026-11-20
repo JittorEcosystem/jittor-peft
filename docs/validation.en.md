@@ -337,7 +337,7 @@ Upstream example: [`examples/alora_finetuning`](https://github.com/huggingface/p
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | The official aLoRA script on the pinned framework stopped in Trainer because torch.npu.manual_seed_all was missing. Candidate b3eb2b387c31ae591d7846750be8107ce3f06919 corrected masked row assignment on Ascend. With tiny Llama and four synthetic training samples, the official FP16 configuration reported a NaN gradient norm, saved and reloaded the adapter, and exceeded the 160-second limit during default generation. A local script copy using FP32, no warmup, and a three-token generation limit completed one optimizer step, adapter save and reload, and generation with zero CPU fallback and exit status 0. |
 
 <a id="arrow-multitask"></a>
 
