@@ -662,7 +662,7 @@ Upstream example: [`examples/lora_ga_finetuning`](https://github.com/huggingface
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Ran the pinned upstream LoRA-GA script with local tiny GPT-2 and synthetic text. Both the pinned framework and candidate 3aab00449f221dfe5924fa739a11e98fab68c23d loaded the model and tokenized the dataset, then exited with status 1 during gradient estimation because Conv1D lacks register_full_backward_hook. |
 
 <a id="lorafa-finetune"></a>
 

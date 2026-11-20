@@ -1293,8 +1293,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "使用本地 tiny GPT-2 和合成文本运行固定上游的 LoRA-GA 脚本。固定框架版本与候选 3aab00449f221dfe5924fa739a11e98fab68c23d 均完成模型加载和数据分词，随后在梯度估计阶段因 Conv1D 缺少 register_full_backward_hook 停止，退出码均为 1。",
+            "en": "Ran the pinned upstream LoRA-GA script with local tiny GPT-2 and synthetic text. Both the pinned framework and candidate 3aab00449f221dfe5924fa739a11e98fab68c23d loaded the model and tokenized the dataset, then exited with status 1 during gradient estimation because Conv1D lacks register_full_backward_hook."
           }
         }
       }
