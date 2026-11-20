@@ -434,7 +434,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 两份图像分类 notebook 的原生 RTX 4090 对照均已完成本地训练和重载。Beans 用同一 PoolFormer 权重和原有训练单元，在补齐 hf-hub: 模型名前缀后完成 10 轮、330 次更新及 133 张验证图，重载准确率为 129/133，logits 逐值一致。锁定 Jittor 缺 torch.fx.Tracer，集成 10ba0dd82 的分类头副本未随模型移到 CUDA。Food101 根据固定 Transformers 的 ViT 参数路径使用 query/value，在原定 128 批大小下完成 5 轮、45 次更新及 500 张验证图，重载后 FP16 和 FP32 均正确分类 479 张。Hub 操作未纳入本地复验。 [Beans 记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7052217270) [Food101 记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7052426227) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
