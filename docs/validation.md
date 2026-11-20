@@ -675,7 +675,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 官方脚本使用 --lorafa、两层 tiny Llama 和五条合成样本。固定框架在 Trainer 初始化时缺少 torch.npu.manual_seed_all。候选 4130227f8e1394db9156e6a108f94cea48c9e043 在单张 Ascend 910B3 上完成两次优化更新、适配器保存和检查点写入，并重读检查点校验了两组按名称保存的优化器状态。插桩确认了四次 2×2 伪逆均通过主机 NumPy 回调计算，。相同模型、数据和依赖版本的原生 torch_npu 对照也完成两次更新和适配器保存。在本地脚本副本中启用 Trainer 断点续训后，两个运行时均在恢复后的首次更新因命名优化器状态位于 CPU、梯度位于 NPU 而退出。候选 d1876c79328d1c4c6f223a2b5632035cc8a7b739 使用 Ascend 设备端 SVD 计算伪逆。禁用 NumPy 的 SVD 和伪逆入口后，同一脚本完成两次更新，保存了适配器和优化器检查点。 |
+| Ascend | 阻塞 | 官方脚本使用 --lorafa、两层 tiny Llama 和五条合成样本。固定框架在 Trainer 初始化时缺少 torch.npu.manual_seed_all。候选 4130227f8e1394db9156e6a108f94cea48c9e043 在单张 Ascend 910B3 上完成两次优化更新、适配器保存和检查点写入，并重读检查点校验了两组按名称保存的优化器状态。插桩确认了四次 2×2 伪逆均通过主机 NumPy 回调计算，。相同模型、数据和依赖版本的原生 torch_npu 对照也完成两次更新和适配器保存。在本地脚本副本中启用 Trainer 断点续训后，两个运行时均在恢复后的首次更新因命名优化器状态位于 CPU、梯度位于 NPU 而退出。候选 dcd52b631bf3f352c9f5df5ccff027b8d3def662 使用 Ascend 设备端 SVD 计算伪逆。禁用 NumPy 的 SVD 和伪逆入口后，同一脚本完成两次更新，保存了适配器和优化器检查点。 |
 
 <a id="mica-finetuning"></a>
 
