@@ -719,7 +719,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 锁定 Jittor f0e86255 在将 PSoft 适配器迁移至基础层的 CUDA 设备时，Module.to 因 CPU/CUDA 混合 setitem 报错（作业 195813）。集成提交 10ba0dd82 和原生 PyTorch 均用 Qwen2.5-0.5B 完成原版默认 IMDb train[:1%] 的 250 条样本、63 次更新与 31,265 个 token。集成版保存 144 个有限张量，后端回退 0 次。作业 195815、195812。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047311628) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

@@ -719,7 +719,7 @@ Upstream example: [`examples/psoft_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | Locked Jittor f0e86255 rejects a CPU/CUDA setitem in Module.to while moving PSoft adapters to the base layer's CUDA device (Slurm 195813). Integrated Jittor 10ba0dd82 and native PyTorch both completed 63 updates and 31,265 tokens on all 250 examples of the stock IMDb train[:1%] slice with Qwen2.5-0.5B. The integrated run saved 144 finite tensors with zero backend fallback. Slurm 195815 and 195812. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047311628) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

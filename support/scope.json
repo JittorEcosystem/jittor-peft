@@ -1810,8 +1810,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。",
-            "en": "Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row)."
+            "zh": "锁定 Jittor f0e86255 在将 PSoft 适配器迁移至基础层的 CUDA 设备时，Module.to 因 CPU/CUDA 混合 setitem 报错（作业 195813）。集成提交 10ba0dd82 和原生 PyTorch 均用 Qwen2.5-0.5B 完成原版默认 IMDb train[:1%] 的 250 条样本、63 次更新与 31,265 个 token。集成版保存 144 个有限张量，后端回退 0 次。作业 195815、195812。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047311628)",
+            "en": "Locked Jittor f0e86255 rejects a CPU/CUDA setitem in Module.to while moving PSoft adapters to the base layer's CUDA device (Slurm 195813). Integrated Jittor 10ba0dd82 and native PyTorch both completed 63 updates and 31,265 tokens on all 250 examples of the stock IMDb train[:1%] slice with Qwen2.5-0.5B. The integrated run saved 144 finite tensors with zero backend fallback. Slurm 195815 and 195812. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047311628)"
           }
         },
         "rocm": {
