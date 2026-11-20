@@ -907,7 +907,7 @@ Upstream example: [`examples/waveft_finetuning`](https://github.com/huggingface/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Candidate d241a7b9f ran the official script with tiny Llama and synthetic samples on Ascend 910B3. Strict execution rejected CPU fallback from reindex_reduce/add during inverse wavelet reconstruction. |
+| Ascend | Blocked | Local candidate 1d993ae25 ran the official WaveFT script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed two optimizer steps, evaluation and adapter export. Inverse wavelet reconstruction used Ascend transposed convolution, with fallback forbidden and exit status 0. Validation against the integration pin is pending. |
 
 <a id="xlora"></a>
 

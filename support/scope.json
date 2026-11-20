@@ -2267,8 +2267,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "候选 d241a7b9f 在 Ascend 910B3 上使用 tiny Llama 和合成样本运行官方脚本。严格模式在逆小波变换的 reindex_reduce/add 上拒绝 CPU 回退，训练中止。",
-            "en": "Candidate d241a7b9f ran the official script with tiny Llama and synthetic samples on Ascend 910B3. Strict execution rejected CPU fallback from reindex_reduce/add during inverse wavelet reconstruction."
+            "zh": "本地候选 1d993ae25 在单张 Ascend 910B3 上运行官方 WaveFT 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成两次优化更新、评估和适配器保存。逆小波重建使用 Ascend 设备端转置卷积。禁止后端回退，退出码为 0。集成固定版本仍待复验。",
+            "en": "Local candidate 1d993ae25 ran the official WaveFT script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed two optimizer steps, evaluation and adapter export. Inverse wavelet reconstruction used Ascend transposed convolution, with fallback forbidden and exit status 0. Validation against the integration pin is pending."
           }
         }
       }
