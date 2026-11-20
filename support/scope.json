@@ -1452,8 +1452,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "锁定框架在 RTX 4090 执行原 MonteCLoRA MRPC 脚本，标量 lgamma CUDA 内核引用不存在的 stride 字段。作业 194674。标量修复通过定向测试，继续运行时旧 Wishart 采样器在矩阵乘法混用了 CPU 和 CUDA 张量。作业 194804。 CUDA Gamma 采样和梯度已通过设备回归，作业 195258。完整 MRPC 训练仍待 Wishart 路径验证。",
-            "en": "The original MonteCLoRA MRPC script on the locked framework failed on RTX 4090 because the scalar lgamma kernel referenced a missing stride field, job 194674. The scalar fix passed targeted testing. A later replay exposed mixed CPU/CUDA operands in the legacy Wishart sampler, job 194804. The CUDA Gamma sampler and its pathwise gradient passed the device regression in job 195258. The full MRPC run still needs the Wishart path validated."
+            "zh": "锁定框架在 RTX 4090 上执行原版 MRPC 训练时遇到标量 lgamma 缺陷，作业 194674。加入标量 Gamma、CUDA Gamma 采样、Wishart 及补充采样的设备继承修复后，Jittor 候选 59c31065c 加标量 Gamma 修复使用完整 MRPC 跑完一轮 917 次更新并保存 adapter。在相同的 408 条验证样本上，Jittor 的准确率为 82.11%、F1 为 0.8708，原生 Torch 的准确率为 81.13%、F1 为 0.8684。两侧均保存 148 个有限 adapter 张量，Jittor 后端回退 0 次。作业 195336、195317。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7041074366)",
+            "en": "The locked framework hit a scalar lgamma defect in the stock MRPC example on an RTX 4090, job 194674. With scalar Gamma, CUDA Gamma sampling, Wishart and refill placement fixed, Jittor candidate 59c31065c plus the scalar Gamma fix completed all 917 updates of the full MRPC training epoch and saved an adapter. On the same 408 validation examples, Jittor reached 82.11% accuracy and F1 0.8708, and native Torch reached 81.13% accuracy and F1 0.8684. Both saved 148 finite adapter tensors. Jittor recorded zero backend fallbacks. Slurm 195336 and 195317. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7041074366)"
           }
         },
         "rocm": {
