@@ -1885,8 +1885,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "使用本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上运行官方 RandLoRA 示例。两层 tiny Llama 针对 q_proj，使用 4 条本地合成训练记录，完成一轮训练并保存适配器。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official RandLoRA example ran on one Ascend 910B3 with local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. It targeted q_proj in a two-layer tiny Llama, completed one epoch with four local synthetic training records, and saved the adapter. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending."
           }
         }
       }
@@ -1919,8 +1919,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "使用本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上运行官方 RoAd 示例。两层 tiny Llama 针对 up_proj，使用 4 条本地合成训练记录，完成一轮训练并保存适配器。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official RoAd example ran on one Ascend 910B3 with local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. It targeted up_proj in a two-layer tiny Llama, completed one epoch with four local synthetic training records, and saved the adapter. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending."
           }
         }
       }
@@ -2162,8 +2162,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上加载两层 tiny Llama 和合成数据，进入官方 Super-Tuning 训练。适配器在首次前向读取基座 Linear 的 _forward_hooks 时因属性缺失中止，退出码为 1。",
+            "en": "Local candidate 112755ab1a41ab5153521ba081bf25e3b8610560 loaded a two-layer tiny Llama and synthetic data on one Ascend 910B3. The official Super-Tuning script exited with status 1 on the first forward pass when the adapter inspected the base Linear's missing _forward_hooks attribute."
           }
         }
       }

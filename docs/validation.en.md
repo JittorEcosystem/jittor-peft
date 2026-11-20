@@ -204,7 +204,7 @@ Upstream example: [`examples/randlora_finetuning`](https://github.com/huggingfac
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite randlora_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | The official RandLoRA example ran on one Ascend 910B3 with local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. It targeted q_proj in a two-layer tiny Llama, completed one epoch with four local synthetic training records, and saved the adapter. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending. |
 
 See `randlora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -219,7 +219,7 @@ Upstream example: [`examples/road_finetuning`](https://github.com/huggingface/pe
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite road_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | The official RoAd example ran on one Ascend 910B3 with local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. It targeted up_proj in a two-layer tiny Llama, completed one epoch with four local synthetic training records, and saved the adapter. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending. |
 
 See `road-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
@@ -281,7 +281,7 @@ Upstream example: [`examples/supertuning_finetuning`](https://github.com/hugging
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite supertuning_finetuning.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+| Ascend | Blocked | Local candidate 112755ab1a41ab5153521ba081bf25e3b8610560 loaded a two-layer tiny Llama and synthetic data on one Ascend 910B3. The official Super-Tuning script exited with status 1 on the first forward pass when the adapter inspected the base Linear's missing _forward_hooks attribute. |
 
 See `supertuning-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 

@@ -204,7 +204,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite randlora_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 阻塞 | 使用本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上运行官方 RandLoRA 示例。两层 tiny Llama 针对 q_proj，使用 4 条本地合成训练记录，完成一轮训练并保存适配器。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `randlora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -219,7 +219,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite road_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 阻塞 | 使用本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上运行官方 RoAd 示例。两层 tiny Llama 针对 up_proj，使用 4 条本地合成训练记录，完成一轮训练并保存适配器。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `road-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -281,7 +281,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite supertuning_finetuning.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+| Ascend | 阻塞 | 本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上加载两层 tiny Llama 和合成数据，进入官方 Super-Tuning 训练。适配器在首次前向读取基座 Linear 的 _forward_hooks 时因属性缺失中止，退出码为 1。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `supertuning-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
