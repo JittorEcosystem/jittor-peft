@@ -633,7 +633,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定 Jittor 和 RTX 4090 上，官方 OLoRA 脚本用 tiny Llama 和本地样本，按正则选择 q_proj 并进入 QR 初始化。原脚本在冻结基座权重时失败，参数经 .data 原地减法后变成非叶张量。Jittor 0ab80932e 上复现了该行为，原生 PyTorch 对照保持叶参数和原 version counter。 |
+| NVIDIA / CUDA | 阻塞 | 固定 Jittor 和 RTX 4090 上，官方 OLoRA 脚本用 tiny Llama 和本地样本，按正则选择 q_proj 并进入 QR 初始化。原脚本在冻结基座权重时失败，参数经 .data 原地减法后变成非叶张量。Jittor 0ab80932e 上复现了该行为，原生 PyTorch 对照保持叶参数和原 version counter。 加入 Jittor #18212 的 .data 写入修复后，原 OLoRA 脚本在 RTX 4090 用 52 条训练样本和 4 条验证样本完成一轮及 13 次优化器更新。训练 loss 10.4070，验证 loss 10.4048，adapter 与优化器张量均为有限值，后端回退 0 次。Slurm 194576。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

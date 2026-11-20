@@ -1592,8 +1592,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 和 RTX 4090 上，官方 OLoRA 脚本用 tiny Llama 和本地样本，按正则选择 q_proj 并进入 QR 初始化。原脚本在冻结基座权重时失败，参数经 .data 原地减法后变成非叶张量。Jittor 0ab80932e 上复现了该行为，原生 PyTorch 对照保持叶参数和原 version counter。",
-            "en": "On pinned Jittor and an RTX 4090, the official OLoRA script selected q_proj via regex and reached QR initialization with tiny Llama and a local fixture. Freezing the base weight then failed because in-place subtraction through .data made the parameter a non-leaf. Jittor 0ab80932e reproduced this behavior. The native PyTorch control preserved the leaf parameter and its version counter."
+            "zh": "固定 Jittor 和 RTX 4090 上，官方 OLoRA 脚本用 tiny Llama 和本地样本，按正则选择 q_proj 并进入 QR 初始化。原脚本在冻结基座权重时失败，参数经 .data 原地减法后变成非叶张量。Jittor 0ab80932e 上复现了该行为，原生 PyTorch 对照保持叶参数和原 version counter。 加入 Jittor #18212 的 .data 写入修复后，原 OLoRA 脚本在 RTX 4090 用 52 条训练样本和 4 条验证样本完成一轮及 13 次优化器更新。训练 loss 10.4070，验证 loss 10.4048，adapter 与优化器张量均为有限值，后端回退 0 次。Slurm 194576。",
+            "en": "On pinned Jittor and an RTX 4090, the official OLoRA script selected q_proj via regex and reached QR initialization with tiny Llama and a local fixture. Freezing the base weight then failed because in-place subtraction through .data made the parameter a non-leaf. Jittor 0ab80932e reproduced this behavior. The native PyTorch control preserved the leaf parameter and its version counter. With the .data write fix in Jittor #18212, the original OLoRA script finished one epoch and 13 optimizer updates on an RTX 4090 with 52 training and 4 validation rows. Training loss was 10.4070 and validation loss was 10.4048. The adapter and optimizer tensors were finite, with zero backend fallback. Slurm 194576."
           }
         },
         "rocm": {
