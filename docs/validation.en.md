@@ -633,7 +633,7 @@ Upstream example: [`examples/olora_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | On pinned Jittor and an RTX 4090, the official OLoRA script selected q_proj via regex and reached QR initialization with tiny Llama and a local fixture. Freezing the base weight then failed because in-place subtraction through .data made the parameter a non-leaf. Jittor 0ab80932e reproduced this behavior. The native PyTorch control preserved the leaf parameter and its version counter. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -659,7 +659,7 @@ Upstream example: [`examples/paca_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | On pinned Jittor and an RTX 4090, Transformers 4.56.2 rejected the original float warmup_steps value, and newer Transformers required torch.library.triton_op during import. A downstream candidate used warmup_ratio for the same 10% schedule and checked available hook tables. With tiny Llama and a local fixture, it completed two optimizer updates, both delta tensors became nonzero, all four saved tensors were finite, and fallback was zero. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

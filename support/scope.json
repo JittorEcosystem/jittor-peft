@@ -1592,8 +1592,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。",
-            "en": "Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row)."
+            "zh": "固定 Jittor 和 RTX 4090 上，官方 OLoRA 脚本用 tiny Llama 和本地样本，按正则选择 q_proj 并进入 QR 初始化。原脚本在冻结基座权重时失败，参数经 .data 原地减法后变成非叶张量。Jittor 0ab80932e 上复现了该行为，原生 PyTorch 对照保持叶参数和原 version counter。",
+            "en": "On pinned Jittor and an RTX 4090, the official OLoRA script selected q_proj via regex and reached QR initialization with tiny Llama and a local fixture. Freezing the base weight then failed because in-place subtraction through .data made the parameter a non-leaf. Jittor 0ab80932e reproduced this behavior. The native PyTorch control preserved the leaf parameter and its version counter."
           }
         },
         "rocm": {
@@ -1662,8 +1662,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。",
-            "en": "Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row)."
+            "zh": "固定 Jittor 和 RTX 4090 上，Transformers 4.56.2 拒绝原脚本的 warmup_steps=0.1，较新 Transformers 在导入时需要 torch.library.triton_op。下游候选将 10% 预热写为 warmup_ratio 并检查实际存在的 hook 表后，tiny Llama 和本地样本完成 2 次优化器更新，两个增量张量非零，保存的 4 个张量均为有限值，回退 0 次。",
+            "en": "On pinned Jittor and an RTX 4090, Transformers 4.56.2 rejected the original float warmup_steps value, and newer Transformers required torch.library.triton_op during import. A downstream candidate used warmup_ratio for the same 10% schedule and checked available hook tables. With tiny Llama and a local fixture, it completed two optimizer updates, both delta tensors became nonzero, all four saved tensors were finite, and fallback was zero."
           }
         },
         "rocm": {
