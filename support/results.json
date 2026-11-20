@@ -1142,6 +1142,116 @@
         "zh": "固定 Jittor 在 RTX 4090 运行原 Accelerate P-Tuning 分类脚本，使用 tiny BERT 和完整 GLUE MRPC，完成一轮、459 个训练批次和 51 个验证批次。F1 0.8122，准确率 0.6838。保存的 prompt adapter 和分类头为有限值，后端回退 0 次。",
         "en": "The original Accelerate P-Tuning classification script ran on pinned Jittor and RTX 4090 with tiny BERT and full GLUE MRPC. It completed one epoch with 459 training and 51 validation batches, F1 0.8122, and accuracy 0.6838. The saved prompt adapter and classifier tensors were finite, with zero backend fallback."
       }
+    },
+    "example:causal-language-modeling:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_path": "examples/causal_language_modeling",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "194534",
+      "model": {
+        "id": "bigscience/bloomz-560m",
+        "revision": "a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05"
+      },
+      "data": {
+        "id": "ought/raft",
+        "config": "twitter_complaints",
+        "splits": {
+          "train": {
+            "count": 50,
+            "sha256": "b5da9b5ac88c907c3d407cfb561cccc65250cb63887943c0d339a630e0ef1bb5",
+            "revision": "c06c6b7f7ed6f6feba40b0e4acd51f5369ca676e"
+          },
+          "test": {
+            "count": 3399,
+            "sha256": "1604b3715c0d58f26606a908211c1ac4b615d41df94508bbac0bccefe5a815e8",
+            "revision": "c06c6b7f7ed6f6feba40b0e4acd51f5369ca676e"
+          }
+        },
+        "notebook_validation_split": "train"
+      },
+      "runtime_adjustments": [
+        "read the same cached Parquet files locally",
+        "run dataset mapping in the training process",
+        "assert CUDA device"
+      ],
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 8994741760,
+      "notebooks": {
+        "prefix": {
+          "notebook": "peft_prefix_tuning_clm.ipynb",
+          "upstream_notebook_sha256": "4f675e5ed3bc30afd91d735ae3ba28a3e1e7dea500656db850b27360f446d287",
+          "executed_notebook_sha256": "0c79970847aab85451de9f570443f9643f572680b4fe656f96fbdcfcbb242799",
+          "run_log_sha256": "c2c71d4baf84f51f394e6fa729d29e2dcdb88f803bc20032899a45b43959a050",
+          "executed_code_cells": 17,
+          "epochs": 50,
+          "train_batches": 350,
+          "validation_batches": 350,
+          "final_train_loss": 0.0164180938154459,
+          "final_validation_loss": 8.301507477881387e-05,
+          "adapter_type": "PREFIX_TUNING",
+          "finite_adapter_tensors": 1,
+          "adapter_checkpoint_sha256": "588504dfbaaa1e0bc6a951894e6b4d574348920418365c6ba03e45c591f7882a",
+          "generations_before_and_after_adapter_reload": 2,
+          "peak_cuda_bytes": 8994741760,
+          "fallback_attempts": 0
+        },
+        "prompt": {
+          "notebook": "peft_prompt_tuning_clm.ipynb",
+          "upstream_notebook_sha256": "ac2efc4db3a53ee9582c0789bc4b812644921c16ce9f310bec1103bdf17fbf13",
+          "executed_notebook_sha256": "c27a8db2af63f286a15c918388a515e7c3083001da313ea8297ae02055059e9a",
+          "run_log_sha256": "ff7537bc21489534c5804a245a3a6f84c426bf2e85e7cda4118716d409ee1b36",
+          "executed_code_cells": 15,
+          "epochs": 50,
+          "train_batches": 350,
+          "validation_batches": 350,
+          "final_train_loss": 0.009719235822558403,
+          "final_validation_loss": 0.01039870548993349,
+          "adapter_type": "PROMPT_TUNING",
+          "finite_adapter_tensors": 1,
+          "adapter_checkpoint_sha256": "e85a503b81c430232765806cec07d2c6399f852b579b60d07f1708185c410542",
+          "generations_before_and_after_adapter_reload": 2,
+          "peak_cuda_bytes": 8977234944,
+          "fallback_attempts": 0
+        },
+        "ln": {
+          "notebook": "peft_ln_tuning_clm.ipynb",
+          "upstream_notebook_sha256": "782990a8e430e18fd06932a0bee3dd749f71b18e5761acae4ee0396df40d60b0",
+          "executed_notebook_sha256": "1b8007fc76ca879890c71831da0d8abbb0ebc7826a7d51ed7e7aa7a49fa89a6f",
+          "run_log_sha256": "1b82bc2b625fd090f33e85cc811674aa9837b99d6a29b18dd4e04678efbe2809",
+          "executed_code_cells": 12,
+          "epochs": 50,
+          "train_batches": 350,
+          "validation_batches": 350,
+          "final_train_loss": 2.3206075638881885e-05,
+          "final_validation_loss": 2.511342245270498e-05,
+          "adapter_type": "LN_TUNING",
+          "finite_adapter_tensors": 98,
+          "adapter_checkpoint_sha256": "e6d0d1749f3bdb1e5fa95b71d491de3b1a5ef335e9c625cb5f615d6b9ff5d54d",
+          "generations_before_and_after_adapter_reload": 2,
+          "peak_cuda_bytes": 8968231936,
+          "fallback_attempts": 0,
+          "pretrained_layernorm_tensors_changed": 98
+        }
+      },
+      "scope": {
+        "zh": "固定 Jittor 在 RTX 4090 上运行 BLOOMZ-560m 和 RAFT Twitter Complaints 的三个官方 notebook。Prefix、Prompt 和 LayerNorm Tuning 各完成 50 轮及 350 个训练批次，按原 notebook 在训练集上执行验证，并各完成 adapter 本地保存、重载和生成。训练进程使用原始 Parquet 的本地缓存，保存的 adapter 均为有限值，CUDA 回退 0 次。",
+        "en": "Pinned Jittor ran the three BLOOMZ-560m and RAFT Twitter Complaints notebooks on an RTX 4090. Prefix, Prompt and LayerNorm Tuning each completed 50 epochs and 350 training batches. The notebooks use the training split for validation. Each saved and reloaded a finite adapter and generated locally. Data mapping read the original cached Parquet files in the training process, with zero CUDA fallback."
+      }
     }
   }
 }

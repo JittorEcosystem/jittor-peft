@@ -378,10 +378,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:causal-language-modeling:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "原始验证日志显示由原生 PyTorch 启动。固定版本的 Jittor CUDA 复跑将单独核对兼容前端、设备执行、数值和回退。",
-            "en": "The archived run logs show native PyTorch startup. A pinned Jittor CUDA rerun will verify frontend ownership, device execution, numerics, and backend fallback."
+            "zh": "固定 Jittor 在 RTX 4090 上运行 BLOOMZ-560m 和 RAFT Twitter Complaints 的三个官方 notebook。Prefix、Prompt 和 LayerNorm Tuning 各完成 50 轮及 350 个训练批次，按原 notebook 在训练集上执行验证，并各完成 adapter 本地保存、重载和生成。训练进程使用原始 Parquet 的本地缓存，保存的 adapter 均为有限值，CUDA 回退 0 次。",
+            "en": "Pinned Jittor ran the three BLOOMZ-560m and RAFT Twitter Complaints notebooks on an RTX 4090. Prefix, Prompt and LayerNorm Tuning each completed 50 epochs and 350 training batches. The notebooks use the training split for validation. Each saved and reloaded a finite adapter and generated locally. Data mapping read the original cached Parquet files in the training process, with zero CUDA fallback."
           }
         },
         "rocm": {

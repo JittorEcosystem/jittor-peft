@@ -17,7 +17,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [BOFT ControlNet example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet) | Unverified | Blocked | Not applicable | Blocked |
 | [BOFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_dreambooth) | Unverified | Blocked | Not applicable | Blocked |
 | [Cartridge self-study](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cartridge_self_study) | Unverified | Blocked | Not applicable | Blocked |
-| [Causal language modeling](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | Unverified | Unverified | Not applicable | Blocked |
+| [Causal language modeling](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | Unverified | Verified | Not applicable | Blocked |
 | [Conditional generation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/conditional_generation) | Unverified | Blocked | Not applicable | Blocked |
 | [CorDA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [CPT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cpt_finetuning) | Unverified | Verified | Not applicable | Blocked |

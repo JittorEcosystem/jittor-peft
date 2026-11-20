@@ -17,7 +17,7 @@
 | [BOFT ControlNet 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [BOFT DreamBooth 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_dreambooth) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [Cartridge 自学习](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cartridge_self_study) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [因果语言建模](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | 未验证 | 未验证 | 不适用 | 阻塞 |
+| [因果语言建模](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [条件生成](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/conditional_generation) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [CorDA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [CPT 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/cpt_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
