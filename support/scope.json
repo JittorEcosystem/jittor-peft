@@ -1713,8 +1713,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器。PiSSA 的 SVD 初始化使用框架的主机 NumPy 回调。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
-            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter. PiSSA used the framework's host NumPy callback for SVD initialization. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器。早期 PiSSA 初始化使用主机 NumPy SVD。候选 dcd52b631bf3f352c9f5df5ccff027b8d3def662 支持在 Ascend 上构建对角矩阵。本地副本显式将模型加载到 NPU 并关闭梯度检查点，封住 NumPy SVD 后完成设备端初始化、两次更新和适配器保存。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter. The earlier initialization used NumPy SVD on the host. Candidate dcd52b631bf3f352c9f5df5ccff027b8d3def662 adds device-side diagonal matrix construction. A local copy loaded the model explicitly on the NPU and disabled gradient checkpointing. With NumPy SVD blocked, device-side initialization, two updates, and adapter save completed. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
           }
         }
       }
