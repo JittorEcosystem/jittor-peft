@@ -732,7 +732,7 @@ Upstream example: [`examples/pvera`](https://github.com/huggingface/peft/tree/c7
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | Locked Jittor f0e86255 lacks torch.nn.LazyLinear when the stock PVeRA example imports. A candidate based on 10ba0dd82 with LazyLinear and Tensor.mode trained DINOv2-base on all 1,034 Beans training images in 33 batches on an RTX 4090. It saved and reloaded the weights and produced a confidence interval from 16 predictions with zero backend fallback. The native control selected the same class. The paired interval values are recorded in the evidence. Slurm 195882, 195924 and 195881. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048930496) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

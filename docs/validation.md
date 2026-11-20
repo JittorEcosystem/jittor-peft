@@ -732,7 +732,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 锁定 Jittor f0e86255 在导入原版 PVeRA 时缺少 torch.nn.LazyLinear。基于 10ba0dd82 的 LazyLinear 和 Tensor.mode 组合候选版在 RTX 4090 上使用 DINOv2-base 完成 Beans 的 1,034 张训练图、33 批训练、权重保存和重载，并生成 16 次预测的置信区间。两侧独立运行选中同一类别，区间数值见对照记录。候选版后端回退 0 次。作业 195882、195924、195881。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048930496) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
