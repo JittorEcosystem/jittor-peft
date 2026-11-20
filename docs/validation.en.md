@@ -2,13 +2,13 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Rendered from the same scope and evidence as the support table; every task has a fixed section.
+Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.
 
 [Feature and hardware support](support.en.md) · [Acceptance and reproduction](testing.en.md)
 
 <a id="unit-tests"></a>
 
-## Unit tests
+## Upstream unit tests
 
 Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
 
@@ -17,7 +17,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | CPU | Unverified |
 | NVIDIA / CUDA | Partially verified |
 | AMD / ROCm | Unverified |
-| Ascend | Verified |
+| Ascend | Passed |
 
 **Official suites / NVIDIA / CUDA**
 
@@ -27,6 +27,263 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 - `smoke`: 22 collected, 22 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `c77c81b9bfd0`
   platform skip executed: locale-encoding regression only manifests on Windows (official assertions unchanged)
+
+<a id="causal-language-modeling"></a>
+
+## Causal language modeling
+
+Upstream example: [`examples/causal_language_modeling`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite peft_ln_tuning_clm.ipynb,peft_prefix_tuning_clm.ipynb,peft_prompt_tuning_clm.ipynb |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `causal-language-modeling:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="deft-finetuning"></a>
+
+## DEFT fine-tuning
+
+Upstream example: [`examples/deft_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite deft_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `deft-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="delora-finetuning"></a>
+
+## DeLoRA fine-tuning
+
+Upstream example: [`examples/delora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite delora_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `delora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="feature-extraction"></a>
+
+## Feature extraction
+
+Upstream example: [`examples/feature_extraction`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite examples/feature_extraction/peft_lora_embedding_semantic_search.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `feature-extraction:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="frod-finetuning"></a>
+
+## FROD fine-tuning
+
+Upstream example: [`examples/frod_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite frod_text_classification.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `frod-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="glora-finetuning"></a>
+
+## GLoRA fine-tuning
+
+Upstream example: [`examples/glora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite glora_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `glora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="gralora-finetuning"></a>
+
+## GraLoRA fine-tuning
+
+Upstream example: [`examples/gralora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite gralora_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `gralora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="hira-finetuning"></a>
+
+## HiRA fine-tuning
+
+Upstream example: [`examples/hira_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite hira_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `hira-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="lily-finetuning"></a>
+
+## Lily fine-tuning
+
+Upstream example: [`examples/lily_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lily_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite lily_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `lily-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="monteclora-finetuning"></a>
+
+## MonteCLoRA fine-tuning
+
+Upstream example: [`examples/monteclora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite sequence_classification_finetune_monteclora.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `monteclora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="peanut-finetuning"></a>
+
+## PEANUT fine-tuning
+
+Upstream example: [`examples/peanut_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite peanut_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `peanut-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="randlora-finetuning"></a>
+
+## RandLoRA fine-tuning
+
+Upstream example: [`examples/randlora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite randlora_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `randlora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="road-finetuning"></a>
+
+## RoAd fine-tuning
+
+Upstream example: [`examples/road_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite road_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `road-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="sequence-classification"></a>
+
+## Sequence classification
+
+Upstream example: [`examples/sequence_classification`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite examples/sequence_classification/peft_no_lora_accelerate.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `sequence-classification:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="sft"></a>
+
+## SFT
+
+Upstream example: [`examples/sft`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite train.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `sft:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="shadow-finetuning"></a>
+
+## Shadow fine-tuning
+
+Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shadow_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite shadow_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Passed | On Ascend 910B3, the official script completed two training steps, adapter reload, generation and standalone shadow save with synthetic tiny GPT-2 and the built-in text. The run forbade backend fallback, disabled automatic graph replay and exited with status 0. The run with automatic graph replay enabled hit SIGSEGV in aclmdlRIDestroy after saving artifacts. |
+
+See `shadow-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+See `example:shadow-finetuning:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="supertuning-finetuning"></a>
+
+## SuperTuning fine-tuning
+
+Upstream example: [`examples/supertuning_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | official suite supertuning_finetuning.py |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
+
+See `supertuning-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="kappatune"></a>
 
@@ -158,21 +415,6 @@ Upstream example: [`examples/cartridge_self_study`](https://github.com/huggingfa
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
-<a id="causal-language-modeling"></a>
-
-## Causal language modeling
-
-Upstream example: [`examples/causal_language_modeling`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite peft_ln_tuning_clm.ipynb,peft_prefix_tuning_clm.ipynb,peft_prompt_tuning_clm.ipynb |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `causal-language-modeling:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
 <a id="conditional-generation"></a>
 
 ## Conditional generation
@@ -224,36 +466,6 @@ Upstream example: [`examples/deft_dreambooth`](https://github.com/huggingface/pe
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-<a id="deft-finetuning"></a>
-
-## DEFT fine-tuning
-
-Upstream example: [`examples/deft_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite deft_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `deft-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-<a id="delora-finetuning"></a>
-
-## DeLoRA fine-tuning
-
-Upstream example: [`examples/delora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite delora_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `delora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="dna-language-models"></a>
 
@@ -320,21 +532,6 @@ Upstream example: [`examples/evaluation`](https://github.com/huggingface/peft/tr
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
-<a id="feature-extraction"></a>
-
-## Feature extraction
-
-Upstream example: [`examples/feature_extraction`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite examples/feature_extraction/peft_lora_embedding_semantic_search.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `feature-extraction:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
 <a id="fp4-finetuning"></a>
 
 ## fp4 fine-tuning
@@ -347,66 +544,6 @@ Upstream example: [`examples/fp4_finetuning`](https://github.com/huggingface/pef
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-<a id="frod-finetuning"></a>
-
-## FROD fine-tuning
-
-Upstream example: [`examples/frod_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite frod_text_classification.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `frod-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-<a id="glora-finetuning"></a>
-
-## GLoRA fine-tuning
-
-Upstream example: [`examples/glora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite glora_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `glora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-<a id="gralora-finetuning"></a>
-
-## GraLoRA fine-tuning
-
-Upstream example: [`examples/gralora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite gralora_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `gralora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-<a id="hira-finetuning"></a>
-
-## HiRA fine-tuning
-
-Upstream example: [`examples/hira_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite hira_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `hira-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="hra-dreambooth"></a>
 
@@ -459,21 +596,6 @@ Upstream example: [`examples/kasa_finetuning`](https://github.com/huggingface/pe
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-<a id="lily-finetuning"></a>
-
-## Lily fine-tuning
-
-Upstream example: [`examples/lily_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lily_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite lily_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `lily-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="loftq-finetuning"></a>
 
@@ -566,21 +688,6 @@ Upstream example: [`examples/miss_finetuning`](https://github.com/huggingface/pe
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
-<a id="monteclora-finetuning"></a>
-
-## MonteCLoRA fine-tuning
-
-Upstream example: [`examples/monteclora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite sequence_classification_finetune_monteclora.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `monteclora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
 <a id="multi-adapter-examples"></a>
 
 ## Multiple adapters
@@ -659,21 +766,6 @@ Upstream example: [`examples/paca_finetuning`](https://github.com/huggingface/pe
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
-<a id="peanut-finetuning"></a>
-
-## PEANUT fine-tuning
-
-Upstream example: [`examples/peanut_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite peanut_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `peanut-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
 <a id="pissa-finetuning"></a>
 
 ## PiSSA fine-tuning
@@ -739,36 +831,6 @@ Upstream example: [`examples/qalora_finetuning`](https://github.com/huggingface/
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
-<a id="randlora-finetuning"></a>
-
-## RandLoRA fine-tuning
-
-Upstream example: [`examples/randlora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite randlora_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `randlora-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-<a id="road-finetuning"></a>
-
-## RoAd fine-tuning
-
-Upstream example: [`examples/road_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite road_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `road-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
 <a id="semantic-segmentation"></a>
 
 ## Semantic segmentation
@@ -781,53 +843,6 @@ Upstream example: [`examples/semantic_segmentation`](https://github.com/huggingf
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-<a id="sequence-classification"></a>
-
-## Sequence classification
-
-Upstream example: [`examples/sequence_classification`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite examples/sequence_classification/peft_no_lora_accelerate.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `sequence-classification:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-<a id="sft"></a>
-
-## SFT
-
-Upstream example: [`examples/sft`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite train.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `sft:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-<a id="shadow-finetuning"></a>
-
-## Shadow fine-tuning
-
-Upstream example: [`examples/shadow_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shadow_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite shadow_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | On Ascend 910B3, the official script completed two training steps, adapter reload, generation and standalone shadow save with synthetic tiny GPT-2 and the built-in text. The run forbade backend fallback, disabled automatic graph replay and exited with status 0. The run with automatic graph replay enabled hit SIGSEGV in aclmdlRIDestroy after saving artifacts. |
-
-Evidence: `shadow-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
-
-Evidence: `example:shadow-finetuning:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="shira-finetuning"></a>
 
@@ -854,21 +869,6 @@ Upstream example: [`examples/stable_diffusion`](https://github.com/huggingface/p
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-<a id="supertuning-finetuning"></a>
-
-## SuperTuning fine-tuning
-
-Upstream example: [`examples/supertuning_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite supertuning_finetuning.py |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-Evidence: `supertuning-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="token-classification"></a>
 

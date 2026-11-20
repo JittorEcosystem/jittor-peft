@@ -2,13 +2,13 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-与支持表由同一份范围和证据生成，每项任务有固定章节。
+章节顺序与支持表一致。每节列出设备状态、验证范围、运行证据和阻塞原因。
 
 [功能与芯片支持](support.md) · [验收与复现方法](testing.md)
 
 <a id="unit-tests"></a>
 
-## 单测
+## 上游单测
 
 已记录 host：10 项通过、0 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游快照与打包契约，不是设备验收。
 
@@ -17,7 +17,7 @@
 | CPU | 未验证 |
 | NVIDIA / CUDA | 部分验证 |
 | AMD / ROCm | 未验证 |
-| Ascend | 已验证 |
+| Ascend | 通过 |
 
 **官方套件 / NVIDIA / CUDA**
 
@@ -27,6 +27,263 @@
 
 - `smoke`：采集 22、通过 22、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `c77c81b9bfd0`
   已显式运行平台 skip：locale-encoding regression only manifests on Windows（官方断言原样执行）
+
+<a id="causal-language-modeling"></a>
+
+## 因果语言建模
+
+上游示例: [`examples/causal_language_modeling`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite peft_ln_tuning_clm.ipynb,peft_prefix_tuning_clm.ipynb,peft_prompt_tuning_clm.ipynb |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `causal-language-modeling:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="deft-finetuning"></a>
+
+## DEFT 微调
+
+上游示例: [`examples/deft_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite deft_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `deft-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="delora-finetuning"></a>
+
+## DeLoRA 微调
+
+上游示例: [`examples/delora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite delora_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `delora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="feature-extraction"></a>
+
+## 特征提取
+
+上游示例: [`examples/feature_extraction`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite examples/feature_extraction/peft_lora_embedding_semantic_search.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `feature-extraction:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="frod-finetuning"></a>
+
+## FROD 微调
+
+上游示例: [`examples/frod_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite frod_text_classification.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `frod-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="glora-finetuning"></a>
+
+## GLoRA 微调
+
+上游示例: [`examples/glora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite glora_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `glora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="gralora-finetuning"></a>
+
+## GraLoRA 微调
+
+上游示例: [`examples/gralora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite gralora_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `gralora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="hira-finetuning"></a>
+
+## HiRA 微调
+
+上游示例: [`examples/hira_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite hira_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `hira-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="lily-finetuning"></a>
+
+## Lily 微调
+
+上游示例: [`examples/lily_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lily_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite lily_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `lily-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="monteclora-finetuning"></a>
+
+## MonteCLoRA 微调
+
+上游示例: [`examples/monteclora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite sequence_classification_finetune_monteclora.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `monteclora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="peanut-finetuning"></a>
+
+## PEANUT 微调
+
+上游示例: [`examples/peanut_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite peanut_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `peanut-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="randlora-finetuning"></a>
+
+## RandLoRA 微调
+
+上游示例: [`examples/randlora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite randlora_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `randlora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="road-finetuning"></a>
+
+## RoAd 微调
+
+上游示例: [`examples/road_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite road_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `road-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="sequence-classification"></a>
+
+## 序列分类
+
+上游示例: [`examples/sequence_classification`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite examples/sequence_classification/peft_no_lora_accelerate.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `sequence-classification:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="sft"></a>
+
+## SFT
+
+上游示例: [`examples/sft`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite train.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `sft:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="shadow-finetuning"></a>
+
+## Shadow 微调
+
+上游示例: [`examples/shadow_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shadow_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite shadow_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 通过 | Ascend 910B3 上用合成 tiny GPT-2 和示例内置文本完成两步训练、适配器重载、生成和独立 shadow 模型保存。启用零回退策略，关闭自动图回放，退出码为 0。启用自动图回放的对照在写出产物后于 aclmdlRIDestroy 触发 SIGSEGV。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `shadow-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+运行记录见 [support/results.json](../support/results.json) 中的 `example:shadow-finetuning:ascend`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="supertuning-finetuning"></a>
+
+## SuperTuning 微调
+
+上游示例: [`examples/supertuning_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | official suite supertuning_finetuning.py |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `supertuning-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="kappatune"></a>
 
@@ -158,21 +415,6 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
-<a id="causal-language-modeling"></a>
-
-## 因果语言建模
-
-上游示例: [`examples/causal_language_modeling`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/causal_language_modeling)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite peft_ln_tuning_clm.ipynb,peft_prefix_tuning_clm.ipynb,peft_prompt_tuning_clm.ipynb |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `causal-language-modeling:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
 <a id="conditional-generation"></a>
 
 ## 条件生成
@@ -224,36 +466,6 @@
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-<a id="deft-finetuning"></a>
-
-## DEFT 微调
-
-上游示例: [`examples/deft_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/deft_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite deft_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `deft-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
-<a id="delora-finetuning"></a>
-
-## DeLoRA 微调
-
-上游示例: [`examples/delora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/delora_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite delora_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `delora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="dna-language-models"></a>
 
@@ -320,21 +532,6 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
-<a id="feature-extraction"></a>
-
-## 特征提取
-
-上游示例: [`examples/feature_extraction`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite examples/feature_extraction/peft_lora_embedding_semantic_search.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `feature-extraction:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
 <a id="fp4-finetuning"></a>
 
 ## fp4 微调
@@ -347,66 +544,6 @@
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-<a id="frod-finetuning"></a>
-
-## FROD 微调
-
-上游示例: [`examples/frod_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite frod_text_classification.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `frod-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
-<a id="glora-finetuning"></a>
-
-## GLoRA 微调
-
-上游示例: [`examples/glora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite glora_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `glora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
-<a id="gralora-finetuning"></a>
-
-## GraLoRA 微调
-
-上游示例: [`examples/gralora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite gralora_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `gralora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
-<a id="hira-finetuning"></a>
-
-## HiRA 微调
-
-上游示例: [`examples/hira_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite hira_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `hira-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="hra-dreambooth"></a>
 
@@ -459,21 +596,6 @@
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-<a id="lily-finetuning"></a>
-
-## Lily 微调
-
-上游示例: [`examples/lily_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lily_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite lily_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `lily-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="loftq-finetuning"></a>
 
@@ -566,21 +688,6 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
-<a id="monteclora-finetuning"></a>
-
-## MonteCLoRA 微调
-
-上游示例: [`examples/monteclora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite sequence_classification_finetune_monteclora.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `monteclora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
 <a id="multi-adapter-examples"></a>
 
 ## 多适配器
@@ -659,21 +766,6 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
-<a id="peanut-finetuning"></a>
-
-## PEANUT 微调
-
-上游示例: [`examples/peanut_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite peanut_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `peanut-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
 <a id="pissa-finetuning"></a>
 
 ## PiSSA 微调
@@ -739,36 +831,6 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
-<a id="randlora-finetuning"></a>
-
-## RandLoRA 微调
-
-上游示例: [`examples/randlora_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/randlora_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite randlora_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `randlora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
-<a id="road-finetuning"></a>
-
-## RoAd 微调
-
-上游示例: [`examples/road_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/road_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite road_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `road-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
 <a id="semantic-segmentation"></a>
 
 ## 语义分割
@@ -781,53 +843,6 @@
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-<a id="sequence-classification"></a>
-
-## 序列分类
-
-上游示例: [`examples/sequence_classification`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sequence_classification)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite examples/sequence_classification/peft_no_lora_accelerate.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `sequence-classification:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
-<a id="sft"></a>
-
-## SFT
-
-上游示例: [`examples/sft`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/sft)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite train.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `sft:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
-<a id="shadow-finetuning"></a>
-
-## Shadow 微调
-
-上游示例: [`examples/shadow_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/shadow_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite shadow_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 已验证 | Ascend 910B3 上用合成 tiny GPT-2 和示例内置文本完成两步训练、适配器重载、生成和独立 shadow 模型保存。启用零回退策略，关闭自动图回放，退出码为 0。启用自动图回放的对照在写出产物后于 aclmdlRIDestroy 触发 SIGSEGV。 |
-
-证据：`support/results.json` 的 `shadow-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
-
-证据：`support/results.json` 的 `example:shadow-finetuning:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="shira-finetuning"></a>
 
@@ -854,21 +869,6 @@
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-<a id="supertuning-finetuning"></a>
-
-## SuperTuning 微调
-
-上游示例: [`examples/supertuning_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite supertuning_finetuning.py |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
-
-证据：`support/results.json` 的 `supertuning-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="token-classification"></a>
 
