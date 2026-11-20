@@ -846,7 +846,7 @@ Upstream example: [`examples/shira_finetuning`](https://github.com/huggingface/p
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | Locked Jittor f0e86255 on RTX 4090 lacks the base Linear _forward_hooks table on the first ShiRA training forward. The framework PR #18224 candidate and native PyTorch both used stock OPT-125M and all 51,744 train and 16 validation Alpaca-cleaned examples. Each completed 3,234 updates, evaluation, saving and adapter reload. Each saved 48 finite tensors, and the candidate recorded zero backend fallback. Slurm 195873, 195894 and 195872. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048607011) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -915,7 +915,9 @@ Upstream example: [`examples/waveft_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Verified | Stock WaveFT ran on locked Jittor and one RTX 4090 with OPT-125M and the full Alpaca-cleaned dataset. The default inverse wavelet transform ran in FP32 across all 51,744 train and 16 validation examples. The run completed 3,234 updates and seven evaluations, saved 24 finite adapter tensors, and reported loss 1.534 with zero backend fallback. Slurm 195875. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048733984) |
+
+Evidence: `example:waveft-finetuning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

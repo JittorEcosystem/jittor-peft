@@ -71,5 +71,5 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [SuperTuning fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [Token classification](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/token_classification) | Unverified | Verified | Not applicable | Blocked |
 | [UniLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/unilora_finetuning) | Unverified | Verified | Not applicable | Blocked |
-| [WaveFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/waveft_finetuning) | Unverified | Blocked | Not applicable | Blocked |
+| [WaveFT fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/waveft_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [X-LoRA](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/xlora) | Unverified | Blocked | Not applicable | Blocked |

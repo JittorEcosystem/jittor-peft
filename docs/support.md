@@ -71,5 +71,5 @@
 | [SuperTuning 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/supertuning_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [词元分类](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/token_classification) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [UniLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/unilora_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
-| [WaveFT 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/waveft_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [WaveFT 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/waveft_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [X-LoRA](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/xlora) | 未验证 | 阻塞 | 不适用 | 阻塞 |

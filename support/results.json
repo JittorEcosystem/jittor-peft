@@ -1643,6 +1643,131 @@
         "zh": "锁定 Jittor 在单张 RTX 4090 上执行原版 PiSSA 脚本，使用默认 PiSSA 初始化和 Qwen2.5-0.5B。默认 IMDb train[:1%] 的 250 条样本完成一轮，序列长度 128，63 次更新和 31,265 个 token。保存 336 个有限、非零的适配器张量，训练损失 3.30957，后端回退 0 次。作业 195809。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047071209)",
         "en": "Stock PiSSA ran with default PiSSA initialization and Qwen2.5-0.5B on locked Jittor and one RTX 4090. One epoch over all 250 IMDb train[:1%] examples at sequence length 128 completed 63 updates and 31,265 tokens. It saved 336 finite, nonzero adapter tensors with a training loss of 3.30957 and zero backend fallback. Slurm 195809. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047071209)"
       }
+    },
+    "example:waveft-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/waveft_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/waveft_finetuning/waveft_finetuning.py",
+        "--base_model",
+        "facebook/opt-125m",
+        "--dtype",
+        "float32",
+        "--seed",
+        "2718",
+        "--eval_step",
+        "500",
+        "--save_step",
+        "500",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "runtime_conditions": {
+        "JT_AUTO_FLUSH_OPS": 0,
+        "JT_NO_FUSE": 0,
+        "batch_size": 16,
+        "sequence_length": 256
+      },
+      "exit_code": 0,
+      "slurm_job_id": "195875",
+      "training_rows": 51744,
+      "validation_rows": 16,
+      "optimizer_steps": 3234,
+      "epochs": 1,
+      "training_loss": 1.534,
+      "validation_metrics": [
+        {
+          "epoch": 0.15460729746444032,
+          "eval_loss": 1.3298568725585938,
+          "eval_runtime": 48.8659,
+          "eval_samples_per_second": 0.327,
+          "eval_steps_per_second": 0.041,
+          "step": 500
+        },
+        {
+          "epoch": 0.30921459492888065,
+          "eval_loss": 1.3109731674194336,
+          "eval_runtime": 0.1211,
+          "eval_samples_per_second": 132.175,
+          "eval_steps_per_second": 16.522,
+          "step": 1000
+        },
+        {
+          "epoch": 0.46382189239332094,
+          "eval_loss": 1.3031518459320068,
+          "eval_runtime": 0.1219,
+          "eval_samples_per_second": 131.217,
+          "eval_steps_per_second": 16.402,
+          "step": 1500
+        },
+        {
+          "epoch": 0.6184291898577613,
+          "eval_loss": 1.291816234588623,
+          "eval_runtime": 0.122,
+          "eval_samples_per_second": 131.186,
+          "eval_steps_per_second": 16.398,
+          "step": 2000
+        },
+        {
+          "epoch": 0.7730364873222016,
+          "eval_loss": 1.2865490913391113,
+          "eval_runtime": 0.1205,
+          "eval_samples_per_second": 132.762,
+          "eval_steps_per_second": 16.595,
+          "step": 2500
+        },
+        {
+          "epoch": 0.9276437847866419,
+          "eval_loss": 1.2851066589355469,
+          "eval_runtime": 0.1276,
+          "eval_samples_per_second": 125.404,
+          "eval_steps_per_second": 15.676,
+          "step": 3000
+        },
+        {
+          "epoch": 1.0,
+          "eval_loss": 1.2844523191452026,
+          "eval_runtime": 0.2739,
+          "eval_samples_per_second": 58.426,
+          "eval_steps_per_second": 7.303,
+          "step": 3234
+        }
+      ],
+      "input_manifest": {
+        "model": "facebook/opt-125m",
+        "model_revision": "1f9886ce095904096e22b0f4d9e7ba932fa7df2a",
+        "dataset": "yahma/alpaca-cleaned",
+        "dataset_revision": "12567cabf869d7c92e573c7c783905fc160e9639",
+        "sha256": {
+          "model.safetensors": "c66f66605cf89d037cee3f285025f1548ab33cdcf3645dd38355cc1b8bd5d958",
+          "alpaca_data_cleaned.json": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b"
+        }
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 3726469120,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "2a91054fdaf225febd083d6d5af3294448698f504bb70746fcc5a31435273fba",
+      "adapter_checkpoint_sha256": "8101705bc6c6fb73c33d4c09bed8e8b23e11b98c6e6eb80691c14d3d6e8d1031",
+      "finite_adapter_tensors": 24,
+      "scope": {
+        "zh": "锁定 Jittor 在单张 RTX 4090 上执行原版 WaveFT，使用 OPT-125M 和完整 Alpaca-cleaned 数据。默认逆小波变换在 FP32 下运行，覆盖 51,744 条训练样本和 16 条验证样本，完成 3,234 次更新与七次评估。保存 24 个有限适配器张量，训练损失 1.534，后端回退 0 次。作业 195875。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048733984)",
+        "en": "Stock WaveFT ran on locked Jittor and one RTX 4090 with OPT-125M and the full Alpaca-cleaned dataset. The default inverse wavelet transform ran in FP32 across all 51,744 train and 16 validation examples. The run completed 3,234 updates and seven evaluations, saved 24 finite adapter tensors, and reported loss 1.534 with zero backend fallback. Slurm 195875. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048733984)"
+      }
     }
   }
 }
