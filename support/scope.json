@@ -1328,8 +1328,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "官方脚本使用 --lorafa、两层 tiny Llama 和五条合成样本。固定框架在 Trainer 初始化时缺少 torch.npu.manual_seed_all。候选 4130227f8e1394db9156e6a108f94cea48c9e043 在单张 Ascend 910B3 上完成两次优化更新、适配器保存和检查点写入，并重读检查点校验了两组按名称保存的优化器状态。伪逆通过主机 NumPy 回调计算，因此设备端伪逆仍待验证。相同模型、数据和依赖版本的原生 torch_npu 对照也完成两次更新和适配器保存。在本地脚本副本中启用 Trainer 断点续训后，两个运行时均在恢复后的首次更新因命名优化器状态位于 CPU、梯度位于 NPU 而退出。",
-            "en": "The official script used --lorafa, a two-layer tiny Llama, and five synthetic samples. The pinned framework lacks torch.npu.manual_seed_all during Trainer initialization. Candidate 4130227f8e1394db9156e6a108f94cea48c9e043 completed two optimizer steps and saved the adapter and checkpoint on one Ascend 910B3. Reloading the checkpoint verified both named optimizer states. The pseudoinverse was computed through a host NumPy callback, so a device-side pseudoinverse remains unverified. The native torch_npu control with the same model, data, and dependency versions also completed two updates and adapter save. Enabling Trainer checkpoint resume in a local copy reproduced a device mismatch on the first resumed update in both runtimes. The named optimizer state was on the CPU and the gradient was on the NPU."
+            "zh": "官方脚本使用 --lorafa、两层 tiny Llama 和五条合成样本。固定框架在 Trainer 初始化时缺少 torch.npu.manual_seed_all。候选 4130227f8e1394db9156e6a108f94cea48c9e043 在单张 Ascend 910B3 上完成两次优化更新、适配器保存和检查点写入，并重读检查点校验了两组按名称保存的优化器状态。插桩确认了四次 2×2 伪逆均通过主机 NumPy 回调计算，因此设备端伪逆仍待验证。相同模型、数据和依赖版本的原生 torch_npu 对照也完成两次更新和适配器保存。在本地脚本副本中启用 Trainer 断点续训后，两个运行时均在恢复后的首次更新因命名优化器状态位于 CPU、梯度位于 NPU 而退出。",
+            "en": "The official script used --lorafa, a two-layer tiny Llama, and five synthetic samples. The pinned framework lacks torch.npu.manual_seed_all during Trainer initialization. Candidate 4130227f8e1394db9156e6a108f94cea48c9e043 completed two optimizer steps and saved the adapter and checkpoint on one Ascend 910B3. Reloading the checkpoint verified both named optimizer states. Instrumentation confirmed four 2×2 pseudoinverses ran through a host NumPy callback, so a device-side pseudoinverse remains unverified. The native torch_npu control with the same model, data, and dependency versions also completed two updates and adapter save. Enabling Trainer checkpoint resume in a local copy reproduced a device mismatch on the first resumed update in both runtimes. The named optimizer state was on the CPU and the gradient was on the NPU."
           }
         }
       }
@@ -1574,8 +1574,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。QR 初始化使用框架的主机 NumPy 回调。集成固定版本仍待复验。",
-            "en": "Local candidate f1b442c10 ran the official OLoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed QR initialization, two optimizer steps, evaluation and adapter export. Backend fallback was forbidden and the exit status was 0. QR initialization used the framework's host NumPy callback. Validation against the integration pin is pending."
+            "zh": "本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。QR 初始化使用框架的主机 NumPy 回调。固定框架版本运行官方脚本时，在冻结基座参数阶段因参数已成为非叶张量而退出，退出码为 1。",
+            "en": "Local candidate f1b442c10 ran the official OLoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed QR initialization, two optimizer steps, evaluation and adapter export. Backend fallback was forbidden and the exit status was 0. QR initialization used the framework's host NumPy callback. On the pinned framework, the official script exited with status 1 while freezing base model parameters because the parameters were no longer leaves."
           }
         }
       }
