@@ -186,7 +186,7 @@ Upstream example: [`examples/conditional_generation`](https://github.com/hugging
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The stock AdaLoRA sequence-to-sequence entry used official BART-base weights and Twitter Financial News Sentiment. Native PyTorch completed eight epochs, 8,592 updates, and evaluation on 955 samples on one RTX 4090. It saved 288 adapter tensors and reloaded them for generation. Serial preprocessing with Datasets 3.6.0 let locked Jittor f0e862552 enter training, then kthvalue in the rank allocator failed when cub_argsort saw mixed devices. This result covers the AdaLoRA entry in the directory. Jobs 195962, 195965, 195972, and 195973. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7050462939) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -542,7 +542,7 @@ Upstream example: [`examples/lorafa_finetune`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The stock LoRA-FA entry used official OPT-125M weights and the complete MetaMathQA-40K dataset. Native PyTorch completed three epochs and 6,750 updates on one RTX 4090 and saved the adapter. All 36 LoRA A tensors stayed frozen, and all 36 LoRA B tensors changed. Locked Jittor f0e862552 executed the CUDA forward and backward passes, then the first optimizer update raised KeyError for a dotted state name. A standalone CUDA probe reproduced the failure on Jittor 10ba0dd82. Jobs 195963, 195964, and 195983. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7050462939) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

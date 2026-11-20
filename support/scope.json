@@ -419,8 +419,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。",
-            "en": "Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row)."
+            "zh": "原版 AdaLoRA 序列到序列脚本使用官方 BART-base 和 Twitter Financial News Sentiment。原生 PyTorch 在单张 RTX 4090 完成 8 个 epoch、8,592 次更新与 955 条验证样本，保存并重载 288 个 adapter 张量进行生成。Datasets 3.6.0 的单进程预处理让锁定 Jittor f0e862552 进入训练，随后在动态 rank 分配的 kthvalue 调用内因 cub_argsort 输入设备混用停止。该结果覆盖本目录的 AdaLoRA 脚本。作业 195962、195965、195972、195973。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7050462939)",
+            "en": "The stock AdaLoRA sequence-to-sequence entry used official BART-base weights and Twitter Financial News Sentiment. Native PyTorch completed eight epochs, 8,592 updates, and evaluation on 955 samples on one RTX 4090. It saved 288 adapter tensors and reloaded them for generation. Serial preprocessing with Datasets 3.6.0 let locked Jittor f0e862552 enter training, then kthvalue in the rank allocator failed when cub_argsort saw mixed devices. This result covers the AdaLoRA entry in the directory. Jobs 195962, 195965, 195972, and 195973. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7050462939)"
           }
         },
         "rocm": {
@@ -1347,8 +1347,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。",
-            "en": "Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row)."
+            "zh": "原版 LoRA-FA 脚本使用官方 OPT-125M 和完整 MetaMathQA-40K。原生 PyTorch 在单张 RTX 4090 完成 3 个 epoch、6,750 次更新并保存 adapter。36 个 LoRA A 张量保持冻结，36 个 LoRA B 张量均更新。锁定 Jittor f0e862552 执行了 CUDA 前向和反向，首次优化器更新读取带点名称的 state 时抛出 KeyError。单独的 CUDA 探针在 Jittor 10ba0dd82 复现相同问题。作业 195963、195964、195983。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7050462939)",
+            "en": "The stock LoRA-FA entry used official OPT-125M weights and the complete MetaMathQA-40K dataset. Native PyTorch completed three epochs and 6,750 updates on one RTX 4090 and saved the adapter. All 36 LoRA A tensors stayed frozen, and all 36 LoRA B tensors changed. Locked Jittor f0e862552 executed the CUDA forward and backward passes, then the first optimizer update raised KeyError for a dotted state name. A standalone CUDA probe reproduced the failure on Jittor 10ba0dd82. Jobs 195963, 195964, and 195983. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7050462939)"
           }
         },
         "rocm": {
