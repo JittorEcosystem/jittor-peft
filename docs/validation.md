@@ -740,7 +740,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。QR 初始化使用框架的主机 NumPy 回调。固定框架版本运行官方脚本时，在冻结基座参数阶段因参数已成为非叶张量而退出，退出码为 1。 |
+| Ascend | 阻塞 | 本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。该次 QR 初始化使用框架的主机 NumPy 回调。候选 ae41af2d8366510e10cc50f2454bcb2cfc34ae3d 在同一单卡上使用原版脚本的 --device_map npu:0 和 float32，禁用 NumPy QR 与后端回退后完成两次更新、评估和保存。使用相同模型、数据、随机种子和依赖版本的原生 torch_npu 对照也通过。两层 q_proj 保存的适配器 B @ A 权重增量最大绝对差为 1.65e-6，评估损失绝对差为 1.91e-6。固定框架版本运行官方脚本时，在冻结基座参数阶段因参数已成为非叶张量而退出，退出码为 1。 |
 
 <a id="orthogonal-subspace-learning"></a>
 
