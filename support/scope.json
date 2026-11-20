@@ -2199,8 +2199,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本在 RTX 4090 运行官方 SuperTuning 脚本。第一次训练迭代的前向路径访问 Linear._forward_hooks 时缺少此属性。 在独立上游候选中调整警告逻辑以检查实际 hook 表后，同样的官方训练脚本完成一轮、4 次优化器更新，保存的 adapter 与优化器均为有限值，回退 0 次。",
-            "en": "The official SuperTuning script on the pinned Jittor version and an RTX 4090 reached the first training iteration. Its forward path failed while accessing Linear._forward_hooks. With the downstream candidate checking the available hook tables, the same training recipe finished one epoch and four optimizer updates. The adapter and optimizer tensors were finite, with zero backend fallback."
+            "zh": "锁定框架与集成提交 10ba0dd8 上，原 SuperTuning 在首次训练前向访问 Linear 的 hook 表时停止。加入框架 hook 表修复后，RTX 4090 上的未修改上游脚本在同一 tiny Llama 和本地样本上完成一轮及 4 次更新，4 个 adapter 张量和 6 个优化器张量均为有限值，后端回退 0 次。作业 195075 和 195090。",
+            "en": "The stock SuperTuning script stopped on the locked framework and integrated commit 10ba0dd8 while accessing Linear hook tables during its first training forward. With the framework hook-table fix, the unchanged script completed one epoch and four updates with the same tiny Llama and local fixture on one RTX 4090. All four adapter tensors and six optimizer tensors were finite, with zero backend fallbacks. Slurm jobs 195075 and 195090."
           }
         },
         "rocm": {
