@@ -1328,8 +1328,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "使用两层 tiny Llama、五条合成样本及官方脚本的 --lorafa 选项在 Ascend 910B3 复验。固定框架在 Trainer 初始化时缺少 torch.npu.manual_seed_all。候选 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 进入首个优化步骤，因 Optimizer.state 拒绝 LoRA-FA 的字符串键而中止。使用相同模型、数据、Transformers、Accelerate 和 Datasets 版本的原生 torch_npu 对照完成两次更新和适配器保存。",
-            "en": "Ran the official script with --lorafa, a two-layer tiny Llama, and five synthetic samples on Ascend 910B3. The pinned framework stopped during Trainer initialization because torch.npu.manual_seed_all was missing. Candidate 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 reached the first optimizer step and stopped because Optimizer.state rejected the LoRA-FA string key. The native torch_npu control completed two updates and adapter save with the same model, data, Transformers, Accelerate, and Datasets versions."
+            "zh": "官方脚本使用 --lorafa、两层 tiny Llama 和五条合成样本。固定框架在 Trainer 初始化时缺少 torch.npu.manual_seed_all。候选 4130227f8e1394db9156e6a108f94cea48c9e043 在单张 Ascend 910B3 上完成两次优化更新、适配器保存和检查点写入，并重读检查点校验了两组按名称保存的优化器状态。伪逆通过主机 NumPy 回调计算，因此设备端伪逆仍待验证。相同模型、数据和依赖版本的原生 torch_npu 对照也完成两次更新和适配器保存。",
+            "en": "The official script used --lorafa, a two-layer tiny Llama, and five synthetic samples. The pinned framework lacks torch.npu.manual_seed_all during Trainer initialization. Candidate 4130227f8e1394db9156e6a108f94cea48c9e043 completed two optimizer steps and saved the adapter and checkpoint on one Ascend 910B3. Reloading the checkpoint verified both named optimizer states. The pseudoinverse was computed through a host NumPy callback, so a device-side pseudoinverse remains unverified. The native torch_npu control with the same model, data, and dependency versions also completed two updates and adapter save."
           }
         }
       }
