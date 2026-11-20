@@ -501,7 +501,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 在 Jittor 0ab80932e 加候选修复的 RTX 4090 环境中，原 LoRA DreamBooth 脚本使用完整 SD1.5 权重与 PEFT HRA 示例随附的单张 512×512 背包 PNG，完成两步 FP16 训练。128 个 adapter 张量均为有限值，64 个 LoRA B 张量非零。调用上游 notebook 的单 adapter 加载函数并启用安全检查器，完成 50 步去噪，生成 512×512 RGB PNG。两次运行的后端回退均为 0。固定框架版本和多 adapter 笔记本流程仍待验证。Slurm 194640、194645。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
