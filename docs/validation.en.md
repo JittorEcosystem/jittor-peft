@@ -178,6 +178,21 @@ Upstream example: [`examples/monteclora_finetuning`](https://github.com/huggingf
 
 See `monteclora-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
+<a id="multilayer-perceptron"></a>
+
+## Multilayer perceptron
+
+Upstream example: [`examples/multilayer_perceptron`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the first 16 notebook cells (including the LoRA training and parameter checks) all run; the last cell pulls `BenjaminB/peft-lora-with-custom-model` from the Hub for the round-trip check, which needs HF write credentials and a public artifact (ValueError: Can't find 'adapter_config.json'). |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Passed | Used the official notebook's synthetic data and MLP for one epoch of training and evaluation each for the baseline and LoRA models on one Ascend 910B3. Replaced the Hub cells with a local adapter save and reload, then verified matching predictions on Ascend with zero CPU fallback. |
+
+See `example:multilayer-perceptron:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
 <a id="peanut-finetuning"></a>
 
 ## PEANUT fine-tuning
@@ -698,19 +713,6 @@ Upstream example: [`examples/multi_adapter_examples`](https://github.com/hugging
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
-
-<a id="multilayer-perceptron"></a>
-
-## Multilayer perceptron
-
-Upstream example: [`examples/multilayer_perceptron`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: the first 16 notebook cells (including the LoRA training and parameter checks) all run; the last cell pulls `BenjaminB/peft-lora-with-custom-model` from the Hub for the round-trip check, which needs HF write credentials and a public artifact (ValueError: Can't find 'adapter_config.json'). |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

@@ -1500,10 +1500,12 @@
           }
         },
         "ascend": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:multilayer-perceptron:ascend",
+          "hardware": "Ascend 910B3",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "使用官方 notebook 的自带合成数据和 MLP，在单张 Ascend 910B3 分别完成基线和 LoRA 的一轮训练与评估。把 Hub 单元替换为本地适配器保存和重载，确认两次预测在 Ascend 上一致，CPU 回退为零。",
+            "en": "Used the official notebook's synthetic data and MLP for one epoch of training and evaluation each for the baseline and LoRA models on one Ascend 910B3. Replaced the Hub cells with a local adapter save and reload, then verified matching predictions on Ascend with zero CPU fallback."
           }
         }
       }
