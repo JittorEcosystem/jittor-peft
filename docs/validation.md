@@ -50,7 +50,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 在 AdaMSS 文档列出的依赖环境中，Jittor 组合候选使用原版 GLUE 脚本在 RTX 4090 上完成完整 MRPC 两轮训练、918 次更新和 408 条验证样本。Jittor 与原生 PyTorch 的准确率均为 68.38%，F1 均为 0.8122。两边均有 472 个 adapter 参数在 ASA 的第 460 步停止更新、8 个继续至第 918 步。508 个保存张量和 24 个冻结基底通过检查，Jittor 后端回退为 0。作业 195530、195411。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7043591720) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

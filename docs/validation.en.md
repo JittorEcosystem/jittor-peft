@@ -50,7 +50,7 @@ Upstream example: [`examples/adamss_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | With the documented AdaMSS dependencies, the combined Jittor candidate completed two full MRPC epochs, 918 updates and 408 validation examples through the stock GLUE script on one RTX 4090. Jittor and native PyTorch both reached 68.38% accuracy and F1 0.8122. ASA stopped 472 adapter parameters at step 460 and eight continued to step 918 in both. All 508 saved tensors were finite, 24 fixed bases were unchanged across epochs, and Jittor recorded zero backend fallbacks. Slurm 195530 and 195411. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7043591720) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
