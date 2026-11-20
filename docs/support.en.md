@@ -31,7 +31,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Evaluation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation) | Unverified | Blocked | Not applicable | Blocked |
 | [Feature extraction](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction) | Unverified | Verified | Not applicable | Blocked |
 | [fp4 fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/fp4_finetuning) | Unverified | Blocked | Not applicable | Blocked |
-| [FROD fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | Unverified | Unverified | Not applicable | Blocked |
+| [FROD fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [GLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [GraLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [HiRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning) | Unverified | Verified | Not applicable | Blocked |
@@ -47,7 +47,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [LoRA-FA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lorafa_finetune) | Unverified | Blocked | Not applicable | Blocked |
 | [MICA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/mica_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [MISS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/miss_finetuning) | Unverified | Blocked | Not applicable | Blocked |
-| [MonteCLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | Unverified | Unverified | Not applicable | Blocked |
+| [MonteCLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [Multiple adapters](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multi_adapter_examples) | Unverified | Blocked | Not applicable | Blocked |
 | [Multilayer perceptron](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron) | Unverified | Blocked | Not applicable | Blocked |
 | [OFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/oft_dreambooth) | Unverified | Blocked | Not applicable | Blocked |

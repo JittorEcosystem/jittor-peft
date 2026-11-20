@@ -878,10 +878,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "blocked",
           "scope": {
-            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
-            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+            "zh": "锁定框架在 RTX 4090 执行原 FRoD SST-2 脚本，因稀疏 COO 缺少 coalesce 停止。作业 194680。应用 Jittor #18217 和 #18220 的候选框架完成全部 67,349 个训练样本、16,838 个优化步和 872 个验证样本，后端回退 0 次。作业 194760。",
+            "en": "The original FRoD SST-2 script on the locked framework stopped at missing sparse COO coalesce on RTX 4090, job 194680. The framework candidate with Jittor #18217 and #18220 completed all 67,349 training examples, 16,838 optimizer steps and 872 validation examples with zero backend fallbacks, job 194760."
           }
         },
         "rocm": {
@@ -1450,10 +1450,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "blocked",
           "scope": {
-            "zh": "旧训练批次的启动方式在同一环境复现为原生 PyTorch。待明确启用 Jittor 兼容前端并验证 CUDA 执行后重新验收。",
-            "en": "The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution."
+            "zh": "锁定框架在 RTX 4090 执行原 MonteCLoRA MRPC 脚本，标量 lgamma CUDA 内核引用不存在的 stride 字段。作业 194674。标量修复通过定向测试，继续运行时旧 Wishart 采样器在矩阵乘法混用了 CPU 和 CUDA 张量。作业 194804。",
+            "en": "The original MonteCLoRA MRPC script on the locked framework failed on RTX 4090 because the scalar lgamma kernel referenced a missing stride field, job 194674. The scalar fix passed targeted testing. A later replay exposed mixed CPU/CUDA operands in the legacy Wishart sampler, job 194804."
           }
         },
         "rocm": {

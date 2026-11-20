@@ -361,7 +361,7 @@ Upstream example: [`examples/frod_finetuning`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Blocked | The original FRoD SST-2 script on the locked framework stopped at missing sparse COO coalesce on RTX 4090, job 194680. The framework candidate with Jittor #18217 and #18220 completed all 67,349 training examples, 16,838 optimizer steps and 872 validation examples with zero backend fallbacks, job 194760. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -581,7 +581,7 @@ Upstream example: [`examples/monteclora_finetuning`](https://github.com/huggingf
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The original training entry point resolves to native PyTorch in the reproduced environment. Rerun with the Jittor compatibility frontend active and verified CUDA execution. |
+| NVIDIA / CUDA | Blocked | The original MonteCLoRA MRPC script on the locked framework failed on RTX 4090 because the scalar lgamma kernel referenced a missing stride field, job 194674. The scalar fix passed targeted testing. A later replay exposed mixed CPU/CUDA operands in the legacy Wishart sampler, job 194804. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

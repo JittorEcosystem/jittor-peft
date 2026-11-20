@@ -31,7 +31,7 @@
 | [评估](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [特征提取](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [fp4 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/fp4_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [FROD 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
+| [FROD 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [GLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/glora_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [GraLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/gralora_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [HiRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hira_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
@@ -47,7 +47,7 @@
 | [LoRA-FA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/lorafa_finetune) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [MICA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/mica_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [MISS 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/miss_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [MonteCLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | 未验证 | 未验证 | 不适用 | 阻塞 |
+| [MonteCLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [多适配器](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multi_adapter_examples) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [多层感知机](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [OFT DreamBooth 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/oft_dreambooth) | 未验证 | 阻塞 | 不适用 | 阻塞 |
