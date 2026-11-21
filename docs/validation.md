@@ -656,7 +656,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 默认 Llama-3.1-8B-Instruct 权重需要授权。原版脚本通过公开 Qwen2.5-0.5B-Instruct 和三套已校验数据在原生 RTX 4090 上跑完 ScienceQA、NumGLUE、FOMC 两轮，分别更新 64、64、22 次，写出 504 个有限张量。锁定框架 f0e862552 使用同一脚本和数据，在第一次训练前未将全部参数放到 CUDA。作业 196982、196985。候选保留 device_map=auto 后，已验证全部参数在 CUDA，首个 ScienceQA 前向在 OSF 适配器拼接时申请 24 MiB 失败，CUDA 回退 0 次。作业 197008。微批量 1 × 累积 32 的复验保持有效批量 32，作业 197039。 [显存实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7059607115) [原生对照](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7059340674) [锁定版设备失败](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7059420758) |
+| NVIDIA / CUDA | 阻塞 | 默认 Llama-3.1-8B-Instruct 权重需要授权。原版脚本通过公开 Qwen2.5-0.5B-Instruct 和三套已校验数据在原生 RTX 4090 上跑完 ScienceQA、NumGLUE、FOMC 两轮，分别更新 64、64、22 次，写出 504 个有限张量。锁定框架 f0e862552 使用同一脚本和数据，在第一次训练前未将全部参数放到 CUDA。作业 196982、196985。候选保留 device_map=auto 后，已验证全部参数在 CUDA，首个 ScienceQA 前向在 OSF 适配器拼接时申请 24 MiB 失败，CUDA 回退 0 次。作业 197008。候选以微批量 1 × 累积 32 保持有效批量 32，完整执行三项任务、两轮训练及全部六次评估。完成 64、64、22 次更新，末轮准确率 65.0%、14.5%、28.77%，504 个 adapter 张量均有限，CUDA 回退 0 次。作业 197039。 [完整候选验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7060083719) [显存实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7059607115) [原生对照](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7059340674) [锁定版设备失败](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7059420758) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
