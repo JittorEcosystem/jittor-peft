@@ -425,7 +425,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 原版 HRA 训练脚本的有界验证使用上游背包图、SD1.5、128×128、秩 8 和两步训练。原生 Torch 在 RTX 4090 的 FP32 验证保存 128 个有限张量，FP16 在梯度反缩放时停止。锁定版在装有可选 TorchAO 时因安全序列化注册失败，配方依赖环境在 Transformers 4.55.0 的 CompileConfig 导入处停止。集成 10ba0dd82 在首步的 CUDA VAE 编码触发执行器张量存活检查，禁用融合仍复现。仅加载真实 VAE 权重并输入相同图像字节时，原生返回有限的 1×4×16×16 latent，Jittor 复现同一检查，后端回退 0 次。SD2.1 完整配方另计。作业 197432、197437、197444、197449、197492、197517。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063949041) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
