@@ -322,7 +322,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 BERT/HellaSwag 单元在原生 Torch、锁定 Jittor 和集成版均失败。BERT tokenizer 没有 EOS token，lm-eval 的默认首 token 解码收到 None。显式使用同一 tokenizer 的 [CLS] 前缀后，原生评完全部 10,042 条 HellaSwag，准确率 25.0548%，长度归一准确率 23.8797%。随后离线 imdb 别名解析失败。使用同一数据集的规范名称 stanfordnlp/imdb 后，50,000 条完整样本的原版五轮任务已进入实测。作业 196435、196436、196437、196442、196447–196449。 [复现记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197) |
+| NVIDIA / CUDA | 阻塞 | 原版 BERT/HellaSwag 单元在原生 Torch、锁定 Jittor 和集成版均失败。BERT tokenizer 没有 EOS token，lm-eval 的默认首 token 解码收到 None。显式使用同一 tokenizer 的 [CLS] 前缀后，原生评完全部 10,042 条 HellaSwag，准确率 25.0548%，长度归一准确率 23.8797%。随后离线 imdb 别名解析失败。使用同一数据集的规范名称 stanfordnlp/imdb 后，50,000 条完整样本的原版五轮任务已进入实测。作业 196435、196436、196437、196442、196447–196449。 [复现记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197) 原生已完成 25,000 条训练、25,000 条验证和全部五轮 3,910 次更新，IMDb 验证准确率 92.532%，保存的 50 个 adapter 张量均有限。重载该产物后完成第二次 10,042 条 HellaSwag，原始/长度归一准确率为 25.2938%/24.3477%。Jittor 配对复验仍在运行。 [完整原生对照](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055466217) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -790,7 +790,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 三边的原版 SegFormer LoRA 单元均因 q_proj/v_proj 与 nvidia/mit-b0 的实际 query/value 层名不一致停止。按真实 8 个 query 和 8 个 value 层匹配后，原生 Torch 使用 MIT ADE20K 原档案的前 150 张训练来源图，135/15 划分，完成原版 50 轮、1,700 次更新。189 个冻结参数不变，64 个 adapter 张量更新且有限；本地重载 logits 逐元素一致，原版 mIoU 为 0.00022316。锁定 Jittor 进一步到达 ColorJitter，随后在默认空张量的 uniform_ 处报 requires-grad leaf 错误。集成版复验正在运行。作业 196463–196465、196474、196479、196480。 [原生对照与阻塞复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055450900) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
