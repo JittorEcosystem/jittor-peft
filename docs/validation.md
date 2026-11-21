@@ -158,7 +158,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 使用公开 Cartridge 论文与脚本默认 Qwen2.5-0.5B-Instruct。原生 Torch 在 RTX 4090 以默认 Transformers 后端生成 256 条数据，并对同一 JSONL 执行全部 1,000 次蒸馏更新，保存的 cartridge 张量发生更新且有限。精确锁定 Jittor 使用 device_map=auto 加载模型后，硬件审计确认参数未全部位于 CUDA。含 Tensor.to 整数设备修复的候选已完成 CUDA 模型放置，完整生成和训练正在复验。作业 196572–196576、196600、196601。 [原生对照与锁定复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056633188) |
+| NVIDIA / CUDA | 阻塞 | 使用公开 Cartridge 论文与脚本默认 Qwen2.5-0.5B-Instruct。原生 Torch 在 RTX 4090 以默认 Transformers 后端生成 256 条数据，并对同一 JSONL 执行全部 1,000 次蒸馏更新，保存的 cartridge 张量发生更新且有限。精确锁定 Jittor 使用 device_map=auto 加载模型后，硬件审计确认参数未全部位于 CUDA。含 Tensor.to 整数设备修复的候选生成全部 256 条，并重载同一原生训练 adapter，对官方示例问题生成相同的 100 个贪心 token，CUDA 回退 0 次。完整 1,000 次候选蒸馏仍在复验。作业 196572–196576、196600、196601。 [原生对照与锁定复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056633188) 候选生成和重载作业 196573、196622、196623。 [生成与同权重重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056785798) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
