@@ -78,7 +78,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 使用原版公开 Phi-3-mini、十个任务 adapter 和三个通用 adapter。原生 base 配方在 RTX 4090 完成 ARC-Challenge 299 条验证，准确率 43.8127%。原生 Arrow 和 GKS 用同一快照的本地目录解决离线子目录查找后，原版 batch 32 仍在 adapter 前向耗尽显存；已按脚本允许的批量调整重跑，保留完整 BoolQ 和 HellaSwag、NF4 配置与 512 token 上限。锁定 Jittor 导入 bitsandbytes 时缺少 torch.library.define。 [执行记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055908374) |
+| NVIDIA / CUDA | 阻塞 | 使用原版公开 Phi-3-mini、十个任务 adapter 和三个通用 adapter。原生 base 配方在 RTX 4090 完成 ARC-Challenge 299 条验证，准确率 43.8127%。原生 Arrow 和 GKS 用同一快照的本地目录解决离线子目录查找后，原版 batch 32 仍在 adapter 前向耗尽显存；已按脚本允许的批量调整重跑，保留完整 BoolQ 和 HellaSwag、NF4 配置与 512 token 上限。锁定 Jittor 导入 bitsandbytes 时缺少 torch.library.define。 [执行记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055908374) 原生 batch 8 完成全量 Arrow BoolQ（3,270 条，80.6422%）和 GKS HellaSwag（10,042 条，73.8000%）。Jittor 候选完成同一 ARC-Challenge base 比较（299 条，44.1472%），与原生有 297 条预测一致，回退 0 次。Jittor Arrow 的 batch 8 在路由 einsum 连续化时耗尽显存，保留全量样本并用 batch 4 复验。Jittor GKS 仍在验证。 [路由实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056135808) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -790,7 +790,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 三边的原版 SegFormer LoRA 单元均因 q_proj/v_proj 与 nvidia/mit-b0 的实际 query/value 层名不一致停止。按真实 8 个 query 和 8 个 value 层匹配后，原生 Torch 使用 MIT ADE20K 原档案的前 150 张训练来源图，135/15 划分，完成原版 50 轮、1,700 次更新。189 个冻结参数不变，64 个 adapter 张量更新且有限；本地重载 logits 逐元素一致，原版 mIoU 为 0.00022316。锁定 Jittor 进一步到达 ColorJitter，随后在默认空张量的 uniform_ 处报 requires-grad leaf 错误。集成版复验正在运行。作业 196463–196465、196474、196479、196480。 [原生对照与阻塞复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055450900) |
+| NVIDIA / CUDA | 阻塞 | 三边的原版 SegFormer LoRA 单元均因 q_proj/v_proj 与 nvidia/mit-b0 的实际 query/value 层名不一致停止。按真实 8 个 query 和 8 个 value 层匹配后，原生 Torch 使用 MIT ADE20K 原档案的前 150 张训练来源图，135/15 划分，完成原版 50 轮、1,700 次更新。189 个冻结参数不变，64 个 adapter 张量更新且有限；本地重载 logits 逐元素一致，原版 mIoU 为 0.00022316。锁定 Jittor 进一步到达 ColorJitter，随后在默认空张量的 uniform_ 处报 requires-grad leaf 错误。集成版复验正在运行。作业 196463–196465、196474、196479、196480。 [原生对照与阻塞复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055450900) #18246 修复无梯度图像的抗锯齿缩放；同一原生 adapter 在原生和 Jittor CUDA 重载，原图的 273,280 个像素中有 270,650 个分类一致，logits 最大绝对差 0.381097，回退 0 次。两个 Jittor 候选完成首轮 34 次更新和 8 个验证批次后，NumPy 指标的插值在 GPU 耗尽显存。保留 GPU 训练及推理，把原版 NumPy 指标函数放入 CPU 作用域复验。 [重载及指标复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056135802) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
