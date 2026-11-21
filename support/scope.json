@@ -1209,8 +1209,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。",
-            "en": "Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row)."
+            "zh": "锁定框架 f0e862552 与集成框架 10ba0dd82 均在 bitsandbytes 0.50.2 注册时缺少 torch.library.define。补齐接口的 Jittor 候选与原生 PyTorch 在同型号 RTX 4090 上运行原版 quantize_save_load.py，使用完整 BERT base uncased 权重、4 位 NF4、秩 16 和 1 次迭代。两侧各有 37 个矩阵在 CUDA 执行 NF4 与 SVD，76 个保存的适配器张量均有限。24,679 个采样位置上的反量化权重完全一致，低秩修正最大绝对差为 2.92e-6，Jittor 回退 0 次。Llama/GSM8K 训练属于独立验收范围。作业 197390、197391、197392、197398。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063020841)",
+            "en": "The exact lock f0e862552 and the integrated parent 10ba0dd82 lack torch.library.define during bitsandbytes 0.50.2 registration. The Jittor compatibility candidate and native PyTorch ran the stock quantize_save_load.py using the full BERT base uncased checkpoint, 4-bit NF4, rank 16 and one iteration on RTX 4090. Each run performed NF4 quantization and SVD for 37 CUDA weight matrices and saved 76 finite adapter tensors. Across 24,679 sampled positions, dequantized weights matched exactly and the maximum correction error was 2.92e-6. The Jittor run recorded zero fallbacks. Llama and GSM8K training has a separate validation scope. Jobs 197390, 197391, 197392 and 197398. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063020841)"
           }
         },
         "rocm": {
