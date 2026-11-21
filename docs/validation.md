@@ -78,7 +78,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 使用原版公开 Phi-3-mini、十个任务 adapter 和三个通用 adapter。原生 base 配方在 RTX 4090 完成 ARC-Challenge 299 条验证，准确率 43.8127%。原生 Arrow 和 GKS 用同一快照的本地目录解决离线子目录查找后，原版 batch 32 仍在 adapter 前向耗尽显存；已按脚本允许的批量调整重跑，保留完整 BoolQ 和 HellaSwag、NF4 配置与 512 token 上限。锁定 Jittor 导入 bitsandbytes 时缺少 torch.library.define。 [执行记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055908374) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -322,7 +322,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 BERT/HellaSwag 单元在原生 Torch、锁定 Jittor 和集成版均失败。BERT tokenizer 没有 EOS token，lm-eval 的默认首 token 解码收到 None。显式使用同一 tokenizer 的 [CLS] 前缀后，原生评完全部 10,042 条 HellaSwag，准确率 25.0548%，长度归一准确率 23.8797%。随后离线 imdb 别名解析失败。使用同一数据集的规范名称 stanfordnlp/imdb 后，50,000 条完整样本的原版五轮任务已进入实测。作业 196435、196436、196437、196442、196447–196449。 [复现记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197) 原生已完成 25,000 条训练、25,000 条验证和全部五轮 3,910 次更新，IMDb 验证准确率 92.532%，保存的 50 个 adapter 张量均有限。重载该产物后完成第二次 10,042 条 HellaSwag，原始/长度归一准确率为 25.2938%/24.3477%。Jittor 配对复验仍在运行。 [完整原生对照](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055466217) |
+| NVIDIA / CUDA | 阻塞 | 原版 BERT/HellaSwag 单元在原生 Torch、锁定 Jittor 和集成版均失败。BERT tokenizer 没有 EOS token，lm-eval 的默认首 token 解码收到 None。显式使用同一 tokenizer 的 [CLS] 前缀后，原生评完全部 10,042 条 HellaSwag，准确率 25.0548%，长度归一准确率 23.8797%。随后离线 imdb 别名解析失败。使用同一数据集的规范名称 stanfordnlp/imdb 后，50,000 条完整样本的原版五轮任务已进入实测。作业 196435、196436、196437、196442、196447–196449。 [复现记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197) 原生已完成 25,000 条训练、25,000 条验证和全部五轮 3,910 次更新，IMDb 验证准确率 92.532%，保存的 50 个 adapter 张量均有限。重载该产物后完成第二次 10,042 条 HellaSwag，原始/长度归一准确率为 25.2938%/24.3477%。Jittor 配对复验仍在运行。 [完整原生对照](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055466217) 锁定版和集成版使用同一 [CLS] 前缀后也分别完成全部 10,042 条初始 HellaSwag，原始准确率都是 25.0050%；完整 IMDb 训练和训练后评估仍在验证。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -447,7 +447,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原生 Torch 与 Jittor 兼容候选在 RTX 4090 上使用相同输入与 bitsandbytes 0.50.2，逐元素对拍了实际 CUDA INT8 逐行量化数据、缩放值和反量化结果。回退 0 次。作业 196303、196347。候选已将这条探针的版本元组比较和 XPU 标记接入框架，复验无需进程内补丁。完整训练笔记本仍待验收。 [内核对拍](https://github.com/Jittor/jittor/pull/18242#issuecomment-7054400100) 原生 FLAN-T5-large INT8 笔记本在 RTX 4090 上使用 8,588 条训练和 955 条验证数据完成 1,074 次更新，384 个冻结 INT8 基座权重哈希保持不变，全部 288 个 adapter 张量更新且有限。完成新 adapter 的生成和原公开 adapter 的重载生成。使用本地导出替代远端发布单元。Jittor 已加载同一模型的 384 个 CUDA INT8 权重并运行前向，首次反向传播时激活检查点重算丢失冻结 Int8Params 的 CB 属性。独立 CUDA 小用例复现同类缺陷。 [重算复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054690520)作业 196352、196353。 [原生完整本地流程](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054592173) |
+| NVIDIA / CUDA | 阻塞 | 原生 Torch 与 Jittor 兼容候选在 RTX 4090 上使用相同输入与 bitsandbytes 0.50.2，逐元素对拍了实际 CUDA INT8 逐行量化数据、缩放值和反量化结果。回退 0 次。作业 196303、196347。候选已将这条探针的版本元组比较和 XPU 标记接入框架，复验无需进程内补丁。完整训练笔记本仍待验收。 [内核对拍](https://github.com/Jittor/jittor/pull/18242#issuecomment-7054400100) 原生 FLAN-T5-large INT8 笔记本在 RTX 4090 上使用 8,588 条训练和 955 条验证数据完成 1,074 次更新，384 个冻结 INT8 基座权重哈希保持不变，全部 288 个 adapter 张量更新且有限。完成新 adapter 的生成和原公开 adapter 的重载生成。使用本地导出替代远端发布单元。Jittor 已加载同一模型的 384 个 CUDA INT8 权重并运行前向，首次反向传播时激活检查点重算丢失冻结 Int8Params 的 CB 属性。独立 CUDA 小用例复现同类缺陷。 [重算复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054690520)作业 196352、196353。 [原生完整本地流程](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054592173) 含检查点修复 #18245 的候选完成同一 FLAN-T5-large INT8 整例，1,074 次更新、955 条验证，384 个冻结 INT8 权重不变，全部 288 个导出的 adapter 张量有限且更新。新训练和原公开 adapter 的生成 token 与原生分别一致；同一 Jittor 导出 adapter 在两边的 INT8 CUDA 重载生成也完全一致，回退 0 次。作业 196431、196530、196531。 [完整 Jittor 对照](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055892403) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
