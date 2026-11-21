@@ -158,7 +158,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 使用公开 Cartridge 论文与脚本默认 Qwen2.5-0.5B-Instruct。原生 Torch 在 RTX 4090 以默认 Transformers 后端生成 256 条数据，并对同一 JSONL 执行全部 1,000 次蒸馏更新，保存的 cartridge 张量发生更新且有限。精确锁定 Jittor 使用 device_map=auto 加载模型后，硬件审计确认参数未全部位于 CUDA。含 Tensor.to 整数设备修复的候选生成全部 256 条，并重载同一原生训练 adapter，对官方示例问题生成相同的 100 个贪心 token，CUDA 回退 0 次。候选消费与原生相同的 256 条 JSONL，完成全部 1,000 次蒸馏更新，100 个观测 loss 有限，保存的 256×6,144 cartridge 张量更新且有限，CUDA 回退 0 次。同一 Jittor 训练权重在 Jittor 与原生重载，100 次贪心 token 完全一致。候选生成数据接入训练的独立链路仍在跑。作业 196572–196576、196600、196601。 [原生对照与锁定复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056633188) 候选生成和重载作业 196573、196622、196623。 [生成与同权重重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056785798) 作业 196576、196668–196670。 [蒸馏与重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057088404) |
+| NVIDIA / CUDA | 阻塞 | 使用公开 Cartridge 论文与脚本默认 Qwen2.5-0.5B-Instruct。原生 Torch 在 RTX 4090 以默认 Transformers 后端生成 256 条数据，并对同一 JSONL 执行全部 1,000 次蒸馏更新，保存的 cartridge 张量发生更新且有限。精确锁定 Jittor 使用 device_map=auto 加载模型后，硬件审计确认参数未全部位于 CUDA。含 Tensor.to 整数设备修复的候选生成全部 256 条，并重载同一原生训练 adapter，对官方示例问题生成相同的 100 个贪心 token，CUDA 回退 0 次。候选消费与原生相同的 256 条 JSONL，完成全部 1,000 次蒸馏更新，100 个观测 loss 有限，保存的 256×6,144 cartridge 张量更新且有限，CUDA 回退 0 次。同一 Jittor 训练权重在 Jittor 与原生重载，100 次贪心 token 完全一致。候选自生成 256 条接入原版训练，完成全部 1,000 次更新，经两边 CUDA 重载生成相同 100 个贪心 token，首 token logits 最大绝对差 0.02734375。单一 Tensor.to 整数设备修复回移至锁定版也完成 256 条生成，并用与原生同一 JSONL 完成全部 1,000 次更新，Jittor 回退 0 次。作业 196572–196576、196600、196601。 [原生对照与锁定复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056633188) 候选生成和重载作业 196573、196622、196623。 [生成与同权重重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056785798) 作业 196576、196668–196670。 [蒸馏与重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057088404)  作业 196600、196601、196670、196714、196715。 [完整链路](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057388915) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -641,7 +641,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定 Jittor 和 RTX 4090 上，官方 OLoRA 脚本用 tiny Llama 和本地样本，按正则选择 q_proj 并进入 QR 初始化。原脚本在冻结基座权重时失败，参数经 .data 原地减法后变成非叶张量。Jittor 0ab80932e 上复现了该行为，原生 PyTorch 对照保持叶参数和原 version counter。 加入 Jittor #18212 的 .data 写入修复后，原 OLoRA 脚本在 RTX 4090 用 52 条训练样本和 4 条验证样本完成一轮及 13 次优化器更新。训练 loss 10.4070，验证 loss 10.4048，adapter 与优化器张量均为有限值，后端回退 0 次。Slurm 194576。 |
+| NVIDIA / CUDA | 阻塞 | 固定 Jittor 和 RTX 4090 上，官方 OLoRA 脚本用 tiny Llama 和本地样本，按正则选择 q_proj 并进入 QR 初始化。原脚本在冻结基座权重时失败，参数经 .data 原地减法后变成非叶张量。Jittor 0ab80932e 上复现了该行为，原生 PyTorch 对照保持叶参数和原 version counter。 加入 Jittor #18212 的 .data 写入修复后，原 OLoRA 脚本在 RTX 4090 用 52 条训练样本和 4 条验证样本完成一轮及 13 次优化器更新。训练 loss 10.4070，验证 loss 10.4048，adapter 与优化器张量均为有限值，后端回退 0 次。Slurm 194576。  原版 OPT-350M 和 Alpaca-cleaned 完整 51,760 条输入使用脚本公共 data_path 指向同一份完整官方 JSON，51,744 条训练和 16 条评估。原生 Torch 和集成候选均完成 3,234 次更新，388 个 QR 后冻结参数不变，96 个 adapter 张量更新且有限，Jittor CUDA 回退 0 次。精确锁定版的 device_map=auto 把参数留在 CPU，显式 cuda:0 已进入同规模训练。原生 adapter 在两边连续对拍 16 条真实评估文本，贪心下一 token 全部匹配。作业 196646、196662、196663、196676–196677、196688。 [完整训练与对拍](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057535928) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -710,7 +710,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版笔记本选择 SuperGLUE 的 test split。已验证四个任务的 12 份官方 Parquet，公开测试标签全部为 -1；原版索引把它们变成每任务一个固定答案，原版 400 条评估的真实标签数为 0。四个 validation split 各有足够的真实标注，仍使用原版 flan-t5-xl、4,000 条训练和 400 条评估、8 轮，使用验证划分启动原生对照，作业 196664。 [数据验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057075944) |
+| NVIDIA / CUDA | 阻塞 | 原版笔记本选择 SuperGLUE 的 test split。已验证四个任务的 12 份官方 Parquet，公开测试标签全部为 -1；原版索引把它们变成每任务一个固定答案，原版 400 条评估的真实标签数为 0。四个 validation split 各有足够的真实标注，仍使用原版 flan-t5-xl、4,000 条训练和 400 条评估、8 轮，使用验证划分启动原生对照，作业 196664。 [数据验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057075944)  原版 FP32 与 BF16 的配对原生 RTX 4090 试跑均完成 4,000/400 数据准备，分别在第一个训练批次触发 CUDA OOM。保持模型、样本、序列长度、批量和轮数，BF16 激活重计算已安排。作业 196664、196695、196713。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
