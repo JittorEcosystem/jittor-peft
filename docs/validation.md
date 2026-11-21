@@ -641,7 +641,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定 Jittor 和 RTX 4090 上，官方 OLoRA 脚本用 tiny Llama 和本地样本，按正则选择 q_proj 并进入 QR 初始化。原脚本在冻结基座权重时失败，参数经 .data 原地减法后变成非叶张量。Jittor 0ab80932e 上复现了该行为，原生 PyTorch 对照保持叶参数和原 version counter。 加入 Jittor #18212 的 .data 写入修复后，原 OLoRA 脚本在 RTX 4090 用 52 条训练样本和 4 条验证样本完成一轮及 13 次优化器更新。训练 loss 10.4070，验证 loss 10.4048，adapter 与优化器张量均为有限值，后端回退 0 次。Slurm 194576。  原版 OPT-350M 和 Alpaca-cleaned 完整 51,760 条输入使用脚本公共 data_path 指向同一份完整官方 JSON，51,744 条训练和 16 条评估。原生 Torch 和集成候选均完成 3,234 次更新，388 个 QR 后冻结参数不变，96 个 adapter 张量更新且有限，Jittor CUDA 回退 0 次。精确锁定版的 device_map=auto 把参数留在 CPU，显式 cuda:0 已进入同规模训练。原生 adapter 在两边连续对拍 16 条真实评估文本，贪心下一 token 全部匹配。作业 196646、196662、196663、196676–196677、196688。 [完整训练与对拍](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057535928) |
+| NVIDIA / CUDA | 已验证 | 精确锁定版通过原脚本的 device_map=cuda:0 与 data_path 选项，在一张 RTX 4090 上完成原版 OPT-350M 和全部 Alpaca-cleaned 数据的 FP16 本地训练与保存。51,744 条训练和 16 条评估，批量 16，序列长度上限 256，1 轮 3,234 次更新。388 个 QR 初始化后的冻结参数逐个不变，96 个 adapter 张量均有更新且有限，CUDA 回退 0 次。原版自动设备选择会留在 CPU；实测选项指向同一份完整官方 JSON。作业 196688。 [完整实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057660131) |
+
+证据：`support/results.json` 的 `example:olora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

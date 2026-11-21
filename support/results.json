@@ -1879,6 +1879,57 @@
         "zh": "锁定 Jittor 在一张 RTX 4090 上完成本地 BERT 评估流程。显式指定 bert-base-cased 的 [CLS] 前缀（ID 101）并用同一 IMDb 数据集的规范离线标识 stanfordnlp/imdb。HellaSwag 在训练前和本地 adapter 重载后各评 10,042 条，IMDb 使用全部 25,000 条训练和 25,000 条验证，五轮 3,910 次更新。IMDb 验证准确率 92.456%（原生 Torch 92.532%），重载后 HellaSwag 原始准确率 24.9950%、长度归一准确率 24.7660%。50 个 adapter 张量均有限，CUDA 回退 0 次。原版隐式 EOS 前缀在原生 Torch 和两版 Jittor 均因 tokenizer 缺少 EOS 而失败。作业 196447、196448。 [完整配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056396368) [隐式前缀复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197)",
         "en": "Locked Jittor completed the local BERT evaluation workflow on one RTX 4090. The run explicitly selected the bert-base-cased tokenizer's [CLS] prefix (ID 101) and the canonical offline identifier stanfordnlp/imdb for the same IMDb dataset. It evaluated all 10,042 HellaSwag records before training and again after local adapter reload, and ran five epochs and 3,910 updates over all 25,000 IMDb training and 25,000 evaluation records. IMDb accuracy was 92.456% (native Torch 92.532%). After reload, HellaSwag raw accuracy was 24.9950% and length-normalized accuracy was 24.7660%. All 50 adapter tensors were finite and Jittor recorded zero CUDA fallback attempts. The stock implicit prefix failed on native Torch and both Jittor builds because the tokenizer lacks EOS. Jobs 196447 and 196448. [Full paired evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056396368) [Implicit prefix reproduction](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197)"
       }
+    },
+    "example:olora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/olora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "196688",
+      "native_comparison_job": "196662",
+      "execution": {
+        "model": "facebook/opt-350m",
+        "device_map": "cuda:0",
+        "training_data": "yahma/alpaca-cleaned",
+        "training_data_sha256": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b",
+        "dtype": "float16",
+        "seed": 42,
+        "batch_size": 16,
+        "max_sequence_length": 256
+      },
+      "metrics": {
+        "updates": 3234,
+        "epochs": 1.0,
+        "training_rows": 51744,
+        "eval_rows": 16,
+        "frozen_after_olora_init": 388,
+        "changed_adapter_tensors": 96,
+        "train_loss_first": 1.7508772277832032,
+        "train_loss_last": 1.2696876525878906,
+        "eval_loss_first": 1.228440761566162,
+        "eval_loss_last": 1.1082484722137451
+      },
+      "adapter_sha256": "37f9a6226da296119f1a505644bb26bf16b8da14e7832ed07ecbbe807674878d",
+      "torch_namespace_owned": true,
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 10135996928,
+      "run_log_sha256": "294e3f443a780ef6159e7f6033e67b73ecf75b5a0b1f4721852ff7077fb195d9",
+      "scope": {
+        "zh": "精确锁定版通过原脚本的 device_map=cuda:0 与 data_path 选项，在一张 RTX 4090 上完成原版 OPT-350M 和全部 Alpaca-cleaned 数据的 FP16 本地训练与保存。51,744 条训练和 16 条评估，批量 16，序列长度上限 256，1 轮 3,234 次更新。388 个 QR 初始化后的冻结参数逐个不变，96 个 adapter 张量均有更新且有限，CUDA 回退 0 次。原版自动设备选择会留在 CPU；实测选项指向同一份完整官方 JSON。作业 196688。 [完整实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057660131)",
+        "en": "The exact lock completed the stock OPT-350M FP16 local training and save on one RTX 4090 using the public device_map=cuda:0 and data_path options with all official Alpaca-cleaned records. It used 51,744 training and 16 evaluation rows, batch size 16, maximum sequence length 256, one epoch, and 3,234 updates. All 388 post-QR frozen parameters remained unchanged and all 96 adapter tensors changed and stayed finite. There were zero CUDA fallback attempts. The stock automatic device choice leaves the model on CPU. The tested offline data path used the same full official JSON. Job 196688. [Complete evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057660131)"
+      }
     }
   }
 }

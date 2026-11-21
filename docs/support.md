@@ -51,7 +51,7 @@
 | [多适配器](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multi_adapter_examples) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [多层感知机](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [OFT DreamBooth 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/oft_dreambooth) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [OLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/olora_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
+| [OLoRA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/olora_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
 | [orthogonal subspace learning 示例](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/orthogonal_subspace_learning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [PaCA 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/paca_finetuning) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [PEANUT 微调](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/peanut_finetuning) | 未验证 | 已验证 | 不适用 | 阻塞 |
