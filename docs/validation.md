@@ -598,7 +598,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 官方 TinyLlama 1.1B TIES 笔记本使用原版 norobots、adcopy 和 SQL 权重。Transformers 5.5.3 在两边均无法从没有模型 config.json 的 adapter 仓库加载 tokenizer。Transformers 4.56.2 下，原生 Torch 在 RTX 4090 跑通原版 4-bit 配方和三条生成，FP16 对照也完成。Jittor 设备关键字候选完成原始权重和密度的 FP16 合并，保存的 314 个有限张量与原生 FP16 的最大绝对差为 7.45e-9。Jittor 生成与完整 4-bit 流程仍在验证范围内。作业 196276、196277、196278。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053755411) |
+| NVIDIA / CUDA | 阻塞 | 官方 TinyLlama 1.1B TIES 笔记本使用原版 norobots、adcopy 和 SQL 权重。Transformers 5.5.3 在两边均无法从没有模型 config.json 的 adapter 仓库加载 tokenizer。Transformers 4.56.2 下，原生 Torch 在 RTX 4090 跑通原版 4-bit 配方和三条生成，FP16 对照也完成。Jittor 设备关键字候选完成原始权重和密度的 FP16 合并，保存的 314 个有限张量与原生 FP16 的最大绝对差为 7.45e-9。Jittor FP16 也完成全部三条生成，首步最高概率 token 全部与原生相同，CUDA 回退 0 次。采样续写长度有差异。原版 4-bit 在 Jittor 上仍待验收。 [FP16 生成对拍](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053803395)作业 196276、196277、196278。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053755411) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
