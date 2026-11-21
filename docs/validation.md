@@ -447,7 +447,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原生 Torch 与 Jittor 兼容候选在 RTX 4090 上使用相同输入与 bitsandbytes 0.50.2，逐元素对拍了实际 CUDA INT8 逐行量化数据、缩放值和反量化结果。回退 0 次。作业 196303、196347。候选已将这条探针的版本元组比较和 XPU 标记接入框架，复验无需进程内补丁。完整训练笔记本仍待验收。 [内核对拍](https://github.com/Jittor/jittor/pull/18242#issuecomment-7054400100) |
+| NVIDIA / CUDA | 阻塞 | 原生 Torch 与 Jittor 兼容候选在 RTX 4090 上使用相同输入与 bitsandbytes 0.50.2，逐元素对拍了实际 CUDA INT8 逐行量化数据、缩放值和反量化结果。回退 0 次。作业 196303、196347。候选已将这条探针的版本元组比较和 XPU 标记接入框架，复验无需进程内补丁。完整训练笔记本仍待验收。 [内核对拍](https://github.com/Jittor/jittor/pull/18242#issuecomment-7054400100) 原生 FLAN-T5-large INT8 笔记本在 RTX 4090 上使用 8,588 条训练和 955 条验证数据完成 1,074 次更新，384 个冻结 INT8 基座权重哈希保持不变，全部 288 个 adapter 张量更新且有限。完成新 adapter 的生成和原公开 adapter 的重载生成。使用本地导出替代远端发布单元。Jittor 已加载同一模型与数据并进入训练。作业 196352、196353。 [原生完整本地流程](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054592173) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
