@@ -1940,6 +1940,60 @@
         "mean_absolute_error": 0.005849699456883309,
         "backend_fallback_attempts": 0
       }
+    },
+    "example:ephemeral-gpu-offloading:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/ephemeral_gpu_offloading",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/ephemeral_gpu_offloading/load_with_dora.py",
+        "--ephemeral_gpu_offload"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "197163",
+      "native_control_job": "197044",
+      "model_asset_sha256": {
+        "added_tokens.json": "72d3c3481135013049133383a4ba82f7eaba45419485ee742d7dfd86e4f8e5f9",
+        "config.json": "62e56b76e819edbc8472e0edf207657f03d1a6772c706b4f700f8e267718723b",
+        "generation_config.json": "3e19461bdb67f8d10f1f4b636d31e7142239c71807fc534ba42dfca9bf53e052",
+        "model-00001-of-00004.safetensors": "c2b359d5839398498f760683fc76822547024ec5fe6bc4990c89f2880de19685",
+        "model-00002-of-00004.safetensors": "6aaf2f8485b8181196148f218aa144562b0520e0891bd687dd40ec1d636addb7",
+        "model-00003-of-00004.safetensors": "e1f5797089024b48d195d2de2dc6074e4b0c8f94a0b732f4e8c4f94265fc845a",
+        "model-00004-of-00004.safetensors": "49bb85698e4699439ae24e669f0446e8390506301d6e94742c9f312ca617fdd9",
+        "model.safetensors.index.json": "4d737ae51a5105624e3a0377d4ad6d9ea8b278ade4feb3d7f53905ec14b4f091",
+        "special_tokens_map.json": "5a1e50e0e488ce4306a390682135546eeb6a91039212d85520a4db3e650b5c4f",
+        "tokenizer.json": "6fd76dbb783f99e241b2c658787947b00a574125736dc214ecd5484c2dbb36c8",
+        "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+        "tokenizer_config.json": "dd39a47d0dfabd1e06601891e1a7e7763bea9cc4c338c9b28303f52f9794c6e8",
+        "adapter_config.json": "b7e02cb3ef182615a19af44bca83625abbc527237c30819ddd7cac21b6ee8608",
+        "adapter_model.safetensors": "a7c20b832d1199eb2396161cc8017bb119eec1413f14c5d89fd2360c269f26a5"
+      },
+      "cuda_norm_calls": 224,
+      "matched_adapter_tensors": 672,
+      "cpu_residency_after_load": true,
+      "peft_load_seconds": 10812.23,
+      "torch_namespace_owned": true,
+      "backend_fallback_attempts": 0,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 1347682304,
+      "run_log_sha256": "ede1a1f04083e1f5b426a9aec29cfe7cdb2c8059dc97d28fcc80d4236e805440",
+      "scope": {
+        "zh": "在单张 RTX 4090 上，锁定框架 f0e862552 使用官方 Hermes-2-Pro-Mistral-7B 和 DoRA 权重完成原版 load_with_dora.py --ephemeral_gpu_offload。Jittor 和原生对照各执行 224 次 CUDA 范数计算，加载后参数回到 CPU，672 个 adapter 张量逐值一致，Jittor 后端回退 0 次。锁定版 PEFT 加载耗时 10,812 秒，早先的一小时作业在 CPU 初始化阶段超时。作业 197163、197044。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063564845)",
+        "en": "The exact framework lock f0e862552 completed the original load_with_dora.py --ephemeral_gpu_offload entrypoint with the official Hermes-2-Pro-Mistral-7B and DoRA weights on one RTX 4090. Jittor and native Torch each ran 224 CUDA norms, returned the loaded parameters to CPU residency and matched all 672 adapter tensors elementwise. Jittor recorded zero backend fallbacks. The exact-lock PEFT load took 10,812 seconds. The earlier one-hour job timed out during CPU initialization. Jobs 197163 and 197044. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063564845)"
+      }
     }
   }
 }

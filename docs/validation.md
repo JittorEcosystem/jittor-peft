@@ -296,7 +296,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版脚本启用 ephemeral_gpu_offload，使用官方 Hermes-2-Pro-Mistral-7B 和 DoRA 权重。集成 Jittor 10ba0dd82 与独立原生 Torch 在单张 RTX 4090 逐次完成 224 次 CUDA 范数计算，加载后 672 个 adapter 张量逐值一致，CUDA 回退 0 次。锁定版 f0e862552 在 CPU Python 正态随机初始化处达到一小时超时，尚未进入 DoRA 加载。作业 197044、197112。 [加载证据](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7060940294) |
+| NVIDIA / CUDA | 已验证 | 在单张 RTX 4090 上，锁定框架 f0e862552 使用官方 Hermes-2-Pro-Mistral-7B 和 DoRA 权重完成原版 load_with_dora.py --ephemeral_gpu_offload。Jittor 和原生对照各执行 224 次 CUDA 范数计算，加载后参数回到 CPU，672 个 adapter 张量逐值一致，Jittor 后端回退 0 次。锁定版 PEFT 加载耗时 10,812 秒，早先的一小时作业在 CPU 初始化阶段超时。作业 197163、197044。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063564845) |
+
+证据：`support/results.json` 的 `example:ephemeral-gpu-offloading:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

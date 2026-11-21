@@ -296,7 +296,9 @@ Upstream example: [`examples/ephemeral_gpu_offloading`](https://github.com/huggi
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The original loader enabled ephemeral_gpu_offload and used the official Hermes-2-Pro-Mistral-7B and DoRA weights. Canonical Jittor 10ba0dd82 and native Torch each completed 224 CUDA norm computations on one RTX 4090. All 672 loaded adapter tensors matched elementwise, and Jittor recorded zero fallbacks. The exact framework lock timed out after one hour during Python CPU Gaussian initialization before DoRA loading. Jobs 197044 and 197112. [Loader evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7060940294) |
+| NVIDIA / CUDA | Verified | The exact framework lock f0e862552 completed the original load_with_dora.py --ephemeral_gpu_offload entrypoint with the official Hermes-2-Pro-Mistral-7B and DoRA weights on one RTX 4090. Jittor and native Torch each ran 224 CUDA norms, returned the loaded parameters to CPU residency and matched all 672 adapter tensors elementwise. Jittor recorded zero backend fallbacks. The exact-lock PEFT load took 10,812 seconds. The earlier one-hour job timed out during CPU initialization. Jobs 197163 and 197044. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063564845) |
+
+Evidence: `example:ephemeral-gpu-offloading:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

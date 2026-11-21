@@ -703,11 +703,13 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
+          "status": "bounded_pass",
           "scope": {
-            "zh": "原版脚本启用 ephemeral_gpu_offload，使用官方 Hermes-2-Pro-Mistral-7B 和 DoRA 权重。集成 Jittor 10ba0dd82 与独立原生 Torch 在单张 RTX 4090 逐次完成 224 次 CUDA 范数计算，加载后 672 个 adapter 张量逐值一致，CUDA 回退 0 次。锁定版 f0e862552 在 CPU Python 正态随机初始化处达到一小时超时，尚未进入 DoRA 加载。作业 197044、197112。 [加载证据](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7060940294)",
-            "en": "The original loader enabled ephemeral_gpu_offload and used the official Hermes-2-Pro-Mistral-7B and DoRA weights. Canonical Jittor 10ba0dd82 and native Torch each completed 224 CUDA norm computations on one RTX 4090. All 672 loaded adapter tensors matched elementwise, and Jittor recorded zero fallbacks. The exact framework lock timed out after one hour during Python CPU Gaussian initialization before DoRA loading. Jobs 197044 and 197112. [Loader evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7060940294)"
-          }
+            "zh": "在单张 RTX 4090 上，锁定框架 f0e862552 使用官方 Hermes-2-Pro-Mistral-7B 和 DoRA 权重完成原版 load_with_dora.py --ephemeral_gpu_offload。Jittor 和原生对照各执行 224 次 CUDA 范数计算，加载后参数回到 CPU，672 个 adapter 张量逐值一致，Jittor 后端回退 0 次。锁定版 PEFT 加载耗时 10,812 秒，早先的一小时作业在 CPU 初始化阶段超时。作业 197163、197044。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063564845)",
+            "en": "The exact framework lock f0e862552 completed the original load_with_dora.py --ephemeral_gpu_offload entrypoint with the official Hermes-2-Pro-Mistral-7B and DoRA weights on one RTX 4090. Jittor and native Torch each ran 224 CUDA norms, returned the loaded parameters to CPU residency and matched all 672 adapter tensors elementwise. Jittor recorded zero backend fallbacks. The exact-lock PEFT load took 10,812 seconds. The earlier one-hour job timed out during CPU initialization. Jobs 197163 and 197044. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063564845)"
+          },
+          "run_id": "example:ephemeral-gpu-offloading:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090"
         },
         "rocm": {
           "status": "not_applicable",
