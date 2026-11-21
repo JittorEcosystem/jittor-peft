@@ -78,7 +78,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 使用原版公开 Phi-3-mini、十个任务 adapter 和三个通用 adapter。原生 base 配方在 RTX 4090 完成 ARC-Challenge 299 条验证，准确率 43.8127%。原生 Arrow 和 GKS 用同一快照的本地目录解决离线子目录查找后，原版 batch 32 仍在 adapter 前向耗尽显存；已按脚本允许的批量调整重跑，保留完整 BoolQ 和 HellaSwag、NF4 配置与 512 token 上限。锁定 Jittor 导入 bitsandbytes 时缺少 torch.library.define。 [执行记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055908374) 原生 batch 8 完成全量 Arrow BoolQ（3,270 条，80.6422%）和 GKS HellaSwag（10,042 条，73.8000%）。Jittor 候选完成同一 ARC-Challenge base 比较（299 条，44.1472%），与原生有 297 条预测一致，回退 0 次。Jittor Arrow 的 batch 8 在路由 einsum 连续化时耗尽显存，保留全量样本并用 batch 4 复验。Jittor GKS 仍在验证。 [路由实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056135808) |
+| NVIDIA / CUDA | 阻塞 | 精确锁定版在 bitsandbytes 注册处缺少 torch.library.define。兼容扩展候选在 RTX 4090 完成原版三个路线。ARC-Challenge 全部 299 条候选准确率 44.1472%、原生 43.8127%，297 条预测相同。Arrow BoolQ 在相同批量 4 下覆盖全部 3,270 条，候选准确率 79.6636%、原生 80.4281%，3,193 条预测一致。GKS HellaSwag 在相同批量 8 下覆盖全部 10,042 条，候选 73.8797%、原生 73.8000%，9,935 条预测一致。保留 NF4 和原版权重，Arrow 和 GKS 分别使用十个任务 adapter 及十个任务加三个通用 adapter，Jittor CUDA 回退 0 次。作业 196549、196565、196602。 [完整对拍](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056645304) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -158,7 +158,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 使用公开 Cartridge 论文与脚本默认 Qwen2.5-0.5B-Instruct。原生 Torch 在 RTX 4090 以默认 Transformers 后端生成 256 条数据，并对同一 JSONL 执行全部 1,000 次蒸馏更新，保存的 cartridge 张量发生更新且有限。精确锁定 Jittor 使用 device_map=auto 加载模型后，硬件审计确认参数未全部位于 CUDA。含 Tensor.to 整数设备修复的候选已完成 CUDA 模型放置，完整生成和训练正在复验。作业 196572–196576、196600、196601。 [原生对照与锁定复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056633188) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -723,7 +723,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 锁定 Jittor f0e86255 在将 PSoft 适配器迁移至基础层的 CUDA 设备时，Module.to 因 CPU/CUDA 混合 setitem 报错（作业 195813）。集成提交 10ba0dd82 和原生 PyTorch 均用 Qwen2.5-0.5B 完成原版默认 IMDb train[:1%] 的 250 条样本、63 次更新与 31,265 个 token。集成版保存 144 个有限张量，后端回退 0 次。作业 195815、195812。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047311628) |
+| NVIDIA / CUDA | 阻塞 | 锁定 Jittor f0e86255 在将 PSoft 适配器迁移至基础层的 CUDA 设备时，Module.to 因 CPU/CUDA 混合 setitem 报错（作业 195813）。集成提交 10ba0dd82 和原生 PyTorch 均用 Qwen2.5-0.5B 完成原版默认 IMDb train[:1%] 的 250 条样本、63 次更新与 31,265 个 token。集成版保存 144 个有限张量，后端回退 0 次。作业 195815、195812。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047311628) 仅回移 24464d88d 的 buffer view 重绑定后，完整局部锁定候选在 RTX 4090 完成同一配方的 63 次更新，144 个保存张量有限，CUDA 回退 0 次。将该 Jittor adapter 在原生和补丁版重载，8 条真实 IMDb 验证文本的贪心下一 token 全部一致，1,215,488 个 logits 最大绝对差 0.00322342。作业 196577、196594、196596。 [训练及重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056532782) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -792,7 +792,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 SegFormer 的 q_proj/v_proj 与实际 query/value 层名不同。用实际 8 个 query 和 8 个 value 层，保留 MIT ADE20K 原档案前 150 张图和 135/15 划分。原生 Torch、锁定框架补丁版（张量工厂梯度、nearest-exact 和抗锯齿）及集成抗锯齿候选各完成 50 轮、1,700 次 CUDA 更新，189 个冻结参数不变，64 个 adapter 张量更新且有限，同一运行时本地重载 logits 完全一致。三边原版 NumPy 指标的 mIoU 分别为 0.00022316、0.00027417、0.00012271。两版 Jittor 将 NumPy 指标显式放在 CPU；精确锁定版未经修复仍无法通过。集成候选导出的同一个 adapter 在两个 RTX 4090 运行时重载，273,280 个像素中 272,316 个分类相同，logits 最大绝对差 0.218732，Jittor CUDA 回退 0 次。作业 196474、196567、196568、196578、196579。 [完整训练和重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056436010) |
+| NVIDIA / CUDA | 阻塞 | 原版 SegFormer 的 q_proj/v_proj 与实际 query/value 层名不同。用实际 8 个 query 和 8 个 value 层，保留 MIT ADE20K 原档案前 150 张图和 135/15 划分。原生 Torch、锁定框架补丁版（张量工厂梯度、nearest-exact 和抗锯齿）及集成抗锯齿候选各完成 50 轮、1,700 次 CUDA 更新，189 个冻结参数不变，64 个 adapter 张量更新且有限，同一运行时本地重载 logits 完全一致。三边原版 NumPy 指标的 mIoU 分别为 0.00022316、0.00027417、0.00012271。两版 Jittor 将 NumPy 指标显式放在 CPU；精确锁定版未经修复仍无法通过。集成候选导出的同一个 adapter 在两个 RTX 4090 运行时重载，273,280 个像素中 272,316 个分类相同，logits 最大绝对差 0.218732，Jittor CUDA 回退 0 次。作业 196474、196567、196568、196578、196579。 [完整训练和重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056436010) 加入输入设备修复后，使用同一已训练候选 adapter 重载全部 15 张验证图。常驻 CUDA 下直接调用原版 NumPy 指标未增加 CUDA 显存，303 项输出与显式 CPU 参考一致，回退 0 次。作业 196603。 [原版指标复验](https://github.com/Jittor/jittor/pull/18247#issuecomment-7056661629) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
