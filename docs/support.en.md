@@ -28,7 +28,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [DoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/dora_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [Ephemeral GPU offloading example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/ephemeral_gpu_offloading) | Unverified | Blocked | Not applicable | Blocked |
 | [EVA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/eva_finetuning) | Unverified | Blocked | Not applicable | Blocked |
-| [Evaluation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation) | Unverified | Blocked | Not applicable | Blocked |
+| [Evaluation](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation) | Unverified | Verified | Not applicable | Blocked |
 | [Feature extraction](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/feature_extraction) | Unverified | Verified | Not applicable | Blocked |
 | [fp4 fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/fp4_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [FROD fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/frod_finetuning) | Unverified | Blocked | Not applicable | Blocked |

@@ -322,7 +322,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 BERT/HellaSwag 单元在原生 Torch、锁定 Jittor 和集成版均失败。BERT tokenizer 没有 EOS token，lm-eval 的默认首 token 解码收到 None。显式使用同一 tokenizer 的 [CLS] 前缀后，原生评完全部 10,042 条 HellaSwag，准确率 25.0548%，长度归一准确率 23.8797%。随后离线 imdb 别名解析失败。使用同一数据集的规范名称 stanfordnlp/imdb 后，50,000 条完整样本的原版五轮任务已进入实测。作业 196435、196436、196437、196442、196447–196449。 [复现记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197) 原生已完成 25,000 条训练、25,000 条验证和全部五轮 3,910 次更新，IMDb 验证准确率 92.532%，保存的 50 个 adapter 张量均有限。重载该产物后完成第二次 10,042 条 HellaSwag，原始/长度归一准确率为 25.2938%/24.3477%。Jittor 配对复验仍在运行。 [完整原生对照](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055466217) 锁定版和集成版使用同一 [CLS] 前缀后也分别完成全部 10,042 条初始 HellaSwag，原始准确率都是 25.0050%；完整 IMDb 训练和训练后评估仍在验证。 |
+| NVIDIA / CUDA | 已验证 | 锁定 Jittor 在一张 RTX 4090 上完成本地 BERT 评估流程。显式指定 bert-base-cased 的 [CLS] 前缀（ID 101）并用同一 IMDb 数据集的规范离线标识 stanfordnlp/imdb。HellaSwag 在训练前和本地 adapter 重载后各评 10,042 条，IMDb 使用全部 25,000 条训练和 25,000 条验证，五轮 3,910 次更新。IMDb 验证准确率 92.456%（原生 Torch 92.532%），重载后 HellaSwag 原始准确率 24.9950%、长度归一准确率 24.7660%。50 个 adapter 张量均有限，CUDA 回退 0 次。原版隐式 EOS 前缀在原生 Torch 和两版 Jittor 均因 tokenizer 缺少 EOS 而失败。作业 196447、196448。 [完整配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056396368) [隐式前缀复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197) |
+
+证据：`support/results.json` 的 `example:evaluation:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -790,7 +792,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 三边的原版 SegFormer LoRA 单元均因 q_proj/v_proj 与 nvidia/mit-b0 的实际 query/value 层名不一致停止。按真实 8 个 query 和 8 个 value 层匹配后，原生 Torch 使用 MIT ADE20K 原档案的前 150 张训练来源图，135/15 划分，完成原版 50 轮、1,700 次更新。189 个冻结参数不变，64 个 adapter 张量更新且有限；本地重载 logits 逐元素一致，原版 mIoU 为 0.00022316。锁定 Jittor 进一步到达 ColorJitter，随后在默认空张量的 uniform_ 处报 requires-grad leaf 错误。集成版复验正在运行。作业 196463–196465、196474、196479、196480。 [原生对照与阻塞复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055450900) #18246 修复无梯度图像的抗锯齿缩放；同一原生 adapter 在原生和 Jittor CUDA 重载，原图的 273,280 个像素中有 270,650 个分类一致，logits 最大绝对差 0.381097，回退 0 次。两个 Jittor 候选完成首轮 34 次更新和 8 个验证批次后，NumPy 指标的插值在 GPU 耗尽显存。保留 GPU 训练及推理，把原版 NumPy 指标函数放入 CPU 作用域复验。 [重载及指标复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056135802) |
+| NVIDIA / CUDA | 阻塞 | 原版 SegFormer 的 q_proj/v_proj 与实际 query/value 层名不同。用实际 8 个 query 和 8 个 value 层，保留 MIT ADE20K 原档案前 150 张图和 135/15 划分。原生 Torch、锁定框架补丁版（张量工厂梯度、nearest-exact 和抗锯齿）及集成抗锯齿候选各完成 50 轮、1,700 次 CUDA 更新，189 个冻结参数不变，64 个 adapter 张量更新且有限，同一运行时本地重载 logits 完全一致。三边原版 NumPy 指标的 mIoU 分别为 0.00022316、0.00027417、0.00012271。两版 Jittor 将 NumPy 指标显式放在 CPU；精确锁定版未经修复仍无法通过。集成候选导出的同一个 adapter 在两个 RTX 4090 运行时重载，273,280 个像素中 272,316 个分类相同，logits 最大绝对差 0.218732，Jittor CUDA 回退 0 次。作业 196474、196567、196568、196578、196579。 [完整训练和重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056436010) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

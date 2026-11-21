@@ -1821,6 +1821,64 @@
         "zh": "锁定 Jittor 在 RTX 4090 上完成原版 MLP 的本地训练、LoRA 导出与重载。使用原版 2,000 隐藏宽度和 800/200 数据划分，原模型与 LoRA 各训练 30 轮、390 次更新。4 个冻结参数不变，6 个 adapter 张量更新且有限。将同一基座和 adapter 交给原生 Torch 重载，1,000 条输入的 2,000 个输出逐元素一致，Jittor CUDA 回退 0 次。Hub 发布及删除仍待验。作业 196425、196446。 [配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055104813)",
         "en": "Locked Jittor completed the stock MLP's local training, LoRA export, and reload on an RTX 4090. The original hidden width of 2,000 and 800/200 data split were used. The base and LoRA stages each ran 30 epochs and 390 optimizer updates. Four frozen parameters were unchanged and all six adapter tensors changed and stayed finite. Replaying the same base and adapter in native Torch matched all 2,000 outputs from 1,000 inputs exactly, with zero Jittor CUDA fallbacks. Authenticated Hub publishing and deletion remain outside this verified scope. Jobs 196425 and 196446. [Paired evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055104813)"
       }
+    },
+    "example:evaluation:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/evaluation",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "196448",
+      "native_comparison_job": "196447",
+      "execution": {
+        "pretrained_model": "bert-base-cased",
+        "prefix_token": "[CLS]",
+        "prefix_token_id": 101,
+        "dataset": "stanfordnlp/imdb",
+        "local_adapter_reload": true
+      },
+      "metrics": {
+        "imdb_train_rows": 25000,
+        "imdb_eval_rows": 25000,
+        "epochs": 5,
+        "steps": 3910,
+        "imdb_eval_accuracy": 0.92456,
+        "native_imdb_eval_accuracy": 0.92532,
+        "hellaswag_rows_each": 10042,
+        "hellaswag_before": {
+          "acc,none": 0.2500497908783111,
+          "acc_stderr,none": 0.004321564303822462,
+          "acc_norm,none": 0.23959370643298147,
+          "acc_norm_stderr,none": 0.004259631900173253
+        },
+        "hellaswag_after_reload": {
+          "acc,none": 0.24995020912168892,
+          "acc_stderr,none": 0.004320990543283156,
+          "acc_norm,none": 0.2476598287193786,
+          "acc_norm_stderr,none": 0.004307709682499536
+        },
+        "finite_adapter_tensors": 50
+      },
+      "adapter_sha256": "2e00cd70ea75c845f7a81f889d578cbc66b9d107c2c8e0cf00892250a92ee02b",
+      "torch_namespace_owned": true,
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 11729427456,
+      "run_log_sha256": "264224d72b9bc9b7623f19a30ebfed1e1d387f20bab54f0b6189cfb86f117bb1",
+      "scope": {
+        "zh": "锁定 Jittor 在一张 RTX 4090 上完成本地 BERT 评估流程。显式指定 bert-base-cased 的 [CLS] 前缀（ID 101）并用同一 IMDb 数据集的规范离线标识 stanfordnlp/imdb。HellaSwag 在训练前和本地 adapter 重载后各评 10,042 条，IMDb 使用全部 25,000 条训练和 25,000 条验证，五轮 3,910 次更新。IMDb 验证准确率 92.456%（原生 Torch 92.532%），重载后 HellaSwag 原始准确率 24.9950%、长度归一准确率 24.7660%。50 个 adapter 张量均有限，CUDA 回退 0 次。原版隐式 EOS 前缀在原生 Torch 和两版 Jittor 均因 tokenizer 缺少 EOS 而失败。作业 196447、196448。 [完整配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056396368) [隐式前缀复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197)",
+        "en": "Locked Jittor completed the local BERT evaluation workflow on one RTX 4090. The run explicitly selected the bert-base-cased tokenizer's [CLS] prefix (ID 101) and the canonical offline identifier stanfordnlp/imdb for the same IMDb dataset. It evaluated all 10,042 HellaSwag records before training and again after local adapter reload, and ran five epochs and 3,910 updates over all 25,000 IMDb training and 25,000 evaluation records. IMDb accuracy was 92.456% (native Torch 92.532%). After reload, HellaSwag raw accuracy was 24.9950% and length-normalized accuracy was 24.7660%. All 50 adapter tensors were finite and Jittor recorded zero CUDA fallback attempts. The stock implicit prefix failed on native Torch and both Jittor builds because the tokenizer lacks EOS. Jobs 196447 and 196448. [Full paired evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056396368) [Implicit prefix reproduction](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197)"
+      }
     }
   }
 }
