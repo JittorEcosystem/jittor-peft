@@ -1768,6 +1768,59 @@
         "zh": "锁定 Jittor 在单张 RTX 4090 上执行原版 WaveFT，使用 OPT-125M 和完整 Alpaca-cleaned 数据。默认逆小波变换在 FP32 下运行，覆盖 51,744 条训练样本和 16 条验证样本，完成 3,234 次更新与七次评估。保存 24 个有限适配器张量，训练损失 1.534，后端回退 0 次。作业 195875。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048733984)",
         "en": "Stock WaveFT ran on locked Jittor and one RTX 4090 with OPT-125M and the full Alpaca-cleaned dataset. The default inverse wavelet transform ran in FP32 across all 51,744 train and 16 validation examples. The run completed 3,234 updates and seven evaluations, saved 24 finite adapter tensors, and reported loss 1.534 with zero backend fallback. Slurm 195875. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048733984)"
       }
+    },
+    "example:multilayer-perceptron:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/multilayer_perceptron",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "196425",
+      "native_same_artifact_replay_job": "196446",
+      "execution": {
+        "notebook": "multilayer_perceptron_lora.ipynb",
+        "stock_training_cells": [
+          22,
+          33
+        ],
+        "local_save_in_place_of_hub_publish": true,
+        "stock_reload_and_compare_cells": [
+          48,
+          50
+        ]
+      },
+      "metrics": {
+        "train_rows": 800,
+        "eval_rows": 200,
+        "base_epochs": 30,
+        "base_updates": 390,
+        "lora_epochs": 30,
+        "lora_updates": 390,
+        "frozen_backbone_tensors": 4,
+        "finite_changed_adapter_tensors": 6,
+        "same_artifact_reload_rows": 1000,
+        "max_abs_logprob_difference": 0.0
+      },
+      "adapter_sha256": "3cc7032e8ecbdb4c5d353d127540037cd31b0e5bc639b32d236a5d5bf52b764a",
+      "torch_namespace_owned": true,
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 138373120,
+      "run_log_sha256": "dfcb1aa3d44e785b11da18d1e22236155e3526f5cc20028082492b90fd7d72ff",
+      "scope": {
+        "zh": "锁定 Jittor 在 RTX 4090 上完成原版 MLP 的本地训练、LoRA 导出与重载。使用原版 2,000 隐藏宽度和 800/200 数据划分，原模型与 LoRA 各训练 30 轮、390 次更新。4 个冻结参数不变，6 个 adapter 张量更新且有限。将同一基座和 adapter 交给原生 Torch 重载，1,000 条输入的 2,000 个输出逐元素一致，Jittor CUDA 回退 0 次。Hub 发布及删除仍待验。作业 196425、196446。 [配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055104813)",
+        "en": "Locked Jittor completed the stock MLP's local training, LoRA export, and reload on an RTX 4090. The original hidden width of 2,000 and 800/200 data split were used. The base and LoRA stages each ran 30 epochs and 390 optimizer updates. Four frozen parameters were unchanged and all six adapter tensors changed and stayed finite. Replaying the same base and adapter in native Torch matched all 2,000 outputs from 1,000 inputs exactly, with zero Jittor CUDA fallbacks. Authenticated Hub publishing and deletion remain outside this verified scope. Jobs 196425 and 196446. [Paired evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055104813)"
+      }
     }
   }
 }

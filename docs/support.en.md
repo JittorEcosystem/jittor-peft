@@ -49,7 +49,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [MISS fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/miss_finetuning) | Unverified | Verified | Not applicable | Blocked |
 | [MonteCLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/monteclora_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [Multiple adapters](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multi_adapter_examples) | Unverified | Blocked | Not applicable | Blocked |
-| [Multilayer perceptron](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron) | Unverified | Blocked | Not applicable | Blocked |
+| [Multilayer perceptron](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/multilayer_perceptron) | Unverified | Verified | Not applicable | Blocked |
 | [OFT DreamBooth fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/oft_dreambooth) | Unverified | Blocked | Not applicable | Blocked |
 | [OLoRA fine-tuning](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/olora_finetuning) | Unverified | Blocked | Not applicable | Blocked |
 | [orthogonal subspace learning example](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/orthogonal_subspace_learning) | Unverified | Blocked | Not applicable | Blocked |

@@ -350,7 +350,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原生 PyTorch 和 Jittor 候选在 RTX 4090 上使用官方 OPT-350M、2,508 条 English Quotes 和原版 NF4 双重量化配方，均完成 20 次更新与 50 token 生成。两边各有 146 个 CUDA NF4 层，20 次损失和梯度范数均有限，240 个保存的 adapter 张量全部有限。独立训练后生成的 token 序列有差异。Jittor 回退 0 次。候选包含整数设备关键字、算子注册和子模块替换修复，并使用进程内版本比较与 XPU 标记诊断。锁定版缺少 torch.library.define。作业 196280、196309。 [配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054362218) |
+| NVIDIA / CUDA | 阻塞 | 原生 PyTorch 和 Jittor 候选在 RTX 4090 上使用官方 OPT-350M、2,508 条 English Quotes 和原版 NF4 双重量化配方，均完成 20 次更新与 50 token 生成。两边各有 146 个 CUDA NF4 层，20 次损失和梯度范数均有限，240 个保存的 adapter 张量全部有限。独立训练后生成的 token 序列有差异。Jittor 回退 0 次。候选包含整数设备关键字、算子注册和子模块替换修复，并使用进程内版本比较与 XPU 标记诊断。锁定版缺少 torch.library.define。作业 196280、196309。 [配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054362218) 框架接口版在同一配方上完整复验，双方均完成 20 次更新，388 个冻结参数不变，240 个 adapter 张量更新且有限。相同 Jittor adapter 的 NF4 CUDA 重载生成同样的 50 个贪心 token，首步 logits 最大绝对差 0.015625，CUDA 回退 0 次。作业 196366、196367、196444、196445。 [冻结参数复验](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054977422) [同权重重载](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055104796) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -611,7 +611,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：notebook 前 16 个单元（含 LoRA 训练与参数检查）全部执行成功；最后一个单元从 Hub 拉取 `BenjaminB/peft-lora-with-custom-model` 做往返校验，需要 HF 写凭据与公开产物，本环境无法提供（ValueError: Can't find 'adapter_config.json'）。 |
+| NVIDIA / CUDA | 已验证 | 锁定 Jittor 在 RTX 4090 上完成原版 MLP 的本地训练、LoRA 导出与重载。使用原版 2,000 隐藏宽度和 800/200 数据划分，原模型与 LoRA 各训练 30 轮、390 次更新。4 个冻结参数不变，6 个 adapter 张量更新且有限。将同一基座和 adapter 交给原生 Torch 重载，1,000 条输入的 2,000 个输出逐元素一致，Jittor CUDA 回退 0 次。Hub 发布及删除仍待验。作业 196425、196446。 [配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055104813) |
+
+证据：`support/results.json` 的 `example:multilayer-perceptron:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
