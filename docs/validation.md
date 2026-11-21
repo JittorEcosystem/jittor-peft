@@ -91,7 +91,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原生 Qwen2.5-0.5B 完成 256 条 WikiText-2 校准数据的预处理，再在 1,024 条官方 MetaMathQA 数据上完成 256 次更新，336 个 adapter 张量有限。锁定版的原始 device_map="auto" 把全部 494,032,768 个参数留在 CPU。最小复现表明自动映射选中了 GPU 0，锁定版和集成版均未执行 Tensor.to(device=0) 的迁移。关键字修复候选以原版 auto 加载把全部参数放到 CUDA，完成 256 条校准数据，导出的 336 个 adapter 和 290 个残差张量均有限，CUDA 回退 0 次。 [完整预处理](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7052921264)锁定版使用原生初始化产物的微调已完成 1,024 条训练记录和 256 次更新，全部 336 个 adapter 张量更新且有限。Jittor 与原生损失分别为 0.2298 和 0.2299，Jittor 回退 0 次。 [完整微调](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053196416) [设备定位](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7052698654) [微调复验](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7052567870) 在原始锁上仅显式指定 CUDA 后，也完成相同 256 条校准数据，导出 336 个有限 adapter 张量和 291 个有限残差条目，回退 0 次。多出的 lm_head.weight 与输入嵌入权重逐元素相同。作业 196190。 [锁定版显式 CUDA](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053591247) |
+| NVIDIA / CUDA | 阻塞 | 原生 Qwen2.5-0.5B 完成 256 条 WikiText-2 校准数据的预处理，再在 1,024 条官方 MetaMathQA 数据上完成 256 次更新，336 个 adapter 张量有限。锁定版的原始 device_map="auto" 把全部 494,032,768 个参数留在 CPU。最小复现表明自动映射选中了 GPU 0，锁定版和集成版均未执行 Tensor.to(device=0) 的迁移。关键字修复候选以原版 auto 加载把全部参数放到 CUDA，完成 256 条校准数据，导出的 336 个 adapter 和 290 个残差张量均有限，CUDA 回退 0 次。 [完整预处理](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7052921264)锁定版使用原生初始化产物的微调已完成 1,024 条训练记录和 256 次更新，全部 336 个 adapter 张量更新且有限。Jittor 与原生损失分别为 0.2298 和 0.2299，Jittor 回退 0 次。 [完整微调](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053196416) [设备定位](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7052698654) [微调复验](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7052567870) 在原始锁上仅显式指定 CUDA 后，也完成相同 256 条校准数据，导出 336 个有限 adapter 张量和 291 个有限残差条目，回退 0 次。多出的 lm_head.weight 与输入嵌入权重逐元素相同。作业 196190。 [锁定版显式 CUDA](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053591247) 两边使用同一份 Jittor CUDA 预处理产物，在 1,024 条 MetaMathQA 记录上各完成 256 次更新。336 个 adapter 张量全部更新且有限。微调损失原生 0.2299、Jittor 0.2298，Jittor 回退 0 次。作业 196216、196217。 [从 Jittor 初始化产物的配对微调](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054488278) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -350,7 +350,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原生 PyTorch 加 bitsandbytes 0.50.2 在 RTX 4090 上使用官方 OPT-350M 权重和 2,508 条 English Quotes 数据，完成原版 NF4 双重量化训练的 20 次更新与 50 token 生成。锁定版和未修改的集成版均在 torch.library.define 缺失处停止。增加注册接口并在进程内补齐版本比较与 XPU 标记后，Jittor 用同一输入得到与原生逐元素相同的 CUDA FP4 量化、反量化结果，回退 0 次。完整训练推进到 Transformers 替换量化层时缺少 Module.set_submodule。作业 196257、196258、196259、196280、196287、196288。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053692830) |
+| NVIDIA / CUDA | 阻塞 | 原生 PyTorch 和 Jittor 候选在 RTX 4090 上使用官方 OPT-350M、2,508 条 English Quotes 和原版 NF4 双重量化配方，均完成 20 次更新与 50 token 生成。两边各有 146 个 CUDA NF4 层，20 次损失和梯度范数均有限，240 个保存的 adapter 张量全部有限。独立训练后生成的 token 序列有差异。Jittor 回退 0 次。候选包含整数设备关键字、算子注册和子模块替换修复，并使用进程内版本比较与 XPU 标记诊断。锁定版缺少 torch.library.define。作业 196280、196309。 [配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054362218) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -447,7 +447,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 原生 Torch 与 Jittor 兼容候选在 RTX 4090 上使用相同输入与 bitsandbytes 0.50.2，逐元素对拍了实际 CUDA INT8 逐行量化数据、缩放值和反量化结果。回退 0 次。作业 196303、196347。候选已将这条探针的版本元组比较和 XPU 标记接入框架，复验无需进程内补丁。完整训练笔记本仍待验收。 [内核对拍](https://github.com/Jittor/jittor/pull/18242#issuecomment-7054400100) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -598,7 +598,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 官方 TinyLlama 1.1B TIES 笔记本使用原版 norobots、adcopy 和 SQL 权重。Transformers 5.5.3 在两边均无法从没有模型 config.json 的 adapter 仓库加载 tokenizer。Transformers 4.56.2 下，原生 Torch 在 RTX 4090 跑通原版 4-bit 配方和三条生成，FP16 对照也完成。Jittor 设备关键字候选完成原始权重和密度的 FP16 合并，保存的 314 个有限张量与原生 FP16 的最大绝对差为 7.45e-9。Jittor FP16 也完成全部三条生成，首步最高概率 token 全部与原生相同，CUDA 回退 0 次。采样续写长度有差异。原版 4-bit 在 Jittor 上仍待验收。 [FP16 生成对拍](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053803395)作业 196276、196277、196278。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053755411) |
+| NVIDIA / CUDA | 阻塞 | 原版 TinyLlama 1.1B TIES 配方使用官方基座权重和 norobots、adcopy、SQL 适配器。Transformers 5.5.3 的原始 tokenizer 调用在两边均因 adapter 仓库缺少模型 config.json 停止。使用 Transformers 4.56.2 与 bitsandbytes 0.50.2 后，两边在 RTX 4090 上完成原版 4-bit 合并与全部三条生成。314 个导出张量有限，最大绝对差 7.45e-9，三个首步最高概率 token 全部一致。采样续写长度有差异。Jittor 依赖候选框架和两处进程内诊断，CUDA 回退 0 次。FP16 对照也完成。作业 196276、196277、196278、196296。 [4-bit 对拍](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7054193210) [FP16 对照](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7053803395) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
