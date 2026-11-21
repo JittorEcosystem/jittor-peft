@@ -322,7 +322,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 原版 BERT/HellaSwag 单元在原生 Torch、锁定 Jittor 和集成版均失败。BERT tokenizer 没有 EOS token，lm-eval 的默认首 token 解码收到 None。显式使用同一 tokenizer 的 [CLS] 前缀后，原生评完全部 10,042 条 HellaSwag，准确率 25.0548%，长度归一准确率 23.8797%。随后离线 imdb 别名解析失败。使用同一数据集的规范名称 stanfordnlp/imdb 后，50,000 条完整样本的原版五轮任务已进入实测。作业 196435、196436、196437、196442、196447–196449。 [复现记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 

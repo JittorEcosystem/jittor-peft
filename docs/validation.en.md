@@ -322,7 +322,7 @@ Upstream example: [`examples/evaluation`](https://github.com/huggingface/peft/tr
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The stock BERT/HellaSwag cell failed on native Torch, locked Jittor, and integrated Jittor. The BERT tokenizer has no EOS token, and lm-eval tried to decode None as the default prefix. With the same tokenizer's [CLS] explicitly supplied, native Torch evaluated all 10,042 HellaSwag samples at 25.0548% accuracy and 23.8797% normalized accuracy. The offline imdb alias then failed to resolve. Using the canonical stanfordnlp/imdb ID, the original five-epoch profile over all 50,000 examples is under verification. Jobs 196435, 196436, 196437, 196442, and 196447–196449. [Reproduction evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
