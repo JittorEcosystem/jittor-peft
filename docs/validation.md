@@ -641,7 +641,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | 精确锁定版通过原脚本的 device_map=cuda:0 与 data_path 选项，在一张 RTX 4090 上完成原版 OPT-350M 和全部 Alpaca-cleaned 数据的 FP16 本地训练与保存。51,744 条训练和 16 条评估，批量 16，序列长度上限 256，1 轮 3,234 次更新。388 个 QR 初始化后的冻结参数逐个不变，96 个 adapter 张量均有更新且有限，CUDA 回退 0 次。原版自动设备选择会留在 CPU；实测选项指向同一份完整官方 JSON。作业 196688。 [完整实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057660131) |
+| NVIDIA / CUDA | 已验证 | 精确锁定版通过原脚本的 device_map=cuda:0 与 data_path 选项，在一张 RTX 4090 上完成原版 OPT-350M 和全部 Alpaca-cleaned 数据的 FP16 本地训练与保存。51,744 条训练和 16 条评估，批量 16，序列长度上限 256，1 轮 3,234 次更新。388 个 QR 初始化后的冻结参数逐个不变，96 个 adapter 张量均有更新且有限，CUDA 回退 0 次。原版自动设备选择会留在 CPU；实测选项指向同一份完整官方 JSON。作业 196688。 [完整实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057660131) 同一锁定版训练的 adapter 在锁定 Jittor 和原生 Torch 上重载，16 条留出指令全部选择相同的下一 token。804,352 个 logits 最大绝对差 0.03437614，CUDA 回退 0 次。作业 196768、196769。 [同权重重载复验](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057796402) |
 
 证据：`support/results.json` 的 `example:olora-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
