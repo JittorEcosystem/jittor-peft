@@ -145,7 +145,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 使用文档依赖 Transformers 4.54.0、Diffusers 0.34.0 和 Accelerate 1.9.0 时，锁定框架在加载 BOFT DreamBooth 原版入口依赖时因 CompileConfig 导入失败。追踪定位到 Transformers cache_utils 在 torch.fx._pytree 注册 DynamicCache 时缺少该模块。仅回移框架 #18069 中的已有实现后，同一依赖的导入及确定性的 CUDA Conv2d 探针都通过，RTX 4090 上回退 0 次。整例使用文档允许的 SD1.5 和 6 张官方背包图，原生 TensorBoard 尝试生成了 200 张先验图后在跟踪器初始化失败。作业 197665、197667、197677。 [导入根因与复跑记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7076945997) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
