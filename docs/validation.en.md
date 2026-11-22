@@ -132,7 +132,7 @@ Upstream example: [`examples/boft_controlnet`](https://github.com/huggingface/pe
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The stock BOFT ControlNet training command accepted --help in an isolated native environment. Two verified Parquet shards from Control-CelebA-HQ a89037e45136 supplied four training and two test rows. The original CPU preprocessing produced 512×512 image and conditioning tensors with 77 tokens per record using the verified SD2.1 mirror tokenizer. CUDA training is pending. [Data and environment evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7086642886) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 

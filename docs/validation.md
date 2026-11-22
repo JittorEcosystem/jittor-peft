@@ -132,7 +132,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 隔离原生环境中原版 BOFT ControlNet 训练命令通过 --help。官方 Control-CelebA-HQ 固定版本 a89037e45136 的两个 Parquet 分片通过哈希校验，原版数据管线在 CPU 完成 4 条训练和 2 条测试样本的预处理，均生成 512×512 图像、条件图张量和 77 个 token。使用校验过的 SD2.1 镜像 tokenizer。CUDA 训练尚待验证。 [数据和环境验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7086642886) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
