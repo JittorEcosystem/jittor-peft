@@ -227,7 +227,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。 |
+| NVIDIA / CUDA | 阻塞 | 原版 DeFT DreamBooth 使用完整 SD1.5 与上游 backpack 图片，在 RTX 4090 以 512×512 FP32、rank 8、alpha 16 和 QR 分解对拍两步。两侧实际准备 CUDA 输入，再对齐准备后的操作数和目标。Jittor 10ba0dd8 使用同步执行和 TensorBoardX。前向、loss、128 个梯度和更新全部符合容差，128 个已保存 adapter 张量也符合容差，686 个冻结张量未变，CUDA 回退为 0。唯一新增的私有模块来自 Torchvision ROIAlign 的导入。作业 199317。 [两步对拍记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7085409663) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
@@ -630,7 +630,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 OFT DreamBooth 用完整 SD1.5 和上游 backpack 图片，在 RTX 4090 以 512×512 FP32、OFT 块大小 32 对拍两步。原生和 Jittor 10ba0dd8 均实际准备 CUDA 输入，再对齐准备后的输入与目标；Jittor 使用同步执行与 TensorBoardX。前向、loss、64 个梯度和参数更新均符合容差，保存的 64 个张量也符合容差，686 个冻结张量未变，CUDA 回退为 0。严格命名空间审计发现新增私有 torch._dynamo.utils，现有模块无替换。作业 199316。 [两步数值与运行时记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7085119769) |
+| NVIDIA / CUDA | 阻塞 | 原版 OFT DreamBooth 用完整 SD1.5 和上游 backpack 图片，在 RTX 4090 以 512×512 FP32、OFT 块大小 32 对拍两步。原生和 Jittor 10ba0dd8 均实际准备 CUDA 输入，再对齐准备后的输入与目标；Jittor 使用同步执行与 TensorBoardX。前向、loss、64 个梯度和参数更新均符合容差，保存的 64 个张量也符合容差，686 个冻结张量未变，CUDA 回退为 0。严格命名空间审计发现新增私有 torch._dynamo.utils，现有模块无替换。作业 199316。 [两步数值与运行时记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7085119769) 独立导入跟踪将这条新增模块定位到 Torchvision ROIAlign。 [导入定位](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7085374921) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
