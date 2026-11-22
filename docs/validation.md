@@ -145,7 +145,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 使用文档依赖 Transformers 4.54.0、Diffusers 0.34.0 和 Accelerate 1.9.0 时，锁定框架在加载 BOFT DreamBooth 原版入口依赖时因 CompileConfig 导入失败。追踪定位到 Transformers cache_utils 在 torch.fx._pytree 注册 DynamicCache 时缺少该模块。仅回移框架 #18069 中的已有实现后，同一依赖的导入及确定性的 CUDA Conv2d 探针都通过，RTX 4090 上回退 0 次。整例使用文档允许的 SD1.5 和 6 张官方背包图，原生 TensorBoard 尝试生成了 200 张先验图后在跟踪器初始化失败。作业 197665、197667、197677。 [导入根因与复跑记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7076945997) |
+| NVIDIA / CUDA | 阻塞 | 使用文档依赖 Transformers 4.54.0、Diffusers 0.34.0 和 Accelerate 1.9.0 时，锁定框架在加载 BOFT DreamBooth 原版入口依赖时因 CompileConfig 导入失败。追踪定位到 Transformers cache_utils 在 torch.fx._pytree 注册 DynamicCache 时缺少该模块。仅回移框架 #18069 中的已有实现后，同一依赖的导入及确定性的 CUDA Conv2d 探针都通过，RTX 4090 上回退 0 次。整例使用文档允许的 SD1.5 和 6 张官方背包图，原生 TensorBoard 尝试生成了 200 张先验图后在跟踪器初始化失败。作业 197665、197667、197677。 [导入根因与复跑记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7076945997) 512×512 SD1.5 UNet 的三步对照使用相同的去噪输入、目标和初始参数。原生 RTX 4090 完成三步并记录全部 288 个训练张量的梯度与更新。FX pytree 候选逐值核对了 288 个初始张量，在首步 BOFT dropout 的整数索引写入遇到 CUDA 维度错误，回退 0 次。作业 198698。 [三步对拍复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7077696827) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
