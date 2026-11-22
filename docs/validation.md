@@ -255,7 +255,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 在固定 Jittor 版本和 RTX 4090 上，原 DeLoRA 脚本使用 tiny Llama 和本地样本完成一轮、四步，写出 TensorBoard 文件和 adapter。后端回退 0 次。保存的 8 个 adapter 张量中 6 个含 NaN，训练结果待验证。 在 `0ab80932e` 加 L2 零范数梯度修复后，同样的训练完成，8 个 adapter 张量均为有限值，delora_B 发生更新，后端回退 0 次。 集成 Jittor 10ba0dd82 与原生对照在 RTX 4090 以 Qwen2.5-0.5B、官方 Guanaco、512 序列长度、秩 32 和关闭模块 dropout 的配置完成三步对拍。每步 144 个梯度和更新张量均有限，Jittor 回退 0 次。对拍器同步回放有效 token 数后，首步损失差由 1.091 降为 0.001450。48 个初始权重范数的最大差为 0.03125，三步 bfloat16 logits 和梯度仍超差。作业 198849。 [匹配 token 归一化的三步记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7078823253) |
+| NVIDIA / CUDA | 阻塞 | 在固定 Jittor 版本和 RTX 4090 上，原 DeLoRA 脚本使用 tiny Llama 和本地样本完成一轮、四步，写出 TensorBoard 文件和 adapter。后端回退 0 次。保存的 8 个 adapter 张量中 6 个含 NaN，训练结果待验证。 在 `0ab80932e` 加 L2 零范数梯度修复后，同样的训练完成，8 个 adapter 张量均为有限值，delora_B 发生更新，后端回退 0 次。 集成 Jittor 10ba0dd82 与原生对照在 RTX 4090 以 Qwen2.5-0.5B、官方 Guanaco、512 序列长度、秩 32 和关闭模块 dropout 的配置完成三步对拍。每步 144 个梯度和更新张量均有限，Jittor 回退 0 次。对拍器同步回放有效 token 数后，首步损失差由 1.091 降为 0.001450。48 个初始权重范数的最大差为 0.03125，三步 bfloat16 logits 和梯度仍超差。作业 198849。 [匹配 token 归一化的三步记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7078823253) 三步逐层追踪确认 291 个冻结权重与前 7 个节点的输出逐值一致，首个观测差异在首层注意力输出投影。使用首步真实 Q/K/V 的 RTX 4090 对照将差异定位到 BF16 注意力计算，前向最大差 9.77e-4，653 个值超差。显式重复 K/V 得到同样的前向差异。FP32 对照的输出和三个输入梯度均在探针容差内，回退 0 次。作业 198879、198902。 [逐层跟踪和注意力复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7079141318) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
