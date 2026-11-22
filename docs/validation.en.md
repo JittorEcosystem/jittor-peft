@@ -37,7 +37,7 @@ Upstream example: [`examples/KappaTune`](https://github.com/huggingface/peft/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The original script requires full Mixtral-8x7B-Instruct with bitsandbytes NF4 and BF16 compute. Its public config was retrieved and confirms eight experts. The checked cache lacks the full weights, and CUDA quantized loading and training remain pending. [Prerequisite evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084882601) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -311,7 +311,7 @@ Upstream example: [`examples/eva_finetuning`](https://github.com/huggingface/pef
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The single-process and multi-accelerator examples use Llama-3.1-8B and Llama-2-7b-hf, respectively. Anonymous config requests returned gated HTTP 403 for both, and neither checkpoint is in the checked cache. Both CUDA entrypoints require access to their documented weights. [Prerequisite evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084882601) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -753,7 +753,7 @@ Upstream example: [`examples/qalora_finetuning`](https://github.com/huggingface/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The public config for the documented TheBloke Llama-2-7B-GPTQ was retrieved and declares 4-bit GPTQ with group size 128. The checked cache lacks its weights and the isolated native environment lacks GPTQModel, AutoGPTQ, and Optimum. Physical CUDA GPTQ loading and training remain pending. [Prerequisite evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084882601) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
 
@@ -938,6 +938,6 @@ Upstream example: [`examples/xlora`](https://github.com/huggingface/peft/tree/c7
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row). |
+| NVIDIA / CUDA | Blocked | The original example relies on Mistral.rs. The pinned entry leaves the base model, X-LoRA model, and ordering file as placeholders. The isolated native run exited on line 1 because mistralrs was unavailable. Inference with concrete Mistral.rs inputs remains pending. [Prerequisite evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084882601) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host. |
