@@ -546,7 +546,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 LoRA-FA 在 RTX 4090 用官方 OPT-125M 和完整 MetaMathQA-40K 训练。Jittor 命名优化器状态候选 4dde6c4e5 与原生 PyTorch 均完成 3 轮、6,750 次更新，36 个 A 张量保持冻结，36 个 B 张量更新并保存，训练损失分别为 2.685 和 2.683。Jittor 回退 0 次。锁定框架 f0e862552 在首次优化器更新时抛出命名 state 的 KeyError。独立的断点复验需要 PEFT 恢复后把动量迁移到参数所在设备。作业 195963、195964、195988。 [完整训练](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7051787168) [断点复验](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7051352279) |
+| NVIDIA / CUDA | 阻塞 | 原版 LoRA-FA 在 RTX 4090 用官方 OPT-125M 和完整 MetaMathQA-40K 训练。Jittor 命名优化器状态候选 4dde6c4e5 与原生 PyTorch 均完成 3 轮、6,750 次更新，36 个 A 张量保持冻结，36 个 B 张量更新并保存，训练损失分别为 2.685 和 2.683。Jittor 回退 0 次。锁定框架 f0e862552 在首次优化器更新时抛出命名 state 的 KeyError。独立的断点复验需要 PEFT 恢复后把动量迁移到参数所在设备。作业 195963、195964、195988。 [完整训练](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7051787168) [断点复验](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7051352279) 集成版加 #18236 后，用原版 OPT-125M BF16 和 MetaMathQA-40K、关闭 dropout，在 RTX 4090 上两侧各跑三步。232 个冻结张量逐值不变，每步均生成 36 组命名状态。B 参数更新在容差内，logits、梯度和动量有超差。单独复放同一真实 q_proj 的三步归档梯度时，B 更新和两组动量均在容差内，动量最大差 5.82e-11。CUDA 回退 0 次。作业 199174、199205。 [三步对拍与优化器复放](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7082738669) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
