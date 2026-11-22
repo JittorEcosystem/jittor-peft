@@ -227,7 +227,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 DeFT DreamBooth 使用完整 SD1.5 与上游 backpack 图片，在 RTX 4090 以 512×512 FP32、rank 8、alpha 16 和 QR 分解对拍两步。两侧实际准备 CUDA 输入，再对齐准备后的操作数和目标。Jittor 10ba0dd8 使用同步执行和 TensorBoardX。前向、loss、128 个梯度和更新全部符合容差，128 个已保存 adapter 张量也符合容差，686 个冻结张量未变，CUDA 回退为 0。唯一新增的私有模块来自 Torchvision ROIAlign 的导入。作业 199317。 [两步对拍记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7085409663) |
+| NVIDIA / CUDA | 阻塞 | 原版 DeFT DreamBooth 使用完整 SD1.5 与上游 backpack 图片，在 RTX 4090 以 512×512 FP32、rank 8、alpha 16 和 QR 分解对拍两步。两侧实际准备 CUDA 输入，再对齐准备后的操作数和目标。Jittor 10ba0dd8 使用同步执行和 TensorBoardX。前向、loss、128 个梯度和更新全部符合容差，128 个已保存 adapter 张量也符合容差，686 个冻结张量未变，CUDA 回退为 0。唯一新增的私有模块来自 Torchvision ROIAlign 的导入。作业 199317。 [两步对拍记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7085409663) 使用 SD2.1 Base 镜像 4e63672c0310 的完整权重，同一上游脚本同时训练 UNet 与 text encoder adapter 两步，秩 8、alpha 16、QR 分解。Jittor 10ba0dd8 与原生 PyTorch 的十项前向、loss、梯度及参数更新对拍均符合容差，保存的 128 个 UNet 与 92 个 text encoder adapter 张量也符合容差，1,058 个冻结张量未变。原版 notebook 代码在两个新进程逐项重载各自保存的 adapter，以相同初始 latent 执行 50 步设置下的 51 次 PNDM 更新，生成 512×512 RGB 图像。两侧图像 PSNR 为 72.72 dB。训练和推理的 Jittor CUDA 回退为 0。作业 199360。 [SD2.1 训练和推理对拍](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7086400324) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
