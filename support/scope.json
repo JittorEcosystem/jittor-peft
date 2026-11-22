@@ -2178,8 +2178,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：补齐 Jittor/jittor#18190 的兼容面后，torchao、transformers 与 peft 的导入都能完成；66 个官方示例仍需要在设备上按各自的训练脚本逐个执行（多数需要数据集与基座模型），当前仅完成上游 smoke 套件（21 passed/1 skipped，见单测行）。",
-            "en": "Measured on an RTX 4090: with the compat surface from Jittor/jittor#18190, torchao, transformers and peft all import. The 66 official examples still need to run one by one on device with their training scripts (most need a dataset and a base model); only the upstream smoke suite is recorded so far (21 passed / 1 skipped, see the unit row)."
+            "zh": "原版 Stable Diffusion LoHa 脚本用完整 SD1.5、六张上游背包图和 512 分辨率。原生在 RTX 4090 上完成默认 TensorBoard 配置的三步，Jittor 10ba0dd8 在 SummaryWriter 处停止。切换到离线 WandB 后，Jittor 在真实 VAE 编码时触发存储检查。给冻结 VAE 加 no-grad 并切换为同步调度后，两侧在同一批归档操作数上完成三步 FP32 训练。前向、损失、梯度和更新均在容差内，686 个冻结张量逐值不变，CUDA 回退 0 次。作业 199261、199269、199274。 [三步对拍与阻塞记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084203647)",
+            "en": " The stock LoHa script used full SD1.5, six upstream backpack images and resolution 512 on RTX 4090. Native PyTorch completed three TensorBoard-profile updates, and Jittor 10ba0dd8 stopped at SummaryWriter. Offline WandB reached the real VAE encode on Jittor and reproduced the storage assertion. With the frozen VAE under no-grad and Jittor synchronous scheduling, both runtimes completed three FP32 updates on the same archived operands. Forward, loss, gradients and updates met tolerance. All 686 frozen tensors were unchanged, with zero CUDA fallbacks. Jobs 199261, 199269 and 199274. [Matched LoHa replay](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084203647)"
           }
         },
         "rocm": {
