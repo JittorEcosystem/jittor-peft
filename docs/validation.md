@@ -867,7 +867,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 Stable Diffusion LoHa 脚本用完整 SD1.5、六张上游背包图和 512 分辨率。原生在 RTX 4090 上完成默认 TensorBoard 配置的三步，Jittor 10ba0dd8 在 SummaryWriter 处停止。切换到离线 WandB 后，Jittor 在真实 VAE 编码时触发存储检查。给冻结 VAE 加 no-grad 并切换为同步调度后，两侧在同一批归档操作数上完成三步 FP32 训练。前向、损失、梯度和更新均在容差内，686 个冻结张量逐值不变，CUDA 回退 0 次。作业 199261、199269、199274。 [三步对拍与阻塞记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084203647) |
+| NVIDIA / CUDA | 阻塞 | 原版 Stable Diffusion LoHa 脚本用完整 SD1.5、六张上游背包图和 512 分辨率。原生在 RTX 4090 上完成默认 TensorBoard 配置的三步，Jittor 10ba0dd8 在 SummaryWriter 处停止。切换到离线 WandB 后，Jittor 在真实 VAE 编码时触发存储检查。给冻结 VAE 加 no-grad 并切换为同步调度后，两侧在同一批归档操作数上完成三步 FP32 训练。前向、损失、梯度和更新均在容差内，686 个冻结张量逐值不变，CUDA 回退 0 次。作业 199261、199269、199274。 [三步对拍与阻塞记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084203647) 同样控制下的 LoKr 三步前向、损失、梯度和更新均在容差内，两侧保存的 834 个有限 adapter 张量键名与形状一致。额外安装 TensorBoardX 2.6.4 后，LoHa 原版 TensorBoard 入口完成一步，实际写出 loss 和学习率事件。两项 Jittor 复测 CUDA 回退均为 0。作业 199302、199306。 [LoKr 与 TensorBoard 复测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7084654032) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。 |
 
