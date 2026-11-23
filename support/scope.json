@@ -42,8 +42,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线运行官方 experiments_kappatune_peft.py，加载 Mixtral-8x7B-Instruct-v0.1 时因本地缓存缺少模型配置或 tokenizer 文件而退出，退出码为 1。",
+            "en": "An offline run of official experiments_kappatune_peft.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading Mixtral-8x7B-Instruct-v0.1. The required model config or tokenizer files were absent from the local cache."
           }
         }
       }
@@ -77,8 +77,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，离线运行官方 test_adamss_quick.py 时，加载 uoft-cs/cifar10 的数据集因本地缓存缺失而退出，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official test_adamss_quick.py exited with status 1 during offline loading because required files for uoft-cs/cifar10 were absent from the local cache."
           }
         }
       }
@@ -114,8 +114,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "官方 aLoRA 脚本在固定框架版本上因 Trainer 缺少 torch.npu.manual_seed_all 退出。候选 b3eb2b387c31ae591d7846750be8107ce3f06919 修复了 Ascend 行掩码赋值。使用 tiny Llama 和四条合成训练样本时，官方 FP16 配置的梯度范数为 NaN，保存并重载适配器后，默认生成在 160 秒时限内未结束。将本地脚本改为 FP32、取消预热并限制为生成 3 个 token 后，完成一次优化更新、适配器保存和重载以及生成，CPU 回退为零，退出码为 0。配齐相同 Transformers、Accelerate 和 Datasets 版本的原生 torch_npu 对照生成了相同的三 token 文本，两侧梯度范数不同。原生 FP16 对照在首次优化更新因 Adam.step 不接受 grad_scaler 参数退出。",
+            "en": "The official aLoRA script on the pinned framework stopped in Trainer because torch.npu.manual_seed_all was missing. Candidate b3eb2b387c31ae591d7846750be8107ce3f06919 corrected masked row assignment on Ascend. With tiny Llama and four synthetic training samples, the official FP16 configuration reported a NaN gradient norm, saved and reloaded the adapter, and exceeded the 160-second limit during default generation. A local script copy using FP32, no warmup, and a three-token generation limit completed one optimizer step, adapter save and reload, and generation with zero CPU fallback and exit status 0. A native torch_npu control using the same Transformers, Accelerate, and Datasets versions generated the same three-token text. The two runtimes reported different gradient norms. The native FP16 control exited at its first optimizer step because Adam.step rejected the grad_scaler argument."
           }
         }
       }
@@ -149,8 +149,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线运行官方 arrow_phi3_mini.py，加载 microsoft/Phi-3-mini-4k-instruct 时因本地缓存缺少模型配置或 tokenizer 文件而退出，退出码为 1。",
+            "en": "An offline run of official arrow_phi3_mini.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading microsoft/Phi-3-mini-4k-instruct. The required model config or tokenizer files were absent from the local cache."
           }
         }
       }
@@ -184,8 +184,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在单张 Ascend 910B3 上，固定框架使用 tiny Llama 和四条合成校准样本运行官方预处理脚本，保存了残差模型和初始适配器。脚本默认自动放置模型。固定框架运行训练脚本时，即使 num_proc=1，分词子进程也会退出。用本地副本串行分词后，固定框架在 Trainer 初始化时缺少 torch.npu.manual_seed_all。候选 4952e8ee2e43d18ebe8201e2322e5fe754622baf 使用显式 NPU 放置完成预处理，插桩确认 14 次 eigh 的输入位于 NPU，分解全部通过主机 NumPy 回调。随后使用串行分词副本完成两次更新和适配器保存。原生 torch_npu 完成同样的流程，两侧训练损失均为 10.76。合并初始适配器与残差权重后，14 个矩阵与原生对照的最大绝对差为 1.53e-5。",
+            "en": "On one Ascend 910B3, the pinned framework ran the official preprocessing script with tiny Llama and four synthetic calibration samples and saved the residual model and initial adapter. The script used automatic model placement. The training script hit a tokenizer subprocess failure even at num_proc=1. With serial tokenization in a local copy, the pinned framework reached Trainer initialization and failed because torch.npu.manual_seed_all was absent. Candidate 4952e8ee2e43d18ebe8201e2322e5fe754622baf completed preprocessing with explicit NPU placement. Instrumentation confirmed that all 14 eigh calls received NPU tensors and evaluated through the host NumPy callback. The serial script copy then completed two updates and saved the adapter. Native torch_npu completed the same workflow. Both logged training loss 10.76. The 14 residual matrices merged with the initial adapter differed from the native control by at most 1.53e-5."
           }
         }
       }
@@ -219,8 +219,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 bdlora_peft_demo.ipynb 中的资产加载，meta-llama/Llama-3.2-1B 的模型配置未命中本地缓存。",
+            "en": "An offline check of asset loading from bdlora_peft_demo.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the config for meta-llama/Llama-3.2-1B from the local cache."
           }
         }
       }
@@ -256,8 +256,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "固定框架离线运行原始 BEFT 脚本时，首个数据集加载调用因缺少本地 Financial PhraseBank 缓存而退出。候选 4952e8ee2e43d18ebe8201e2322e5fe754622baf 用本地脚本副本、随机初始化的 tiny MT5 和 15 条合成语句，在单张 Ascend 910B3 上完成两次更新和一次评估。相同权重、分割和训练配置的原生 torch_npu 对照也通过。两侧均确认参数位于 NPU。候选与原生训练损失分别为 23.8275 和 23.8453，评估损失分别为 25.7028 和 25.6819。随后使用原示例的 mt0-small（8116a34237e19160ec003147e758f065876d95f0）和 Financial PhraseBank 5768 配置（c9e6cd6b3a367dd6a5b9043745ecc2c8b292571b）。两项文件经 SHA-256 校验。脚本副本使用本地资产并固定数据划分种子，在同一候选上完成 500 条训练样本的 63 次更新和 159 条验证样本的评估，训练和评估损失为 2.2429 和 0.7806。原生 torch_npu 使用同一数据划分完成全部批次，损失为 2.3068 和 0.7989。两次运行保留脚本的默认训练批次随机顺序。另一次关闭批次洗牌的对拍中，候选与原生训练损失分别为 2.3173 和 2.3276，评估损失分别为 0.8310 和 0.8381。固定框架跳过加载前的随机初始化后，首个训练批次因 ACL 缺少 unary/conj 变体触发回退错误。",
+            "en": "An offline run of the original BEFT script on the pinned framework exited at the first dataset load because Financial PhraseBank was absent from the local cache. Candidate 4952e8ee2e43d18ebe8201e2322e5fe754622baf ran a local script copy with a randomly initialized tiny MT5 checkpoint and 15 synthetic sentences. On one Ascend 910B3 it completed two updates and evaluation. Native torch_npu passed with the same checkpoint, split and training settings. Both confirmed NPU parameter placement. Candidate and native training losses were 23.8275 and 23.8453, and evaluation losses were 25.7028 and 25.6819. A follow-up used the example's mt0-small checkpoint (8116a34237e19160ec003147e758f065876d95f0) and Financial PhraseBank config 5768 (c9e6cd6b3a367dd6a5b9043745ecc2c8b292571b), both verified by SHA-256. A script copy using local assets and a fixed split seed completed 63 updates on 500 training samples and evaluated 159 validation samples on the same candidate. Training and evaluation losses were 2.2429 and 0.7806. Native torch_npu completed all batches on the same split with losses 2.3068 and 0.7989. Both runs retained the script's default random training batch order. A separate run with batch shuffling disabled gave training losses of 2.3173 and 2.3276 and evaluation losses of 0.8310 and 0.8381 for candidate and native runtimes, respectively. After skipping random initialization before loading, the pinned framework failed on the first training batch when the missing ACL unary/conj variant triggered a fallback error."
           }
         }
       }
@@ -291,8 +291,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，运行官方 train_controlnet.py 时，导入 huggingface_hub.HfFolder 失败，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official train_controlnet.py exited with status 1 while importing huggingface_hub.HfFolder."
           }
         }
       }
@@ -326,8 +326,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，运行官方 train_dreambooth.py 时，导入 huggingface_hub.Repository 失败，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official train_dreambooth.py exited with status 1 while importing huggingface_hub.Repository."
           }
         }
       }
@@ -361,8 +361,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，运行官方 arxiv_synthesize.py 时，默认输入 data/cartridges.tex 缺失，触发 FileNotFoundError，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official arxiv_synthesize.py exited with status 1 and FileNotFoundError for its default input, data/cartridges.tex."
           }
         }
       }
@@ -398,8 +398,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境运行官方 peft_lora_clm_accelerate_ds_zero3_offload.py，缺少 torch.npu.manual_seed_all 并触发 AttributeError，退出码为 1。",
+            "en": "Running official peft_lora_clm_accelerate_ds_zero3_offload.py in the pinned Jittor environment on Ascend 910B3 exited with status 1. The missing torch.npu.manual_seed_all raised AttributeError."
           }
         }
       }
@@ -433,8 +433,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线运行官方 peft_adalora_seq2seq.py，因本地数据集缓存缺少 zeroshot/twitter-financial-news-sentiment 而在加载数据时退出，退出码为 1。",
+            "en": "An offline run of official peft_adalora_seq2seq.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading data. The local cache did not contain zeroshot/twitter-financial-news-sentiment."
           }
         }
       }
@@ -468,8 +468,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "候选 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 补齐 torch.dist 后，在单张 Ascend 910B3 上使用 tiny Llama 和四条合成校准样本完成官方 CorDA 预处理，保存残差模型和初始适配器。使用相同模型、合成校准输入和依赖版本的原生 torch_npu 对照也完成了预处理和保存。原始训练脚本使用 Datasets 5.2.0 时，即使 num_proc=1，分词子进程仍发生段错误。本地副本省略 Dataset.map 的 num_proc 参数后，以四条合成指令完成两次更新并保存适配器。原生 torch_npu 使用同一串行配置也完成两次更新和保存，两侧日志报告的训练损失均为 10.76。预处理和串行训练均退出码为 0。该次协方差矩阵求逆和 SVD 使用主机 NumPy。候选 ae41af2d8366510e10cc50f2454bcb2cfc34ae3d 的原版预处理脚本使用 device_map=auto 时，实测求逆和 SVD 的输入均在 CPU。本地副本显式将模型加载到 NPU 后，禁用 NumPy SVD 仍可完成预处理和保存。14 次协方差矩阵求逆仍调用 NumPy。后续在候选 4952e8ee2e43d18ebe8201e2322e5fe754622baf 上，实验入口用设备端 SVD 重构这些加阻尼的协方差逆矩阵，封住 NumPy 的 inv、pinv 和 SVD 后完成了 14 次求逆和保存。14 层的残差权重与初始适配器合并后，与原生 torch_npu 预处理结果的最大绝对差为 5.73e-5。使用该产物和串行分词的脚本副本完成两次更新并保存适配器，日志训练损失为 10.76。固定版本也完成了四条校准样本的前向，随后在协方差逆检查中触发 AttributeError，缺少 torch.dist。",
+            "en": "With torch.dist available, candidate 03d8be31feb723e5f5c6e159767e02acc1d5d2c1 ran official CorDA preprocessing on one Ascend 910B3 with tiny Llama and four synthetic calibration samples, saving the residual model and initial adapter. The native torch_npu control with the same model, synthetic calibration inputs, and dependency versions also completed preprocessing and saved both outputs. The original training script hit a tokenizer subprocess segmentation fault with Datasets 5.2.0 even at num_proc=1. A local copy omitting num_proc from Dataset.map completed two updates on four synthetic instructions and saved the trained adapter. Native torch_npu completed the same two updates and save with serial tokenization. Both logs reported a training loss of 10.76. Preprocessing and serial training both exited with status 0. That run used host NumPy for covariance inversion and SVD. On candidate ae41af2d8366510e10cc50f2454bcb2cfc34ae3d, instrumentation showed that the original preprocessing script with device_map=auto passed CPU tensors to both operations. A local copy loading the model explicitly on the NPU completed preprocessing and saved both outputs with NumPy SVD disabled. All 14 covariance inversions still called NumPy. A follow-up experiment on candidate 4952e8ee2e43d18ebe8201e2322e5fe754622baf reconstructed the inverses of the damped covariance matrices using device SVD. It completed all 14 inversions and saved both outputs with NumPy inv, pinv and SVD disabled. Across 14 layers, the residual weights merged with the initial adapter differed from native torch_npu preprocessing by at most 5.73e-5. The serial-tokenization script copy trained those outputs for two updates, saved the adapter and reported a training loss of 10.76. The pinned framework also completed the four calibration forwards before raising AttributeError at the covariance inverse check because torch.dist was missing."
           }
         }
       }
@@ -505,8 +505,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 cpt_train_and_inference.ipynb 中的资产加载，bigscience/bloom-1b7 的分词器未命中本地缓存。",
+            "en": "An offline check of asset loading from cpt_train_and_inference.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the tokenizer for bigscience/bloom-1b7 from the local cache."
           }
         }
       }
@@ -540,8 +540,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，离线运行官方 train_dreambooth.py 时，加载 stabilityai/stable-diffusion-2-1-base 的模型文件因本地缓存缺失而退出，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official train_dreambooth.py exited with status 1 during offline loading because required files for stabilityai/stable-diffusion-2-1-base were absent from the local cache."
           }
         }
       }
@@ -577,8 +577,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 39c0109549ae437356ba073c5b1a008674506bf3 在 1 张 Ascend 910B3 上运行官方 DEFT 脚本。使用两层 tiny Llama 的 q_proj、4 条合成训练记录和 2 条验证记录，完成一轮训练和一次优化更新，保存适配器与随机状态检查点。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official DEFT script ran on one Ascend 910B3 with local candidate 39c0109549ae437356ba073c5b1a008674506bf3. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending."
           }
         }
       }
@@ -612,8 +612,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 39c0109549ae437356ba073c5b1a008674506bf3 在 1 张 Ascend 910B3 上运行官方 DeLoRA 脚本。使用两层 tiny Llama 的 q_proj、4 条合成训练记录和 2 条验证记录，完成一轮训练和一次优化更新，保存适配器与随机状态检查点。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official DeLoRA script ran on one Ascend 910B3 with local candidate 39c0109549ae437356ba073c5b1a008674506bf3. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending."
           }
         }
       }
@@ -647,8 +647,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，按 dna_lm.ipynb 的模型和修订做离线配置检查，gagneurlab/SpeciesLM 的 downstream_species_lm 修订未命中本地缓存。该次检查止于模型配置。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, an offline configuration check using the model and revision from dna_lm.ipynb found no cached configuration for the downstream_species_lm revision of gagneurlab/SpeciesLM. The check ended at model configuration."
           }
         }
       }
@@ -684,8 +684,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "候选 d241a7b9f 在单张 Ascend 910B3 运行官方 DoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成一次优化更新及适配器保存，禁止后端回退，退出码为 0。固定集成版本仍待复验。",
+            "en": "Candidate d241a7b9f ran the official DoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed one optimizer step and saved the adapter, with backend fallback forbidden and exit status 0. Validation against the integration pin is pending."
           }
         }
       }
@@ -721,8 +721,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，离线运行官方 load_with_dora.py 时，加载 NousResearch/Hermes-2-Pro-Mistral-7B 的模型文件因本地缓存缺失而退出，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official load_with_dora.py exited with status 1 during offline loading because required files for NousResearch/Hermes-2-Pro-Mistral-7B were absent from the local cache."
           }
         }
       }
@@ -756,8 +756,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，离线运行官方 eva_finetuning.py 时，加载 meta-llama/Llama-3.1-8B 的模型文件因本地缓存缺失而退出，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official eva_finetuning.py exited with status 1 during offline loading because required files for meta-llama/Llama-3.1-8B were absent from the local cache."
           }
         }
       }
@@ -793,8 +793,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 lora-lm-eval.ipynb 中的资产加载，bert-base-cased 的模型配置未命中本地缓存。",
+            "en": "An offline check of asset loading from lora-lm-eval.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the config for bert-base-cased from the local cache."
           }
         }
       }
@@ -830,8 +830,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线运行官方 peft_lora_embedding_semantic_search.py，加载 intfloat/e5-large-v2 时因本地缓存缺少模型配置或 tokenizer 文件而退出，退出码为 1。",
+            "en": "An offline run of official peft_lora_embedding_semantic_search.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading intfloat/e5-large-v2. The required model config or tokenizer files were absent from the local cache."
           }
         }
       }
@@ -865,8 +865,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线运行官方 finetune_fp4_opt_bnb_peft.py，加载 facebook/opt-350m 时因本地缓存缺少模型配置或 tokenizer 文件而退出，退出码为 1。",
+            "en": "An offline run of official finetune_fp4_opt_bnb_peft.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading facebook/opt-350m. The required model config or tokenizer files were absent from the local cache."
           }
         }
       }
@@ -900,8 +900,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线运行官方 frod_text_classification.py，因本地数据集缓存缺少 nyu-mll/glue 而在加载数据时退出，退出码为 1。",
+            "en": "An offline run of official frod_text_classification.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading data. The local cache did not contain nyu-mll/glue."
           }
         }
       }
@@ -937,8 +937,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在 Ascend 910B3 上，用两层 tiny Llama 的 q_proj 和四条本地合成记录运行官方脚本。加入设置种子的接口后，训练和评估完成，Trainer 写检查点时缺少 torch.npu.random.get_rng_state。将候选提交 9bbffeff19a6fa8bb2c345f4d07c123bfafd3325 的 NPU 随机状态接口应用到固定运行时后，以零回退完成两步训练、评估、保存检查点及重载适配器，退出码为 0。",
+            "en": "On Ascend 910B3, the official script targeted q_proj in a two-layer tiny Llama with four local synthetic records. With device seeding supplied, it completed training and evaluation, then checkpointing stopped at missing torch.npu.random.get_rng_state. Applying the NPU RNG API changes from candidate 9bbffeff19a6fa8bb2c345f4d07c123bfafd3325 to the pinned runtime completed two training steps, evaluation, checkpoint save and adapter reload with zero fallback and exit status 0."
           }
         }
       }
@@ -974,8 +974,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 的注意力和矩阵乘修复 在 1 张 Ascend 910B3 上运行官方 GraLoRA 脚本。使用两层 tiny Llama 的 q_proj、4 条合成训练记录和 2 条验证记录，完成一轮训练和一次优化更新，保存适配器与随机状态检查点。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official GraLoRA script ran on one Ascend 910B3 with the attention and matmul changes from local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending."
           }
         }
       }
@@ -1011,8 +1011,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "官方 HiRA 脚本在固定框架版本上完成模型加载和数据分词，随后 Transformers Trainer 初始化因缺少 torch.npu.manual_seed_all 停止，退出码为 1。候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上用两层 tiny Llama 的 q_proj 和四条合成样本完成两次优化更新、评估、适配器保存和重载，CPU 回退为零，退出码为 0。",
+            "en": "The official HiRA script loaded the model and tokenized the data on the pinned framework, then exited with status 1 because Transformers Trainer initialization requires torch.npu.manual_seed_all. Candidate 3aab00449f221dfe5924fa739a11e98fab68c23d used q_proj in a two-layer tiny Llama and four synthetic samples on one Ascend 910B3. It completed two optimization steps, evaluation, adapter save and reload with zero CPU fallback and exit status 0."
           }
         }
       }
@@ -1046,8 +1046,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，运行官方 train_dreambooth.py 时，导入 huggingface_hub.Repository 失败，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official train_dreambooth.py exited with status 1 while importing huggingface_hub.Repository."
           }
         }
       }
@@ -1081,8 +1081,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 image_classification_peft_lora.ipynb 中的资产加载，food101 的数据集未命中本地缓存。",
+            "en": "An offline check of asset loading from image_classification_peft_lora.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the dataset for food101 from the local cache."
           }
         }
       }
@@ -1116,8 +1116,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 Finetune_flan_t5_large_bnb_peft.ipynb 中的资产加载，google/flan-t5-large 的模型配置未命中本地缓存。",
+            "en": "An offline check of asset loading from Finetune_flan_t5_large_bnb_peft.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the config for google/flan-t5-large from the local cache."
           }
         }
       }
@@ -1153,8 +1153,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
           }
         }
       }
@@ -1190,8 +1190,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上运行官方 Lily 脚本。使用两层 tiny Llama 的 q_proj、4 条合成训练记录和 2 条验证记录，完成一轮训练和一次优化更新，保存适配器与随机状态检查点。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official Lily script ran on one Ascend 910B3 with local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending."
           }
         }
       }
@@ -1225,8 +1225,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线运行官方 quantize_save_load.py，加载 TinyLlama-1.1B-Chat-v1.0 时因本地缓存缺少模型配置或 tokenizer 文件而退出，退出码为 1。",
+            "en": "An offline run of official quantize_save_load.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading TinyLlama-1.1B-Chat-v1.0. The required model config or tokenizer files were absent from the local cache."
           }
         }
       }
@@ -1260,8 +1260,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，离线运行官方 train_dreambooth.py 时，加载 stabilityai/stable-diffusion-2-1 的模型文件因本地缓存缺失而退出，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official train_dreambooth.py exited with status 1 during offline loading because required files for stabilityai/stable-diffusion-2-1 were absent from the local cache."
           }
         }
       }
@@ -1295,8 +1295,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境运行官方 lora_finetuning_te.py，默认 nvidia/esm2_t6_8M_UR50D 在加载前要求 --trust_remote_code。默认配置触发 ValueError，退出码为 1。",
+            "en": "Official lora_finetuning_te.py on pinned Jittor and Ascend 910B3 exited with status 1. The default nvidia/esm2_t6_8M_UR50D checkpoint requested --trust_remote_code and raised ValueError before loading."
           }
         }
       }
@@ -1330,8 +1330,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "使用本地 tiny GPT-2 和合成文本运行固定上游的 LoRA-GA 脚本。固定框架版本与候选 3aab00449f221dfe5924fa739a11e98fab68c23d 均完成模型加载和数据分词，随后在梯度估计阶段因 Conv1D 缺少 register_full_backward_hook 停止，退出码均为 1。",
+            "en": "Ran the pinned upstream LoRA-GA script with local tiny GPT-2 and synthetic text. Both the pinned framework and candidate 3aab00449f221dfe5924fa739a11e98fab68c23d loaded the model and tokenized the dataset, then exited with status 1 during gradient estimation because Conv1D lacks register_full_backward_hook."
           }
         }
       }
@@ -1365,8 +1365,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "官方脚本使用 --lorafa、两层 tiny Llama 和五条合成样本。固定框架在 Trainer 初始化时缺少 torch.npu.manual_seed_all。候选 4130227f8e1394db9156e6a108f94cea48c9e043 在单张 Ascend 910B3 上完成两次优化更新、适配器保存和检查点写入，并重读检查点校验了两组按名称保存的优化器状态。插桩确认了四次 2×2 伪逆均通过主机 NumPy 回调计算。相同模型、数据和依赖版本的原生 torch_npu 对照也完成两次更新和适配器保存。在本地脚本副本中启用 Trainer 断点续训后，两个运行时均在恢复后的首次更新因命名优化器状态位于 CPU、梯度位于 NPU 而退出。候选 dcd52b631bf3f352c9f5df5ccff027b8d3def662 使用 Ascend 设备端 SVD 计算伪逆。禁用 NumPy 的 SVD 和伪逆入口后，同一脚本完成两次更新，保存了适配器和优化器检查点。",
+            "en": "The official script used --lorafa, a two-layer tiny Llama, and five synthetic samples. The pinned framework lacks torch.npu.manual_seed_all during Trainer initialization. Candidate 4130227f8e1394db9156e6a108f94cea48c9e043 completed two optimizer steps and saved the adapter and checkpoint on one Ascend 910B3. Reloading the checkpoint verified both named optimizer states. Instrumentation confirmed four 2×2 pseudoinverses ran through a host NumPy callback. The native torch_npu control with the same model, data, and dependency versions also completed two updates and adapter save. Enabling Trainer checkpoint resume in a local copy reproduced a device mismatch on the first resumed update in both runtimes. The named optimizer state was on the CPU and the gradient was on the NPU. Candidate dcd52b631bf3f352c9f5df5ccff027b8d3def662 used device-side SVD for the pseudoinverse. The same script completed two updates and saved the adapter and optimizer checkpoint with NumPy SVD and pseudoinverse entry points disabled."
           }
         }
       }
@@ -1402,8 +1402,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器。MiCA 的 SVD 初始化使用框架的主机 NumPy 回调。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。使用候选 d1876c79328d1c4c6f223a2b5632035cc8a7b739 禁用 NumPy SVD 后，原脚本仍在初始化适配器时触发主机 SVD 调用，本地副本将模型加载位置显式设为 npu:0，并关闭梯度检查点。该配置在禁用 NumPy SVD 的情况下完成设备端初始化、两次更新和适配器保存。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter. MiCA used the framework's host NumPy callback for SVD initialization. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass. With NumPy SVD disabled on candidate d1876c79328d1c4c6f223a2b5632035cc8a7b739, the original script still reached the host SVD callback during adapter initialization. A local copy explicitly loaded the model onto npu:0 and disabled gradient checkpointing. With NumPy SVD disabled, it completed device-side initialization, two updates, and adapter save."
           }
         }
       }
@@ -1439,8 +1439,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
           }
         }
       }
@@ -1474,8 +1474,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，官方 sequence_classification_finetune_monteclora.py 两次运行均在 100 秒内未进入训练，退出码为 124。单独离线检查也无法从本地缓存加载默认 roberta-base 分词器。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, two attempts to run official sequence_classification_finetune_monteclora.py timed out after 100 seconds before training with status 124. A separate offline check could not load its default roberta-base tokenizer from the local cache."
           }
         }
       }
@@ -1509,8 +1509,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 Lora_Merging.ipynb 中的资产加载，smangrul/tinyllama_lora_norobots 的adapter_config.json未命中本地缓存。",
+            "en": "An offline check of asset loading from Lora_Merging.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the adapter_config.json for smangrul/tinyllama_lora_norobots from the local cache."
           }
         }
       }
@@ -1544,10 +1544,12 @@
           }
         },
         "ascend": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:multilayer-perceptron:ascend",
+          "hardware": "Ascend 910B3",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "使用官方 notebook 的自带合成数据和 MLP，在单张 Ascend 910B3 分别完成基线和 LoRA 的一轮训练与评估。把 Hub 单元替换为本地适配器保存和重载，确认两次预测在 Ascend 上一致，CPU 回退为零。",
+            "en": "Used the official notebook's synthetic data and MLP for one epoch of training and evaluation each for the baseline and LoRA models on one Ascend 910B3. Replaced the Hub cells with a local adapter save and reload, then verified matching predictions on Ascend with zero CPU fallback."
           }
         }
       }
@@ -1581,8 +1583,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，离线运行官方 train_dreambooth.py 时，加载 stabilityai/stable-diffusion-2-1 的模型文件因本地缓存缺失而退出，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official train_dreambooth.py exited with status 1 during offline loading because required files for stabilityai/stable-diffusion-2-1 were absent from the local cache."
           }
         }
       }
@@ -1618,8 +1620,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 f1b442c10 在单张 Ascend 910B3 上运行官方 OLoRA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成 QR 初始化、两次优化更新、评估和适配器保存。禁止后端回退，退出码为 0。该次 QR 初始化使用框架的主机 NumPy 回调。候选 ae41af2d8366510e10cc50f2454bcb2cfc34ae3d 在同一单卡上使用原版脚本的 --device_map npu:0 和 float32，禁用 NumPy QR 与后端回退后完成两次更新、评估和保存。使用相同模型、数据、随机种子和依赖版本的原生 torch_npu 对照也通过。两层 q_proj 保存的适配器 B @ A 权重增量最大绝对差为 1.65e-6，评估损失绝对差为 1.91e-6。固定框架版本运行官方脚本时，在冻结基座参数阶段因参数已成为非叶张量而退出，退出码为 1。",
+            "en": "Local candidate f1b442c10 ran the official OLoRA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed QR initialization, two optimizer steps, evaluation and adapter export. Backend fallback was forbidden and the exit status was 0. That run used the host NumPy QR callback for initialization. Candidate ae41af2d8366510e10cc50f2454bcb2cfc34ae3d ran the unmodified script on the same Ascend device with --device_map npu:0 and float32. With NumPy QR and backend fallback disabled, it completed two optimizer steps, evaluation and export. Native torch_npu passed with the same model, data, seed and dependency versions. The saved adapter B @ A updates for the two q_proj layers differed by at most 1.65e-6, and evaluation loss differed by 1.91e-6. On the pinned framework, the official script exited with status 1 while freezing base model parameters because the parameters were no longer leaves."
           }
         }
       }
@@ -1653,8 +1655,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线运行官方 osf_continual_learning.py，加载 meta-llama/Llama-3.1-8B-Instruct 时因本地缓存缺少模型配置或 tokenizer 文件而退出，退出码为 1。",
+            "en": "An offline run of official osf_continual_learning.py in the pinned Jittor environment on Ascend 910B3 exited with status 1 while loading meta-llama/Llama-3.1-8B-Instruct. The required model config or tokenizer files were absent from the local cache."
           }
         }
       }
@@ -1688,8 +1690,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "候选 d241a7b9f 在单张 Ascend 910B3 运行官方 PaCA 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成一次优化更新及适配器保存，禁止后端回退，退出码为 0。固定集成版本仍待复验。",
+            "en": "Candidate d241a7b9f ran the official PaCA script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed one optimizer step and saved the adapter, with backend fallback forbidden and exit status 0. Validation against the integration pin is pending."
           }
         }
       }
@@ -1725,8 +1727,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 的注意力和矩阵乘修复 在 1 张 Ascend 910B3 上运行官方 PEANuT 脚本。使用两层 tiny Llama 的 q_proj、4 条合成训练记录和 2 条验证记录，完成一轮训练和一次优化更新，保存适配器与随机状态检查点。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official PEANuT script ran on one Ascend 910B3 with the attention and matmul changes from local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. With q_proj in a two-layer tiny Llama, four synthetic training records and two validation records, it completed one epoch and one optimizer step, saving the adapter and RNG checkpoint. Backend fallback was forbidden and the exit status was 0. Validation of the pinned integration build remains pending."
           }
         }
       }
@@ -1762,8 +1764,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器。早期 PiSSA 初始化使用主机 NumPy SVD。候选 dcd52b631bf3f352c9f5df5ccff027b8d3def662 支持在 Ascend 上构建对角矩阵。本地副本显式将模型加载到 NPU 并关闭梯度检查点，封住 NumPy SVD 后完成设备端初始化、两次更新和适配器保存。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter. The earlier initialization used NumPy SVD on the host. Candidate dcd52b631bf3f352c9f5df5ccff027b8d3def662 adds device-side diagonal matrix construction. A local copy loaded the model explicitly on the NPU and disabled gradient checkpointing. With NumPy SVD blocked, device-side initialization, two updates, and adapter save completed. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing."
           }
         }
       }
@@ -1797,8 +1799,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 peft_poly_seq2seq_with_generate.ipynb 中的资产加载，google/flan-t5-xl 的分词器未命中本地缓存。",
+            "en": "An offline check of asset loading from peft_poly_seq2seq_with_generate.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the tokenizer for google/flan-t5-xl from the local cache."
           }
         }
       }
@@ -1832,8 +1834,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "固定框架版本在 Trainer 初始化时因缺少 torch.npu.manual_seed_all 退出。候选 f22015a061489625fe551161326456745aac3baa 修复了非持久 buffer 视图从 CPU 向 NPU 的迁移。在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，官方 PSoft 脚本完成两次更新和适配器保存，CPU 回退为零，退出码为 0。",
+            "en": "The pinned framework exited during Trainer initialization because torch.npu.manual_seed_all was missing. Candidate f22015a061489625fe551161326456745aac3baa corrected CPU-to-NPU migration of a non-persistent buffer view. With TRL 1.2.0, a two-layer tiny Llama, four synthetic samples, and gradient checkpointing disabled, the official PSoft script completed two updates and saved the adapter on one Ascend 910B3 with zero CPU fallback and exit status 0."
           }
         }
       }
@@ -1867,8 +1869,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境运行官方 confidence_interval_generation.py，缺少 torch.nn.LazyLinear 并触发 ImportError，退出码为 1。",
+            "en": "Running official confidence_interval_generation.py in the pinned Jittor environment on Ascend 910B3 exited with status 1. The missing torch.nn.LazyLinear raised ImportError."
           }
         }
       }
@@ -1902,8 +1904,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，离线运行官方 qalora_gptq_finetuning.py 时，加载 TheBloke/Llama-2-7b-GPTQ 的模型文件因本地缓存缺失而退出，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official qalora_gptq_finetuning.py exited with status 1 during offline loading because required files for TheBloke/Llama-2-7b-GPTQ were absent from the local cache."
           }
         }
       }
@@ -1939,8 +1941,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "使用本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上运行官方 RandLoRA 示例。两层 tiny Llama 针对 q_proj，使用 4 条本地合成训练记录，完成一轮训练并保存适配器。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official RandLoRA example ran on one Ascend 910B3 with local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. It targeted q_proj in a two-layer tiny Llama, completed one epoch with four local synthetic training records, and saved the adapter. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending."
           }
         }
       }
@@ -1976,8 +1978,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "使用本地候选 112755ab1a41ab5153521ba081bf25e3b8610560 在 1 张 Ascend 910B3 上运行官方 RoAd 示例。两层 tiny Llama 针对 up_proj，使用 4 条本地合成训练记录，完成一轮训练并保存适配器。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "The official RoAd example ran on one Ascend 910B3 with local candidate 112755ab1a41ab5153521ba081bf25e3b8610560. It targeted up_proj in a two-layer tiny Llama, completed one epoch with four local synthetic training records, and saved the adapter. Backend fallback was forbidden and the exit status was 0. Validation against the integration pin is pending."
           }
         }
       }
@@ -2011,8 +2013,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 semantic_segmentation_peft_lora.ipynb 中的资产加载，scene_parse_150 的数据集未命中本地缓存。",
+            "en": "An offline check of asset loading from semantic_segmentation_peft_lora.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the dataset for scene_parse_150 from the local cache."
           }
         }
       }
@@ -2048,8 +2050,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 Prompt_Tuning.ipynb 中的资产加载，roberta-large 的分词器未命中本地缓存。",
+            "en": "An offline check of asset loading from Prompt_Tuning.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the tokenizer for roberta-large from the local cache."
           }
         }
       }
@@ -2085,8 +2087,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境运行官方 train.py --help，缺少 trl 并触发 ModuleNotFoundError，退出码为 1。",
+            "en": "Running official train.py --help in the pinned Jittor environment on Ascend 910B3 exited with status 1. The missing trl raised ModuleNotFoundError."
           }
         }
       }
@@ -2120,10 +2122,12 @@
           }
         },
         "ascend": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:shadow-finetuning:ascend",
+          "hardware": "Ascend 910B3",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "Ascend 910B3 上用合成 tiny GPT-2 和示例内置文本完成两步训练、适配器重载、生成和独立 shadow 模型保存。启用零回退策略，关闭自动图回放，退出码为 0。启用自动图回放的对照在写出产物后于 aclmdlRIDestroy 触发 SIGSEGV。",
+            "en": "On Ascend 910B3, the official script completed two training steps, adapter reload, generation and standalone shadow save with synthetic tiny GPT-2 and the built-in text. The run forbade backend fallback, disabled automatic graph replay and exited with status 0. The run with automatic graph replay enabled hit SIGSEGV in aclmdlRIDestroy after saving artifacts."
           }
         }
       }
@@ -2157,8 +2161,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "固定框架版本在官方脚本设置随机种子时缺少 torch.npu.manual_seed_all。本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用两层 tiny Llama 和四条合成样本，完成两次优化更新、评估、适配器保存和重载，默认随机掩码和官方脚本的自定义随机掩码各完成一次运行，CPU 回退均为零。",
+            "en": "The official script hit a missing torch.npu.manual_seed_all while setting the seed on the pinned framework. Local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d ran on one Ascend 910B3 with a two-layer tiny Llama and four synthetic samples, completing two optimizer steps, evaluation, and adapter save and reload with both the default and example-defined random masks. Both runs had zero CPU fallback."
           }
         }
       }
@@ -2192,8 +2196,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境中，运行官方 inc_flux_lora_hpu.py 时，导入 neural_compressor 失败，退出码为 1。",
+            "en": "In the pinned Jittor environment on Ascend 910B3, official inc_flux_lora_hpu.py exited with status 1 while importing neural_compressor."
           }
         }
       }
@@ -2227,8 +2231,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 53e6172fe9b9b3db2583fcefd499caea3610920f 发布模块钩子表后，官方 Super-Tuning 脚本在 1 张 Ascend 910B3 上使用两层 tiny Llama、q_proj 和 4 条合成训练记录完成一轮训练，保存了适配器与随机状态检查点。禁止后端回退，退出码为 0。集成固定版本的验收仍待完成。",
+            "en": "With module hook tables exposed in local candidate 53e6172fe9b9b3db2583fcefd499caea3610920f, the official Super-Tuning script completed one epoch on one Ascend 910B3 with a two-layer tiny Llama, q_proj and four synthetic training records. It saved the adapter and RNG checkpoint with fallback forbidden and exit status 0. Validation against the integration pin is pending."
           }
         }
       }
@@ -2264,8 +2268,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境离线复验 peft_lora_ner.ipynb 中的资产加载，conll2003 的数据集未命中本地缓存。",
+            "en": "An offline check of asset loading from peft_lora_ner.ipynb in the pinned Jittor environment on Ascend 910B3 could not load the dataset for conll2003 from the local cache."
           }
         }
       }
@@ -2301,8 +2305,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 3aab00449f221dfe5924fa739a11e98fab68c23d 在单张 Ascend 910B3 上使用 TRL 1.2.0、两层 tiny Llama 和四条合成样本，关闭梯度检查点后，原始上游训练脚本完成两次更新并保存适配器，CPU 回退为零。固定版本使用相同训练参数时，Trainer 初始化因缺少 torch.npu.manual_seed_all 退出，退出码为 1。候选版本使用默认配置时在首次前向触发非重入梯度检查点未实现错误。",
+            "en": "The original upstream script ran on one Ascend 910B3 with local candidate 3aab00449f221dfe5924fa739a11e98fab68c23d, TRL 1.2.0, a two-layer tiny Llama, and four synthetic samples. With gradient checkpointing disabled, it completed two updates and saved the adapter with zero CPU fallback. With the same training arguments, the pinned runtime exited with status 1 during Trainer initialization because torch.npu.manual_seed_all was missing. With the default configuration, the candidate hit an unimplemented non-reentrant checkpoint during its first forward pass."
           }
         }
       }
@@ -2338,8 +2342,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "本地候选 ec3a986547e03c6508aba7b05da9ba6a8b93fa3c 在单张 Ascend 910B3 上运行官方 WaveFT 脚本。使用两层 tiny Llama 的 q_proj 和四条合成样本，完成两次优化更新、评估和适配器保存。逆小波重建使用 Ascend 设备端转置卷积。禁止后端回退，退出码为 0。集成固定版本仍待复验。",
+            "en": "Local candidate ec3a986547e03c6508aba7b05da9ba6a8b93fa3c ran the official WaveFT script on one Ascend 910B3. With q_proj in a two-layer tiny Llama and four synthetic samples, it completed two optimizer steps, evaluation and adapter export. Inverse wavelet reconstruction used Ascend transposed convolution, with fallback forbidden and exit status 0. Validation against the integration pin is pending."
           }
         }
       }
@@ -2373,8 +2377,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：peft 0.21.4.dev0 与官方 smoke 套件（22/22）可运行；66 个官方示例是各自的训练配方，均需特定的基座模型与数据集（如 roberta-large+GLUE、SD checkpoint），多数为 Colab notebook 且包含 pip install / push_to_hub 等联网单元，无法在本机端到端执行。",
-            "en": "Measured on Ascend 910B3: peft 0.21.4.dev0 and the official smoke suite (22/22) run; the 66 official examples are individual training recipes that each need a specific base model and dataset (e.g. roberta-large + GLUE, SD checkpoints), and most are Colab notebooks with pip-install / push_to_hub network cells, so they cannot run end-to-end on this host."
+            "zh": "在固定 Jittor 的 Ascend 910B3 环境运行官方 xlora_inference_mistralrs.py，缺少 mistralrs 并触发 ModuleNotFoundError，退出码为 1。",
+            "en": "Running official xlora_inference_mistralrs.py in the pinned Jittor environment on Ascend 910B3 exited with status 1. The missing mistralrs raised ModuleNotFoundError."
           }
         }
       }
