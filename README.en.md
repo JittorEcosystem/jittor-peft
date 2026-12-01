@@ -12,11 +12,11 @@ modifies no upstream code.
 | Component | Pinned version |
 |---|---|
 | peft | v0.21.3 / `c77c81b9` |
-| Jittor core | 2.0.2 / `f0e862552` |
-| jittor-compat | 2.0.2 / `f0e862552` |
+| Jittor core | 2.0.2 / `85f71db14` |
+| jittor-compat | 2.0.2 / `85f71db14` |
 | This adapter | 2.0.0.dev1 (development) |
 
-**10 host contracts and tooling tests** pass (pin agreement, task/scope
+**14 host contracts and tooling tests** pass (pin agreement, task/scope
 model, documentation rendering and packaging); `support/tasks.json` registers
 66 **official upstream examples at the pinned commit** (paths on the [support page](docs/support.en.md)). Device states and
 evidence live on the [support](docs/support.en.md) and [validation](docs/validation.en.md)
