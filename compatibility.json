@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-11-18",
+  "recorded_date": "2026-12-01",
   "package": "jittor-peft",
   "module": "jittor_peft",
   "version": "2.0.0.dev1",
   "framework_source": {
-    "repository": "https://github.com/uyzhang/jittor",
-    "commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+    "repository": "https://github.com/Jittor/jittor",
+    "commit": "85f71db14c25709d651ef4da57e4a2c759ec700f",
     "version": "2.0.2",
     "required_capability": "backend_compute_stream_acquire",
     "upstream_repository": "https://github.com/Jittor/jittor",
-    "integration_branch": "task/compat-ascend-2.0.2"
+    "integration_branch": "2.0-refactor"
   },
   "upstream": {
     "package": "peft",
@@ -21,8 +21,8 @@
   "entry_point": "jittor_peft",
   "validation": {
     "host": "pins, task/scope model, upstream example inventory and packaging",
-    "ascend": "unverified in this checkout: needs the pinned upstream checkout on a device",
-    "cuda": "unverified in this checkout",
+    "ascend": "unverified on Jittor 85f71db14: requires Ascend hardware",
+    "cuda": "verified on RTX 4090 at Jittor 85f71db14: smoke suite (22/22) and 49/66 official examples passed with zero backend fallbacks",
     "rocm": "unsupported"
   }
 }

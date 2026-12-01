@@ -1,6 +1,6 @@
 # 安装与使用
 
-1. 按 Jittor 的方式安装 `2.0.2`（`f0e8625527aa39b62280ba936ada1c791ac2158d`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
+1. 按 Jittor 的方式安装 `2.0.2`（`85f71db14c25709d651ef4da57e4a2c759ec700f`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
 2. 在 `https://github.com/huggingface/peft` 按固定提交 `c77c81b9bfd0947e855a81303129a7202842877a` 取上游 checkout；
 3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档
    运行官方示例（任务与入口见[功能与芯片支持](support.md)）；
