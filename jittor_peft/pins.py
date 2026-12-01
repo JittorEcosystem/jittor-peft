@@ -9,7 +9,7 @@ MODULE = "jittor_peft"
 VERSION = "2.0.0.dev1"
 
 FRAMEWORK_REPOSITORY = "https://github.com/Jittor/jittor"
-FRAMEWORK_COMMIT = "85f71db14c25709d651ef4da57e4a2c759ec700f"
+FRAMEWORK_COMMIT = "bdc5c964731671fb3d224de3302dec1b674fb227"
 FRAMEWORK_VERSION = "2.0.2"
 REQUIRED_FRAMEWORK_CAPABILITY = "backend_compute_stream_acquire"
 

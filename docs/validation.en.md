@@ -89,6 +89,21 @@ Upstream example: [`examples/beft_finetuning`](https://github.com/huggingface/pe
 
 See `example:beft-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
+<a id="boft-controlnet"></a>
+
+## BOFT ControlNet example
+
+Upstream example: [`examples/boft_controlnet`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | Ran unmodified boft_controlnet/train_controlnet.py on RTX 4090 with Jittor bdc5c9647 and Diffusers 0.34.0 using SD1.5 and local conditioning dataset (128x128, BOFT block_size 16, single-factor mode, --seed 42, offline wandb disabled, 2 FP32 training steps plus 4x50-step LightControlNetPipeline validation generation) with zero backend fallbacks. |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+See `example:boft-controlnet:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
 <a id="boft-dreambooth"></a>
 
 ## BOFT DreamBooth fine-tuning
@@ -148,6 +163,21 @@ Upstream example: [`examples/conditional_generation`](https://github.com/hugging
 | Ascend | Unverified | All configurations unverified |
 
 See `example:conditional-generation:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="corda-finetuning"></a>
+
+## CorDA fine-tuning
+
+Upstream example: [`examples/corda_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | Ran unmodified two-stage corda_finetuning workflow on RTX 4090 with Jittor bdc5c9647: preprocess.py (Qwen/Qwen2.5-0.5B, 8 wikitext2 calibration samples, r=8, torch.use_deterministic_algorithms(True)) followed by corda_finetuning.py (yahma/alpaca-cleaned, 2 CorDA fine-tuning steps + adapter save) with zero backend fallbacks. |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+See `example:corda-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="cpt-finetuning"></a>
 
@@ -239,6 +269,21 @@ Upstream example: [`examples/ephemeral_gpu_offloading`](https://github.com/huggi
 
 See `example:ephemeral-gpu-offloading:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
+<a id="evaluation"></a>
+
+## Evaluation
+
+Upstream example: [`examples/evaluation`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | Ran unmodified lora-lm-eval.ipynb end-to-end on RTX 4090 with Jittor bdc5c9647 using bert-base-cased, stanfordnlp/imdb (all 5 epochs / 3,910 LoRA updates), and full 10,042-row HellaSwag lm-eval evaluation before and after local adapter reload with explicit [CLS] prefix token and zero backend fallbacks. |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+See `example:evaluation:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
 <a id="feature-extraction"></a>
 
 ## Feature extraction
@@ -328,6 +373,21 @@ Upstream example: [`examples/hira_finetuning`](https://github.com/huggingface/pe
 | Ascend | Unverified | All configurations unverified |
 
 See `example:hira-finetuning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+
+<a id="hra-dreambooth"></a>
+
+## HRA DreamBooth fine-tuning
+
+Upstream example: [`examples/hra_dreambooth`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth)
+
+| Device | Result | Scope and limitations |
+| --- | --- | --- |
+| CPU | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Passed | Ran unmodified hra_dreambooth/train_dreambooth.py on RTX 4090 with Jittor bdc5c9647 and Diffusers 0.34.0 using SD1.5 (128x128, HRA rank 8, --report_to none, 2 FP32 steps) with zero backend fallbacks. |
+| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
+| Ascend | Unverified | All configurations unverified |
+
+See `example:hra-dreambooth:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="image-classification"></a>
 
@@ -803,32 +863,6 @@ Upstream example: [`examples/bdlora_finetuning`](https://github.com/huggingface/
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
-<a id="boft-controlnet"></a>
-
-## BOFT ControlNet example
-
-Upstream example: [`examples/boft_controlnet`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Running unmodified boft_controlnet/train_controlnet.py on RTX 4090 with Jittor 85f71db14 and Diffusers 0.34.0 (SD1.5, 128x128, BOFT block_size 16, single-factor mode, --seed 42) completes training steps but faults with CUDA code=700 (cudaErrorIllegalAddress) during LightControlNetPipeline validation (light_controlnet.py:74 / modeling_clip.py:247); remains blocked. |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
-
-<a id="corda-finetuning"></a>
-
-## CorDA fine-tuning
-
-Upstream example: [`examples/corda_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Running unmodified corda_finetuning/preprocess.py on RTX 4090 with Jittor 85f71db14 raises JittorError at line 45 (torch.use_deterministic_algorithms(True): backend does not support deterministic algorithm policy); blocked pending framework deterministic policy support. |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
-
 <a id="dna-language-models"></a>
 
 ## DNA language models
@@ -852,32 +886,6 @@ Upstream example: [`examples/eva_finetuning`](https://github.com/huggingface/pef
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | The unmodified script requires gated checkpoint meta-llama/Llama-3.1-8B absent from the offline cache and remains blocked. |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
-
-<a id="evaluation"></a>
-
-## Evaluation
-
-Upstream example: [`examples/evaluation`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Re-verifying unmodified lora-lm-eval.ipynb on RTX 4090 with Jittor 85f71db14 (bert-base-cased, stanfordnlp/imdb, full 10,042-row HellaSwag) completed the initial HellaSwag pass and 3,910 IMDb training steps (92.12% epoch-4 eval accuracy) before hitting the 40-minute job cap; a warm retry faulted at IMDb step 211 with CUDA code=719 (cudaErrorLaunchFailure) and remains blocked pending investigation. |
-| AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
-
-<a id="hra-dreambooth"></a>
-
-## HRA DreamBooth fine-tuning
-
-Upstream example: [`examples/hra_dreambooth`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth)
-
-| Device | Result | Scope and limitations |
-| --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Running unmodified hra_dreambooth/train_dreambooth.py (--report_to none) on RTX 4090 with Jittor 85f71db14 and Diffusers 0.34.0 fails on the first forward step with AttributeError: module 'torch.linalg' has no attribute 'solve_triangular' at peft/tuners/hra/layer.py:176; blocked pending solve_triangular support. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 

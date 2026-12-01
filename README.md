@@ -10,8 +10,8 @@
 | 组件 | 配套版本 |
 |---|---|
 | peft | v0.21.3 / `c77c81b9` |
-| Jittor core | 2.0.2 / `85f71db14` |
-| jittor-compat | 2.0.2 / `85f71db14` |
+| Jittor core | 2.0.2 / `bdc5c9647` |
+| jittor-compat | 2.0.2 / `bdc5c9647` |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
 已通过 **14 项 host 契约与工具测试**（pin 自洽、任务/范围模型、文档生成、打包检查）；

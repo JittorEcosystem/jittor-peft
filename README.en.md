@@ -12,8 +12,8 @@ modifies no upstream code.
 | Component | Pinned version |
 |---|---|
 | peft | v0.21.3 / `c77c81b9` |
-| Jittor core | 2.0.2 / `85f71db14` |
-| jittor-compat | 2.0.2 / `85f71db14` |
+| Jittor core | 2.0.2 / `bdc5c9647` |
+| jittor-compat | 2.0.2 / `bdc5c9647` |
 | This adapter | 2.0.0.dev1 (development) |
 
 **14 host contracts and tooling tests** pass (pin agreement, task/scope
