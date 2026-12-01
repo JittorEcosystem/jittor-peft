@@ -89,6 +89,21 @@
 
 运行记录见 [support/results.json](../support/results.json) 中的 `example:beft-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
+<a id="boft-controlnet"></a>
+
+## BOFT ControlNet 示例
+
+上游示例: [`examples/boft_controlnet`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | 在 RTX 4090 上使用 Jittor bdc5c9647 与 Diffusers 0.34.0 运行原版 boft_controlnet/train_controlnet.py（SD1.5、本地条件图像集、128x128、BOFT block_size 16、单因子模式、--seed 42、离线屏蔽 wandb 登录、2 步 FP32 训练并完成 LightControlNetPipeline 4 图×50 步验证生成），零后端回退。 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `example:boft-controlnet:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
 <a id="boft-dreambooth"></a>
 
 ## BOFT DreamBooth 微调
@@ -148,6 +163,21 @@
 | Ascend | 未验证 | 全部配置未验证 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `example:conditional-generation:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="corda-finetuning"></a>
+
+## CorDA 微调
+
+上游示例: [`examples/corda_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | 在 RTX 4090 上使用 Jittor bdc5c9647 完整运行原版 corda_finetuning 两阶段流程：preprocess.py（Qwen/Qwen2.5-0.5B、wikitext2 8 样本校准、r=8、启用 torch.use_deterministic_algorithms(True)）及 corda_finetuning.py（yahma/alpaca-cleaned、2 步 CorDA 微调并保存适配器），零后端回退。 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `example:corda-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="cpt-finetuning"></a>
 
@@ -239,6 +269,21 @@
 
 运行记录见 [support/results.json](../support/results.json) 中的 `example:ephemeral-gpu-offloading:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
+<a id="evaluation"></a>
+
+## 评估
+
+上游示例: [`examples/evaluation`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | 在 RTX 4090 上使用 Jittor bdc5c9647 完整运行原版 lora-lm-eval.ipynb（bert-base-cased、stanfordnlp/imdb 全 5 轮 3,910 步 LoRA 微调，以及微调前后在 HellaSwag 全量 10,042 条样本上的 lm-eval 评测，指定 [CLS] 前缀 token），零后端回退。 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `example:evaluation:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
 <a id="feature-extraction"></a>
 
 ## 特征提取
@@ -328,6 +373,21 @@
 | Ascend | 未验证 | 全部配置未验证 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `example:hira-finetuning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+
+<a id="hra-dreambooth"></a>
+
+## HRA DreamBooth 微调
+
+上游示例: [`examples/hra_dreambooth`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth)
+
+| 设备 | 结果 | 验证范围与限制 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 通过 | 在 RTX 4090 上使用 Jittor bdc5c9647 与 Diffusers 0.34.0 运行原版 hra_dreambooth/train_dreambooth.py（SD1.5、128x128、HRA rank 8、--report_to none、2 步 FP32 训练），零后端回退。 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+运行记录见 [support/results.json](../support/results.json) 中的 `example:hra-dreambooth:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="image-classification"></a>
 
@@ -803,32 +863,6 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
-<a id="boft-controlnet"></a>
-
-## BOFT ControlNet 示例
-
-上游示例: [`examples/boft_controlnet`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/boft_controlnet)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 在 RTX 4090 上使用 Jittor 85f71db14 与 Diffusers 0.34.0 运行原版 boft_controlnet/train_controlnet.py（SD1.5、128x128、BOFT block_size 16、单因子模式、--seed 42）完成训练步后，进入 LightControlNetPipeline 验证生成阶段时触发 CUDA code=700 (cudaErrorIllegalAddress)（light_controlnet.py:74 / modeling_clip.py:247），保持阻塞。 |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
-
-<a id="corda-finetuning"></a>
-
-## CorDA 微调
-
-上游示例: [`examples/corda_finetuning`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/corda_finetuning)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 在 RTX 4090 上使用 Jittor 85f71db14 运行原版 corda_finetuning/preprocess.py 时，第 45 行调用 torch.use_deterministic_algorithms(True) 触发 JittorError（CUDA 后端不支持确定性算法策略）；待框架支持确定性策略后可解封。 |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
-
 <a id="dna-language-models"></a>
 
 ## DNA 语言模型
@@ -852,32 +886,6 @@
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | 原版脚本依赖受限访问模型 meta-llama/Llama-3.1-8B（未在离线缓存中提供），保持阻塞。 |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
-
-<a id="evaluation"></a>
-
-## 评估
-
-上游示例: [`examples/evaluation`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/evaluation)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 在 RTX 4090 上使用 Jittor 85f71db14 复验原版 lora-lm-eval.ipynb（bert-base-cased、stanfordnlp/imdb 与全量 10,042 条 HellaSwag）时，首跑完成首轮 HellaSwag 评测及 3,910 步 IMDb 训练（第 4 轮验证准确率 92.12%）后触及 40 分钟作业时限；暖缓存重跑在 IMDb 第 211 步触发 CUDA code=719 (cudaErrorLaunchFailure)，待定位稳定性问题后恢复通过。 |
-| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
-
-<a id="hra-dreambooth"></a>
-
-## HRA DreamBooth 微调
-
-上游示例: [`examples/hra_dreambooth`](https://github.com/huggingface/peft/tree/c77c81b9bfd0947e855a81303129a7202842877a/examples/hra_dreambooth)
-
-| 设备 | 结果 | 验证范围与限制 |
-| --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 在 RTX 4090 上使用 Jittor 85f71db14 与 Diffusers 0.34.0 运行原版 hra_dreambooth/train_dreambooth.py（--report_to none）进入首步前向时，peft/tuners/hra/layer.py 第 176 行调用 torch.linalg.solve_triangular 触发 AttributeError；待 jittor.compat.torch.linalg 补齐 solve_triangular 后可解封。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 

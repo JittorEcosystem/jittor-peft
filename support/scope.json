@@ -251,10 +251,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:boft-controlnet:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "在 RTX 4090 上使用 Jittor 85f71db14 与 Diffusers 0.34.0 运行原版 boft_controlnet/train_controlnet.py（SD1.5、128x128、BOFT block_size 16、单因子模式、--seed 42）完成训练步后，进入 LightControlNetPipeline 验证生成阶段时触发 CUDA code=700 (cudaErrorIllegalAddress)（light_controlnet.py:74 / modeling_clip.py:247），保持阻塞。",
-            "en": "Running unmodified boft_controlnet/train_controlnet.py on RTX 4090 with Jittor 85f71db14 and Diffusers 0.34.0 (SD1.5, 128x128, BOFT block_size 16, single-factor mode, --seed 42) completes training steps but faults with CUDA code=700 (cudaErrorIllegalAddress) during LightControlNetPipeline validation (light_controlnet.py:74 / modeling_clip.py:247); remains blocked."
+            "zh": "在 RTX 4090 上使用 Jittor bdc5c9647 与 Diffusers 0.34.0 运行原版 boft_controlnet/train_controlnet.py（SD1.5、本地条件图像集、128x128、BOFT block_size 16、单因子模式、--seed 42、离线屏蔽 wandb 登录、2 步 FP32 训练并完成 LightControlNetPipeline 4 图×50 步验证生成），零后端回退。",
+            "en": "Ran unmodified boft_controlnet/train_controlnet.py on RTX 4090 with Jittor bdc5c9647 and Diffusers 0.34.0 using SD1.5 and local conditioning dataset (128x128, BOFT block_size 16, single-factor mode, --seed 42, offline wandb disabled, 2 FP32 training steps plus 4x50-step LightControlNetPipeline validation generation) with zero backend fallbacks."
           }
         },
         "rocm": {
@@ -414,10 +416,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:corda-finetuning:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "在 RTX 4090 上使用 Jittor 85f71db14 运行原版 corda_finetuning/preprocess.py 时，第 45 行调用 torch.use_deterministic_algorithms(True) 触发 JittorError（CUDA 后端不支持确定性算法策略）；待框架支持确定性策略后可解封。",
-            "en": "Running unmodified corda_finetuning/preprocess.py on RTX 4090 with Jittor 85f71db14 raises JittorError at line 45 (torch.use_deterministic_algorithms(True): backend does not support deterministic algorithm policy); blocked pending framework deterministic policy support."
+            "zh": "在 RTX 4090 上使用 Jittor bdc5c9647 完整运行原版 corda_finetuning 两阶段流程：preprocess.py（Qwen/Qwen2.5-0.5B、wikitext2 8 样本校准、r=8、启用 torch.use_deterministic_algorithms(True)）及 corda_finetuning.py（yahma/alpaca-cleaned、2 步 CorDA 微调并保存适配器），零后端回退。",
+            "en": "Ran unmodified two-stage corda_finetuning workflow on RTX 4090 with Jittor bdc5c9647: preprocess.py (Qwen/Qwen2.5-0.5B, 8 wikitext2 calibration samples, r=8, torch.use_deterministic_algorithms(True)) followed by corda_finetuning.py (yahma/alpaca-cleaned, 2 CorDA fine-tuning steps + adapter save) with zero backend fallbacks."
           }
         },
         "rocm": {
@@ -705,10 +709,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:evaluation:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "在 RTX 4090 上使用 Jittor 85f71db14 复验原版 lora-lm-eval.ipynb（bert-base-cased、stanfordnlp/imdb 与全量 10,042 条 HellaSwag）时，首跑完成首轮 HellaSwag 评测及 3,910 步 IMDb 训练（第 4 轮验证准确率 92.12%）后触及 40 分钟作业时限；暖缓存重跑在 IMDb 第 211 步触发 CUDA code=719 (cudaErrorLaunchFailure)，待定位稳定性问题后恢复通过。",
-            "en": "Re-verifying unmodified lora-lm-eval.ipynb on RTX 4090 with Jittor 85f71db14 (bert-base-cased, stanfordnlp/imdb, full 10,042-row HellaSwag) completed the initial HellaSwag pass and 3,910 IMDb training steps (92.12% epoch-4 eval accuracy) before hitting the 40-minute job cap; a warm retry faulted at IMDb step 211 with CUDA code=719 (cudaErrorLaunchFailure) and remains blocked pending investigation."
+            "zh": "在 RTX 4090 上使用 Jittor bdc5c9647 完整运行原版 lora-lm-eval.ipynb（bert-base-cased、stanfordnlp/imdb 全 5 轮 3,910 步 LoRA 微调，以及微调前后在 HellaSwag 全量 10,042 条样本上的 lm-eval 评测，指定 [CLS] 前缀 token），零后端回退。",
+            "en": "Ran unmodified lora-lm-eval.ipynb end-to-end on RTX 4090 with Jittor bdc5c9647 using bert-base-cased, stanfordnlp/imdb (all 5 epochs / 3,910 LoRA updates), and full 10,042-row HellaSwag lm-eval evaluation before and after local adapter reload with explicit [CLS] prefix token and zero backend fallbacks."
           }
         },
         "rocm": {
@@ -934,10 +940,12 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
+          "status": "bounded_pass",
+          "run_id": "example:hra-dreambooth:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
           "scope": {
-            "zh": "在 RTX 4090 上使用 Jittor 85f71db14 与 Diffusers 0.34.0 运行原版 hra_dreambooth/train_dreambooth.py（--report_to none）进入首步前向时，peft/tuners/hra/layer.py 第 176 行调用 torch.linalg.solve_triangular 触发 AttributeError；待 jittor.compat.torch.linalg 补齐 solve_triangular 后可解封。",
-            "en": "Running unmodified hra_dreambooth/train_dreambooth.py (--report_to none) on RTX 4090 with Jittor 85f71db14 and Diffusers 0.34.0 fails on the first forward step with AttributeError: module 'torch.linalg' has no attribute 'solve_triangular' at peft/tuners/hra/layer.py:176; blocked pending solve_triangular support."
+            "zh": "在 RTX 4090 上使用 Jittor bdc5c9647 与 Diffusers 0.34.0 运行原版 hra_dreambooth/train_dreambooth.py（SD1.5、128x128、HRA rank 8、--report_to none、2 步 FP32 训练），零后端回退。",
+            "en": "Ran unmodified hra_dreambooth/train_dreambooth.py on RTX 4090 with Jittor bdc5c9647 and Diffusers 0.34.0 using SD1.5 (128x128, HRA rank 8, --report_to none, 2 FP32 steps) with zero backend fallbacks."
           }
         },
         "rocm": {
