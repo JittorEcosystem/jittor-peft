@@ -10,7 +10,7 @@ Sections follow the order in the support table. Each section records device stat
 
 ## Upstream unit tests
 
-Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
+Recorded host: 14 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
 
 | Device | Result |
 | --- | --- |
