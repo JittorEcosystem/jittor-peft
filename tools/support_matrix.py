@@ -124,6 +124,35 @@ def suite_status(results, device):
     return "bounded_pass" if all(suite_ok(record) for record in records) else "partial"
 
 
+def check_jittor_provenance(record, label, require_ownership=False, require_zero_fallback=False):
+    """Reject evidence produced by native PyTorch or with backend fallbacks."""
+    backend = record.get("backend")
+    if backend is not None and backend != "jittor":
+        raise ValueError("evidence backend must be jittor: " + label)
+    if record.get("torch_namespace_owned") is False:
+        raise ValueError("evidence reports torch namespace not owned by Jittor: " + label)
+    native_mods = record.get("native_torch_modules")
+    if native_mods:
+        raise ValueError("evidence loaded native PyTorch modules (%s): %s" % (", ".join(map(str, native_mods)), label))
+    for ver_key in ("versions", "framework_versions"):
+        ver_map = record.get(ver_key)
+        if isinstance(ver_map, dict) and ver_map.get("torch"):
+            if not str(ver_map["torch"]).startswith("2.0."):
+                raise ValueError("evidence recorded non-Jittor torch version %r: %s" % (ver_map["torch"], label))
+    if record.get("torch_version") and not str(record["torch_version"]).startswith("2.0."):
+        raise ValueError("evidence recorded non-Jittor torch_version %r: %s" % (record["torch_version"], label))
+    fallbacks = record.get("backend_fallback_attempts")
+    if fallbacks is not None and fallbacks != 0:
+        raise ValueError("evidence recorded nonzero backend_fallback_attempts (%r): %s" % (fallbacks, label))
+    if require_ownership:
+        if backend != "jittor":
+            raise ValueError("evidence requires backend='jittor': " + label)
+        if record.get("torch_namespace_owned") is not True:
+            raise ValueError("evidence requires torch_namespace_owned=true: " + label)
+    if require_zero_fallback and fallbacks != 0:
+        raise ValueError("evidence requires backend_fallback_attempts=0: " + label)
+
+
 def check(scope, tasks, results, lock, compat, suites):
     if compat["upstream"]["commit"] != lock["commit"]:
         raise ValueError("compatibility.json and upstream/lock.json disagree on the commit")
@@ -156,6 +185,7 @@ def check(scope, tasks, results, lock, compat, suites):
             raise ValueError("suite record used a different upstream commit: " + run_id)
         if not record.get("hardware"):
             raise ValueError("suite record has no hardware identity: " + run_id)
+        check_jittor_provenance(record, "suite:" + run_id)
     by_id = {}
     for case in scope["cases"] + scope.get("upstream_features", []):
         if case["id"] in by_id:
@@ -174,6 +204,12 @@ def check(scope, tasks, results, lock, compat, suites):
                           or results.get("example_runs", {}).get(run_id))
                 if not record or record.get("exit_code") != 0:
                     raise ValueError("bounded_pass needs a successful evidence record: " + case["id"] + "/" + device)
+                check_jittor_provenance(
+                    record,
+                    case["id"] + "/" + device,
+                    require_ownership=(device == "cuda"),
+                    require_zero_fallback=(device == "cuda"),
+                )
     if set(tasks) != {case.get("example") for case in by_id.values()}:
         raise ValueError("every case needs exactly one upstream example and vice versa")
     for path, title in tasks.items():
@@ -186,6 +222,7 @@ def record_suite(path, device, hardware, results, lock):
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("backend") != "jittor" or data.get("device") != device:
         raise ValueError("evidence backend/device differs from the claim")
+    check_jittor_provenance(data, "record-suite:" + device, require_ownership=True)
     if data.get("upstream_commit") != lock["commit"]:
         raise ValueError("evidence used a different upstream commit")
     if hardware and hardware != data.get("hardware"):
@@ -202,6 +239,7 @@ def record_case(path, case_id, device, hardware, scope, results, lock):
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("backend") != "jittor" or data.get("device") != device:
         raise ValueError("evidence backend/device differs from the claim")
+    check_jittor_provenance(data, case_id + ":" + device, require_ownership=True)
     if data.get("exit_code") != 0 or data.get("failed") or data.get("skipped"):
         raise ValueError("evidence has failures or skips; it cannot grant acceptance")
     if not data.get("nodes"):
@@ -227,6 +265,12 @@ def record_example(path, case_id, device, hardware, scope, results, lock, compat
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("kind") != "example" or data.get("device") != device:
         raise ValueError("example evidence device differs from the claim")
+    check_jittor_provenance(
+        data,
+        "example:" + case_id + ":" + device,
+        require_ownership=True,
+        require_zero_fallback=(device == "cuda"),
+    )
     if data.get("exit_code") != 0:
         raise ValueError("example evidence did not complete successfully")
     if data.get("upstream_commit") and data["upstream_commit"] != lock["commit"]:

@@ -1,675 +1,11 @@
 {
   "schema_version": 1,
   "host": {
-    "passed": 10,
+    "passed": 14,
     "skipped": 0,
     "command": "python tools/run_host_tests.py"
   },
-  "official_runs": {
-    "sequence-classification:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "suite": "examples/sequence_classification/peft_no_lora_accelerate.py",
-      "suites": {
-        "examples/sequence_classification/peft_no_lora_accelerate.py": []
-      },
-      "command": [
-        "/home/yizhang/envs/eco-diffusers/bin/python",
-        "examples/sequence_classification/peft_no_lora_accelerate.py",
-        "--model_name_or_path",
-        "hf-internal-testing/tiny-random-bert",
-        "--num_train_epochs",
-        "1",
-        "--per_device_train_batch_size",
-        "8",
-        "--per_device_eval_batch_size",
-        "8",
-        "--learning_rate",
-        "3e-4",
-        "--output_dir",
-        "/tmp/peft-sc"
-      ],
-      "exit_code": 0,
-      "nodes": [
-        "examples/sequence_classification/peft_no_lora_accelerate.py::run"
-      ],
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.4.dev0",
-        "transformers": "5.5.3",
-        "datasets": "3.6.0"
-      },
-      "recorded_at": "2026-11-19T10:48:46.218874+00:00",
-      "collected": 1,
-      "passed": 1,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "compat_note": "measured with the Jittor/jittor#18190 compat changes; the datasets torch formatter needed a hasattr guard because torchvision 0.29 removed VideoReader"
-    },
-    "feature-extraction:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "suite": "examples/feature_extraction/peft_lora_embedding_semantic_search.py",
-      "suites": {
-        "examples/feature_extraction/peft_lora_embedding_semantic_search.py": []
-      },
-      "command": [
-        "/home/yizhang/envs/eco-diffusers/bin/python",
-        "examples/feature_extraction/peft_lora_embedding_semantic_search.py",
-        "--model_name_or_path",
-        "hf-internal-testing/tiny-random-bert",
-        "--dataset_name",
-        "smangrul/amazon_esci",
-        "--per_device_train_batch_size",
-        "8",
-        "--per_device_eval_batch_size",
-        "8",
-        "--max_train_steps",
-        "2",
-        "--learning_rate",
-        "2e-5",
-        "--output_dir",
-        "/tmp/peft-fe"
-      ],
-      "exit_code": 0,
-      "nodes": [
-        "examples/feature_extraction/peft_lora_embedding_semantic_search.py::run"
-      ],
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.4.dev0",
-        "transformers": "5.5.3",
-        "datasets": "3.6.0"
-      },
-      "recorded_at": "2026-11-19T11:04:19.119721+00:00",
-      "collected": 1,
-      "passed": 1,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "compat_note": "measured with the Jittor/jittor#18190 compat changes; the datasets torch formatter needed a hasattr guard because torchvision 0.29 removed VideoReader"
-    },
-    "causal-language-modeling:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "5.5.3",
-        "datasets": "4.4.1",
-        "accelerate": "1.10.1"
-      },
-      "recorded_at": "2026-11-19T13:05:01.246418+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "suite": "causal_language_modeling notebooks",
-      "suites": {
-        "peft_prefix_tuning_clm.ipynb": [],
-        "peft_prompt_tuning_clm.ipynb": [],
-        "peft_ln_tuning_clm.ipynb": []
-      },
-      "command": [
-        "python run_notebook.py",
-        "examples/causal_language_modeling/{peft_prefix_tuning_clm,peft_prompt_tuning_clm,peft_ln_tuning_clm}.ipynb"
-      ],
-      "nodes": [
-        "peft_prefix_tuning_clm.ipynb::cells",
-        "peft_prompt_tuning_clm.ipynb::cells",
-        "peft_ln_tuning_clm.ipynb::cells"
-      ],
-      "collected": 3,
-      "passed": 3,
-      "compat_note": "three official Bloomz-560m notebooks (prefix tuning 17 cells, prompt tuning 15, LN tuning 12) run to exit 0 on an RTX 4090 under jittor-compat; no cell was skipped"
-    },
-    "shadow-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "5.5.3",
-        "datasets": "4.4.1",
-        "accelerate": "1.10.1"
-      },
-      "recorded_at": "2026-11-19T13:05:01.246418+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "suite": "examples/shadow_finetuning/shadow_finetuning.py",
-      "suites": {
-        "shadow_finetuning.py": []
-      },
-      "command": [
-        "/home/yizhang/envs/eco-diffusers/bin/python",
-        "examples/shadow_finetuning/shadow_finetuning.py",
-        "--base_model_name_or_path",
-        "hf-internal-testing/tiny-random-gpt2",
-        "--num_steps",
-        "2",
-        "--output_dir",
-        "/tmp/eco-peft/shadow"
-      ],
-      "nodes": [
-        "shadow_finetuning.py::train",
-        "shadow_finetuning.py::generate",
-        "shadow_finetuning.py::save_standalone"
-      ],
-      "collected": 3,
-      "passed": 3,
-      "compat_note": "official shadow fine-tuning workflow (train 69,232 adapter params for 2 steps, save adapter, shadow-only generation, save standalone DetachedShadowModel) exits 0 with a tiny GPT-2 substitute; the script's own defaults target Qwen3-8B"
-    },
-    "monteclora-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1",
-        "accelerate": "1.10.1"
-      },
-      "recorded_at": "2026-11-19T14:19:55.517551+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/monteclora_finetuning/sequence_classification_finetune_monteclora.py",
-      "suites": {
-        "sequence_classification_finetune_monteclora.py": []
-      },
-      "command": [
-        "python",
-        "examples/monteclora_finetuning/sequence_classification_finetune_monteclora.py",
-        "--base_model",
-        "FacebookAI/roberta-base",
-        "--batch_size",
-        "4",
-        "--num_epochs",
-        "1"
-      ],
-      "nodes": [
-        "sequence_classification_finetune_monteclora.py::train"
-      ],
-      "compat_note": "official MonteCLoRA GLUE/mrpc fine-tuning completes one epoch (train_runtime 132 s) and evaluates eval_accuracy 0.8358 / eval_f1 0.8801 on an RTX 4090"
-    },
-    "frod-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1",
-        "accelerate": "1.10.1"
-      },
-      "recorded_at": "2026-11-19T14:19:55.517551+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/frod_finetuning/frod_text_classification.py",
-      "suites": {
-        "frod_text_classification.py": []
-      },
-      "command": [
-        "python",
-        "examples/frod_finetuning/frod_text_classification.py",
-        "--model_name_or_path",
-        "google-bert/bert-base-uncased",
-        "--dataset_name",
-        "nyu-mll/glue",
-        "--num_train_epochs",
-        "1",
-        "--per_device_train_batch_size",
-        "4"
-      ],
-      "nodes": [
-        "frod_text_classification.py::train"
-      ],
-      "compat_note": "official FROD text-classification fine-tuning completes one epoch (train_loss 0.816, 681 s) on an RTX 4090"
-    },
-    "sft:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1",
-        "accelerate": "1.10.1"
-      },
-      "recorded_at": "2026-11-19T14:19:55.517551+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/sft/train.py",
-      "suites": {
-        "train.py": []
-      },
-      "command": [
-        "python",
-        "examples/sft/train.py",
-        "--model_name_or_path",
-        "hf-internal-testing/tiny-random-gpt2",
-        "--dataset_name",
-        "timdettmers/openassistant-guanaco",
-        "--use_peft_lora",
-        "--lora_target_modules",
-        "c_attn",
-        "--max_length",
-        "128",
-        "--num_train_epochs",
-        "1"
-      ],
-      "nodes": [
-        "train.py::train"
-      ],
-      "compat_note": "official trl-based SFT script with a LoRA adapter completes one epoch (train_loss 6.812, 163 s) on an RTX 4090; trl 0.16.1 installed over transformers 4.56.2"
-    },
-    "hira-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1",
-        "accelerate": "1.10.1"
-      },
-      "recorded_at": "2026-11-19T14:19:55.517551+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/hira_finetuning/hira_finetuning.py",
-      "suites": {
-        "hira_finetuning.py": []
-      },
-      "command": [
-        "python",
-        "examples/hira_finetuning/hira_finetuning.py",
-        "--base_model",
-        "hf-internal-testing/tiny-random-gpt2",
-        "--data_path",
-        "yahma/alpaca-cleaned",
-        "--batch_size",
-        "1",
-        "--num_epochs",
-        "1",
-        "--cutoff_len",
-        "64",
-        "--val_set_size",
-        "4",
-        "--hira_target_modules",
-        "c_attn",
-        "--dtype",
-        "float32"
-      ],
-      "nodes": [
-        "hira_finetuning.py::train"
-      ],
-      "compat_note": "official HiRA fine-tuning template completes one epoch (train_loss 6.380, 687 s) with a tiny GPT-2 substitute on an RTX 4090"
-    },
-    "glora-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/glora_finetuning/glora_finetuning.py",
-      "suites": {
-        "glora_finetuning.py": []
-      },
-      "nodes": [
-        "glora_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/glora_finetuning/glora_finetuning.py"
-      ],
-      "compat_note": "official glora_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.21926777638666"
-    },
-    "delora-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/delora_finetuning/delora_finetuning.py",
-      "suites": {
-        "delora_finetuning.py": []
-      },
-      "nodes": [
-        "delora_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/delora_finetuning/delora_finetuning.py"
-      ],
-      "compat_note": "official delora_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.38968563079834"
-    },
-    "gralora-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/gralora_finetuning/gralora_finetuning.py",
-      "suites": {
-        "gralora_finetuning.py": []
-      },
-      "nodes": [
-        "gralora_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/gralora_finetuning/gralora_finetuning.py"
-      ],
-      "compat_note": "official gralora_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.39658260345459"
-    },
-    "randlora-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/randlora_finetuning/randlora_finetuning.py",
-      "suites": {
-        "randlora_finetuning.py": []
-      },
-      "nodes": [
-        "randlora_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/randlora_finetuning/randlora_finetuning.py"
-      ],
-      "compat_note": "official randlora_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.396608352661133"
-    },
-    "peanut-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/peanut_finetuning/peanut_finetuning.py",
-      "suites": {
-        "peanut_finetuning.py": []
-      },
-      "nodes": [
-        "peanut_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/peanut_finetuning/peanut_finetuning.py"
-      ],
-      "compat_note": "official peanut_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.39658260345459"
-    },
-    "lily-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/lily_finetuning/lily_finetuning.py",
-      "suites": {
-        "lily_finetuning.py": []
-      },
-      "nodes": [
-        "lily_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/lily_finetuning/lily_finetuning.py"
-      ],
-      "compat_note": "official lily_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.39658260345459"
-    },
-    "deft-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/deft_finetuning/deft_finetuning.py",
-      "suites": {
-        "deft_finetuning.py": []
-      },
-      "nodes": [
-        "deft_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/deft_finetuning/deft_finetuning.py"
-      ],
-      "compat_note": "official deft_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.396631240844727"
-    },
-    "supertuning-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/supertuning_finetuning/supertuning_finetuning.py",
-      "suites": {
-        "supertuning_finetuning.py": []
-      },
-      "nodes": [
-        "supertuning_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/supertuning_finetuning/supertuning_finetuning.py"
-      ],
-      "compat_note": "official supertuning_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 10.396636962890625"
-    },
-    "road-finetuning:cuda": {
-      "schema_version": 1,
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
-      "upstream_version": "v0.21.3",
-      "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "peft": "0.21.3",
-        "transformers": "4.56.2",
-        "datasets": "4.4.1"
-      },
-      "recorded_at": "2026-11-19T15:03:15.269048+00:00",
-      "exit_code": 0,
-      "failed": 0,
-      "skipped": 0,
-      "errors": 0,
-      "collected": 1,
-      "passed": 1,
-      "suite": "examples/road_finetuning/road_finetuning.py",
-      "suites": {
-        "road_finetuning.py": []
-      },
-      "nodes": [
-        "road_finetuning.py::train"
-      ],
-      "command": [
-        "python",
-        "examples/road_finetuning/road_finetuning.py"
-      ],
-      "compat_note": "official road_finetuning.py completes one epoch on an RTX 4090 with a tiny model substitute; final train_loss 5.715515613555908"
-    }
-  },
+  "official_runs": {},
   "suites": {
     "smoke:ascend": {
       "schema_version": 1,
@@ -909,6 +245,1804 @@
       },
       "adapter_sha256": "0c55081055543d34e4099c98e00a6397d376af740b081b68c0c7c02576b8b90c",
       "log_sha256": "f6f2134519afc741af1c54cef3523bec42a49e22b6f64a75078aaa88d46b48a5"
+    },
+    "example:unilora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/unilora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/unilora_finetuning/unilora_finetuning.py",
+        "--base_model_name_or_path",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "stanfordnlp/imdb",
+        "--dataset_split",
+        "train[:1%]",
+        "--max_steps",
+        "2",
+        "--per_device_train_batch_size",
+        "1",
+        "--report_to",
+        "none",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193250",
+      "training_steps": 2,
+      "train_loss": 10.352476119995117,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 59689472,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "ae51441b40ebea669b8ffb6ac5139e7f63950085cc1fb474ccc2230ddce941a4",
+      "adapter_checkpoint_sha256": "3613e8bbe926fe5683ea7f7ba76fba2c1a817d354c75068f51cae8b6c9ae7d70",
+      "scope": {
+        "zh": "单张 RTX 4090，使用 tiny-random-LlamaForCausalLM 与 IMDB 训练集前 1%，执行 UniLoRA 上游脚本 2 步并保存 adapter。训练 loss 10.3525，后端回退 0 次。",
+        "en": "The upstream UniLoRA script completed two training steps and saved the adapter on one RTX 4090 with tiny-random-LlamaForCausalLM and the first 1% of the IMDB training split. Training loss was 10.3525 with zero backend fallback attempts."
+      }
+    },
+    "example:mica-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/mica_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/mica_finetuning/mica_finetuning.py",
+        "--base_model_name_or_path",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "stanfordnlp/imdb",
+        "--dataset_split",
+        "train[:1%]",
+        "--max_steps",
+        "2",
+        "--per_device_train_batch_size",
+        "1",
+        "--report_to",
+        "none",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193250",
+      "training_steps": 2,
+      "train_loss": 10.3524751663208,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 58253824,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "6032eef69b7f5c47c35182b682d20931852e79c8dc3e9bd04ce66d8df2be0ccb",
+      "adapter_checkpoint_sha256": "96a941c70caed07746a8abf7fb01b8223c927c628a98fd076cd4c2f907c4e540",
+      "scope": {
+        "zh": "单张 RTX 4090，使用 tiny-random-LlamaForCausalLM 与 IMDB 训练集前 1%，执行 MICA 上游脚本 2 步并保存 adapter。训练 loss 10.3525，后端回退 0 次。",
+        "en": "The upstream MICA script completed two training steps and saved the adapter on one RTX 4090 with tiny-random-LlamaForCausalLM and the first 1% of the IMDB training split. Training loss was 10.3525 with zero backend fallback attempts."
+      }
+    },
+    "example:kasa-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/kasa_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/kasa_finetuning/kasa_finetuning.py",
+        "--base_model_name_or_path",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "stanfordnlp/imdb",
+        "--dataset_split",
+        "train[:1%]",
+        "--max_steps",
+        "2",
+        "--per_device_train_batch_size",
+        "1",
+        "--report_to",
+        "none",
+        "--output_dir",
+        "OUTPUT_DIR",
+        "--lora_r",
+        "4"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193250",
+      "training_steps": 2,
+      "train_loss": 10.367057800292969,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 58211328,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "eb02b01d33f948a0afb15498dcfbc8ede868244410d39ee80c91646cc0a24f83",
+      "adapter_checkpoint_sha256": "bba5b0c10fe997ab06b55bc55d51c6ba4fc75e13261d5c75c3f205221b8bee30",
+      "scope": {
+        "zh": "单张 RTX 4090，使用 tiny-random-LlamaForCausalLM 与 IMDB 训练集前 1%，执行 KaSA 上游脚本 2 步并保存 adapter。训练 loss 10.3671，后端回退 0 次。",
+        "en": "The upstream KaSA script completed two training steps and saved the adapter on one RTX 4090 with tiny-random-LlamaForCausalLM and the first 1% of the IMDB training split. Training loss was 10.3671 with zero backend fallback attempts."
+      }
+    },
+    "example:alora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/alora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/alora_finetuning/alora_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_ALPACA_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--val_set_size",
+        "4",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--lora_target_modules",
+        "q_proj",
+        "--device",
+        "cuda",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193326",
+      "training_steps": 2,
+      "train_loss": 10.388104438781738,
+      "verified_cuda_phase": "training and generation",
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 17721856,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "785c9d514d57085362acd616587715c223d97a0945e6bceddbaf39f690b9aef2",
+      "adapter_checkpoint_sha256": "aa2eac6e975d3e96e133b062ac729fe896a84e1bc13cc15ebe057f5478073ba0",
+      "fixture_sha256": {
+        "test.json": "3e94481e1828305c983152ff1248d5b6bfe40123728c7a29755a3300c244253f",
+        "train.json": "5c82ce8851c91f85162ec1b36869dbe552f624d221935734d89b9d868a300e2e"
+      },
+      "scope": {
+        "zh": "单张 RTX 4090 上完成上游 ALoRA 两步训练并保存适配器。使用 tiny-random-LlamaForCausalLM 与 24 条本地训练样本。同一适配器在上游 model_inference 中完成 CUDA 生成。模型、输入 token、生成 token 均在 CUDA，两个阶段后端回退均为 0。",
+        "en": "The upstream ALoRA script completed two training steps on one RTX 4090 and saved the adapter using tiny-random-LlamaForCausalLM and a 24-row local training fixture. The upstream model_inference entry point generated with the same adapter and CUDA as the default device. The model, input tokens and generated tokens were on CUDA. Both phases recorded zero backend fallback attempts."
+      },
+      "original_script_generation_phase": "default CPU placement",
+      "final_generation_phase": "verified CUDA placement with the saved adapter",
+      "generation_run": {
+        "upstream_entry": "examples/alora_finetuning/alora_finetuning.py::model_inference",
+        "wrapper": "alora-inference-placement.py",
+        "default_device": "cuda:0",
+        "tensor_placement": {
+          "base_model": "cuda",
+          "input_ids": "cuda",
+          "generated_tokens": "cuda"
+        },
+        "slurm_job_id": "193355",
+        "peak_cuda_bytes": 6180864,
+        "backend_fallback_attempts": 0,
+        "log_sha256": "5d86aeee07d659a6dbd89621841beb3d08d5274a8a0b370a7679a2e54cafea24"
+      }
+    },
+    "example:cpt-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/cpt_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "entry": "examples/cpt_finetuning/cpt_train_and_inference.ipynb",
+      "exit_code": 0,
+      "slurm_job_id": "193355",
+      "model_repository": "bigscience/bloom-1b7",
+      "model_revision": "cc72a88036c2fb937d65efeacc57a0c2ef5d6fe5",
+      "dataset": "glue/sst2",
+      "training_steps": 500,
+      "epochs": 5,
+      "training_loss": 0.09787586641311645,
+      "evaluation_mode": "notebook quick_review",
+      "evaluation_rows": 100,
+      "evaluation_accuracy_percent": 88.0,
+      "notebook_executed_cells": [
+        "d6KZ5REDrFiM",
+        "Y0pETNFBl963",
+        "STK5N0LJrZmA",
+        "C3oq4lDDrcUf",
+        "yXoBN6EwTmNX",
+        "icJb6-Uqrf8p",
+        "aef03bbd5d86d3d8",
+        "17ac445134919a39",
+        "b0fac840f060e3aa",
+        "1a865c2ad2dc7218",
+        "48e7d976e6e01212"
+      ],
+      "notebook_sha256": "bc274b28d12a8cc005a3d894b0c665dbb62ed895c802e4cd6926bf37e4bb576a",
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 5457240576,
+      "run_log_sha256": "238b02c13ea94fbc7bd199664e6c7f2db3ea95536a77aa0d600c415130f37204",
+      "scope": {
+        "zh": "单张 RTX 4090 上执行原始 CPT notebook 的 11 个代码单元。使用 BLOOM-1b7 和 SST-2 完成原配方的五轮共 500 步训练，并在 notebook 的 quick_review 配置下评估前 100 条验证样本，得到 88.0% 准确率。后端回退 0 次。",
+        "en": "The unchanged CPT notebook completed all 11 code cells on one RTX 4090. The original BLOOM-1b7 and SST-2 recipe ran five epochs and 500 training steps. The notebook's quick_review setting evaluated the first 100 validation examples with 88.0% accuracy. Zero backend fallback attempts were recorded."
+      }
+    },
+    "example:gralora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/gralora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/gralora_finetuning/gralora_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--device",
+        "cuda",
+        "--val_set_size",
+        "4",
+        "--gralora_target_modules",
+        "q_proj",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193734",
+      "training_steps": 4,
+      "train_loss": 10.39635944366455,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 17649664,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "ef90e2632a9a8ad14c411e7201b6b77697f28fea23815ea1da11d798b7612084",
+      "adapter_checkpoint_sha256": "32a1ed3e3870d5ef5f7baeba88fc8cf4351e0d203014c2a12b8dd5429a1cd13b",
+      "adapter_tensor_count": 4,
+      "updated_initially_zero_tensors": [
+        "base_model.model.model.layers.0.self_attn.q_proj.gralora_B",
+        "base_model.model.model.layers.1.self_attn.q_proj.gralora_B"
+      ],
+      "tensorboard_event_sha256": "b621189c886bf089c3098be12cf5b328ded74a414178713332216cc6106128de",
+      "scope": {
+        "zh": "官方 GraLoRA 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、四步。保存的 adapter 权重均为有限值，初始为零的参数发生更新，loss 10.3964，后端回退 0 次。",
+        "en": "The official GraLoRA script completed one four-step epoch on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite, zero-initialized parameters changed, and training loss was 10.3964, with zero backend fallback."
+      }
+    },
+    "example:randlora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/randlora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/randlora_finetuning/randlora_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--device",
+        "cuda",
+        "--val_set_size",
+        "4",
+        "--randlora_target_modules",
+        "q_proj",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193734",
+      "training_steps": 4,
+      "train_loss": 10.396489143371582,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 12662784,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "228c23fdc5aae778e7285154960df8a668f3ba1b74b8f35da407f0065cc2f453",
+      "adapter_checkpoint_sha256": "6da8d401dc581751932f30fddf17cd3e342e80d46b5d564533e4adb15799b0db",
+      "adapter_tensor_count": 6,
+      "updated_initially_zero_tensors": [
+        "base_model.model.model.layers.0.self_attn.q_proj.randlora_lambda",
+        "base_model.model.model.layers.1.self_attn.q_proj.randlora_lambda"
+      ],
+      "tensorboard_event_sha256": "559bc449820ff15d6ace702f5397dd99c7949291f6731ae006e83fd6c3adf0ba",
+      "scope": {
+        "zh": "官方 RandLoRA 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、四步。保存的 adapter 权重均为有限值，初始为零的参数发生更新，loss 10.3965，后端回退 0 次。",
+        "en": "The official RandLoRA script completed one four-step epoch on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite, zero-initialized parameters changed, and training loss was 10.3965, with zero backend fallback."
+      }
+    },
+    "example:peanut-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/peanut_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/peanut_finetuning/peanut_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--device",
+        "cuda",
+        "--val_set_size",
+        "4",
+        "--peanut_target_modules",
+        "q_proj",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193734",
+      "training_steps": 4,
+      "optimizer_steps": 3,
+      "train_loss": 10.39635944366455,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 17669120,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "d7242a423ce9a788bb6cd53e83d5bb8fc0d3d94ae582070734da8a75ebe70381",
+      "adapter_checkpoint_sha256": "0754ebd9379461f711829ff974e685ab96b0cb25d91fbbfcdfcf107e5c582c7c",
+      "adapter_tensor_count": 4,
+      "updated_initially_zero_tensors": [
+        "base_model.model.model.layers.0.self_attn.q_proj.peanut_B.weight",
+        "base_model.model.model.layers.1.self_attn.q_proj.peanut_B.weight"
+      ],
+      "tensorboard_event_sha256": "b332c69059c46bdce3304595b993eecd72f9353038d4b3c5983474367065a27b",
+      "scope": {
+        "zh": "官方 Peanut 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、4 次迭代，优化器更新 3 次。保存的 adapter 权重均为有限值，loss 10.3964，后端回退 0 次。",
+        "en": "The official Peanut script completed one epoch, 4 reported steps, and 3 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.3964, with zero backend fallback."
+      }
+    },
+    "example:lily-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/lily_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/lily_finetuning/lily_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--device",
+        "cuda",
+        "--val_set_size",
+        "4",
+        "--lily_target_modules",
+        "q_proj",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193734",
+      "training_steps": 4,
+      "optimizer_steps": 3,
+      "train_loss": 10.39635944366455,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 17734656,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "394a4b710b812f154be968ed329a01733c4baf0015072135ea0cff476e1bc145",
+      "adapter_checkpoint_sha256": "a9441d03151e6ff7e8641ed445c597ffc910c9d7bd19c213c9a36af730fba47b",
+      "adapter_tensor_count": 6,
+      "updated_initially_zero_tensors": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lily_B.weight",
+        "base_model.model.model.layers.1.self_attn.q_proj.lily_B.weight"
+      ],
+      "tensorboard_event_sha256": "7186f8e3dc8c83d761b52eb225058b4fba59cf8d7556c85fd4f5d10bd7a1a9e7",
+      "scope": {
+        "zh": "官方 Lily 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、4 次迭代，优化器更新 3 次。保存的 adapter 权重均为有限值，loss 10.3964，后端回退 0 次。",
+        "en": "The official Lily script completed one epoch, 4 reported steps, and 3 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.3964, with zero backend fallback."
+      }
+    },
+    "example:deft-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/deft_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/deft_finetuning/deft_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--device",
+        "cuda",
+        "--val_set_size",
+        "4",
+        "--target_modules",
+        "q_proj",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193734",
+      "training_steps": 4,
+      "optimizer_steps": 4,
+      "train_loss": 10.396498680114746,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 12683264,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "bcd74217c71b02803d579b01cad34e2e8a8c7b5955d520be8c1f11d4f074f17d",
+      "adapter_checkpoint_sha256": "7cf232d91f2d3e727abc12a5dd45feffd37ec65f77744e7da44839d4f8464cb1",
+      "adapter_tensor_count": 4,
+      "updated_initially_zero_tensors": [],
+      "tensorboard_event_sha256": "a8f34d71a47bb195dd543d8bc3e1b1e3d85fffd1958e6f50cc7a021056d8618e",
+      "scope": {
+        "zh": "官方 DEFT 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、4 次迭代，优化器更新 4 次。保存的 adapter 权重均为有限值，loss 10.3965，后端回退 0 次。",
+        "en": "The official DEFT script completed one epoch, 4 reported steps, and 4 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.3965, with zero backend fallback."
+      }
+    },
+    "example:glora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/glora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/glora_finetuning/glora_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--device_map",
+        "cuda:0",
+        "--dtype",
+        "float32",
+        "--val_set_size",
+        "4",
+        "--glora_target_modules",
+        "q_proj",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193734",
+      "training_steps": 52,
+      "optimizer_steps": 52,
+      "train_loss": 10.40702115572416,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 10487808,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "c80c9450c7ecbab5c1b1ce117c55a0a152ee7ac7fce01853959995918a3c7b3b",
+      "adapter_checkpoint_sha256": "da72f6ee53312881fad4fcdddac88b046630c09a26525350af7634b8e7e7e521",
+      "adapter_tensor_count": 14,
+      "updated_initially_zero_tensors": [
+        "base_model.model.model.layers.0.self_attn.q_proj.glora_B.Xd",
+        "base_model.model.model.layers.1.self_attn.q_proj.glora_B.Xd"
+      ],
+      "tensorboard_event_sha256": "5511decda07e04f6ecae1461ff3a81555a07eace9b76054c63f8052380bd58a4",
+      "scope": {
+        "zh": "官方 GLoRA 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、52 次迭代，优化器更新 52 次。保存的 adapter 权重均为有限值，loss 10.4070，后端回退 0 次。",
+        "en": "The official GLoRA script completed one epoch, 52 reported steps, and 52 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.4070, with zero backend fallback."
+      }
+    },
+    "example:hira-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/hira_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/hira_finetuning/hira_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--device_map",
+        "cuda:0",
+        "--dtype",
+        "float32",
+        "--val_set_size",
+        "4",
+        "--hira_target_modules",
+        "q_proj",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193734",
+      "training_steps": 52,
+      "optimizer_steps": 52,
+      "train_loss": 10.407023503230167,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 10492928,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "712c79aa7cd2587d6bffc736ab3c63041cb903cbfe93b7164946900b67b0a190",
+      "adapter_checkpoint_sha256": "eff1e11e48d06cabb1180739c55527a9eadcc075aea6ddc0e6967ba7096a37d4",
+      "adapter_tensor_count": 4,
+      "updated_initially_zero_tensors": [
+        "base_model.model.model.layers.0.self_attn.q_proj.hira_B",
+        "base_model.model.model.layers.1.self_attn.q_proj.hira_B"
+      ],
+      "tensorboard_event_sha256": "c6cfba83335ec9f016102ef8168fd9cb33dc1cec758609e58e889a5a184cee25",
+      "scope": {
+        "zh": "官方 HiRA 脚本以 tiny Llama 和 56 条训练、8 条测试的合成输入在 RTX 4090 上完成一轮、52 次迭代，优化器更新 52 次。保存的 adapter 权重均为有限值，loss 10.4070，后端回退 0 次。",
+        "en": "The official HiRA script completed one epoch, 52 reported steps, and 52 optimizer updates on an RTX 4090 with tiny Llama and a synthetic 56-train/8-test fixture. The adapter tensors were finite and the reported training loss was 10.4070, with zero backend fallback."
+      }
+    },
+    "example:token-classification:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/token_classification",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "NOTEBOOK_RUNNER",
+        "examples/token_classification/peft_lora_ner.ipynb"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193474",
+      "training_steps": 2195,
+      "train_loss": 0.08995735368315885,
+      "eval_f1": 0.9143281611092771,
+      "eval_accuracy": 0.982795667274975,
+      "epochs": 5,
+      "local_adapter_reloaded": true,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 4263992320,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "57857b0eda359c118995ecb9c7f4724cd509b3daec50409ed90403d811957cd5",
+      "upstream_notebook_sha256": "137ab95e93e441ebfb1dbe4bb1326986287127b9eafc2864e585d83785f0685d",
+      "executed_notebook_sha256": "0d284535ec58e2d4f32a382eca1c12b5aeab5479e8b72a208b6efbc6da31dbb9",
+      "adapter_checkpoint_sha256": "be5dbfb7eefeb1538adc8799349a72fc4f20e677c254915145fb1fb0d0f750b8",
+      "scope": {
+        "zh": "固定 Jittor 版本在 RTX 4090 上运行官方 BERT LoRA NER notebook，使用完整 CoNLL-2003 数据，完成 5 轮、2195 步，验证 F1 0.9143。adapter 权重均为有限值，已本地重载并在 CUDA 上得到实体识别结果。跳过 Hub 登录和上传，后端回退 0 次。",
+        "en": "On the pinned Jittor version, the upstream BERT LoRA NER notebook ran on an RTX 4090 with the complete CoNLL-2003 dataset. Five epochs and 2195 steps finished with validation F1 0.9143. The saved adapter was finite, reloaded locally, and produced a CUDA entity prediction. Hub login and upload were skipped. Backend fallback was zero."
+      }
+    },
+    "example:road-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/road_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/road_finetuning/road_finetuning.py",
+        "--base_model",
+        "LOCAL_OPT125M_SAFETENSORS",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--batch_size",
+        "1",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--eval_step",
+        "1000",
+        "--save_step",
+        "1000",
+        "--device",
+        "cuda",
+        "--val_set_size",
+        "4",
+        "--road_target_modules",
+        "q_proj",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "193736",
+      "training_steps": 4,
+      "optimizer_steps": 3,
+      "train_loss": 5.713179588317871,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 792575488,
+      "backend_fallback_attempts": 0,
+      "model_conversion": {
+        "model": "facebook/opt-125m",
+        "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+        "tensor_count": 197,
+        "original_sha256": "2d74da6615135c58cf3cf9ad4cb11e7c613ff9e55fe658a47ab83b6c8d1174a9",
+        "safetensors_sha256": "e7caa0f83eba7af77859f99258a69b98c1894f4ca0721d34b5e22c101fe99cbb"
+      },
+      "run_log_sha256": "8e9c6c77f4c81ade552c23f86474b804770a1d47757580b99ebbf1b647625db5",
+      "adapter_checkpoint_sha256": "e40b3a85fc5b4095937c3a58eabbd3be320b177e1edcfdc6854f5aa031fbd430",
+      "scope": {
+        "zh": "固定 Jittor 版本和 RTX 4090 上，原 RoAD 脚本使用逐字节核验的 OPT-125M safetensors 转换及 56 条训练、8 条测试的合成输入，完成一轮、4 次迭代和 3 次优化器更新。adapter 和优化器状态为有限值，loss 5.7132，回退 0 次。",
+        "en": "On the pinned Jittor version and an RTX 4090, the original RoAD script completed one epoch, four reported steps, and three optimizer updates using the byte-verified OPT-125M safetensors conversion and synthetic 56-train/8-test inputs. The adapter and optimizer tensors were finite. Training loss was 5.7132, and backend fallback was zero."
+      }
+    },
+    "example:shadow-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_path": "examples/shadow_finetuning",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "slurm_job_id": "193936",
+      "exit_code": 0,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 7211008,
+      "run_log_sha256": "32897ec30cc735c487f9c4576ed7230c02ad012e9fd057bfcaec45ec5277a1f3",
+      "training_steps": 2,
+      "step_losses": [
+        7.2553,
+        7.2393
+      ],
+      "output_sha256": [
+        "012d4d54c0898521ca9673ffeb32a59f82ac74952a548398ceae0aed83c97e7f",
+        "cdc07216e22db4359479b266b253e0294fdfb36294b12f8761dc67411eb60bef"
+      ],
+      "scope": {
+        "zh": "固定 Jittor 在 RTX 4090 以 tiny GPT-2 运行原 Shadow 脚本，完成两步、保存并本地重载 adapter、运行 shadow-only 生成并导出独立模型。两份权重全部为有限值，后端回退 0 次。",
+        "en": "The original Shadow script ran on pinned Jittor and an RTX 4090 with tiny GPT-2. It completed two steps, saved and locally reloaded the adapter, ran shadow-only generation, and saved the standalone model. Both checkpoints were finite, with zero backend fallback."
+      }
+    },
+    "example:feature-extraction:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_path": "examples/feature_extraction",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "slurm_job_id": "193936",
+      "exit_code": 0,
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 10014208,
+      "run_log_sha256": "c395ac2c69cb65248eeaa2b5f5f2596d34b74349596bbbb0c642cafb7ab5f481",
+      "training_steps": 2,
+      "eval_roc_auc": 0.5580398521730271,
+      "changed_tensors": 85,
+      "model_revision": "f171d7baecaf37b5da5a3616d8833b9969753535",
+      "model_checkpoint_sha256": "b8c561b07b4647c820655d2277f92cdac1bb9ecd08dda8984a1b266cf738821d",
+      "scope": {
+        "zh": "固定 Jittor 在 RTX 4090 以 tiny BERT 和缓存的 Amazon ESCI 数据运行官方语义检索脚本的默认全参数分支。完成两步和验证，ROC AUC 0.5580。权重为有限值，85 个张量与初始值不同，后端回退 0 次。",
+        "en": "The official semantic search script's default full-parameter branch ran on pinned Jittor and an RTX 4090 with tiny BERT and cached Amazon ESCI. It completed two steps and validation with ROC AUC 0.5580. Saved tensors were finite, 85 changed from initialization, and fallback was zero."
+      }
+    },
+    "example:sequence-classification:cuda": {
+      "kind": "example",
+      "device": "cuda",
+      "backend": "jittor",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_path": "examples/sequence_classification",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "194520",
+      "training_steps": 459,
+      "epoch": 1,
+      "evaluation": {
+        "accuracy": 0.6838235294117647,
+        "f1": 0.8122270742358079
+      },
+      "adapter_type": "P_TUNING",
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 33812480,
+      "run_log_sha256": "4065eb7496a7d5991c995f8ca6903ed0708eda1914deb00e9f285b16714ea26c",
+      "adapter_checkpoint_sha256": "6b05e501cc62c4f334f5ea3dcdfc0d67cf228e4ba8863a2cdfd2bc3292835b0c",
+      "scope": {
+        "zh": "固定 Jittor 在 RTX 4090 运行原 Accelerate P-Tuning 分类脚本，使用 tiny BERT 和完整 GLUE MRPC，完成一轮、459 个训练批次和 51 个验证批次。F1 0.8122，准确率 0.6838。保存的 prompt adapter 和分类头为有限值，后端回退 0 次。",
+        "en": "The original Accelerate P-Tuning classification script ran on pinned Jittor and RTX 4090 with tiny BERT and full GLUE MRPC. It completed one epoch with 459 training and 51 validation batches, F1 0.8122, and accuracy 0.6838. The saved prompt adapter and classifier tensors were finite, with zero backend fallback."
+      }
+    },
+    "example:causal-language-modeling:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_path": "examples/causal_language_modeling",
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "194534",
+      "model": {
+        "id": "bigscience/bloomz-560m",
+        "revision": "a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05"
+      },
+      "data": {
+        "id": "ought/raft",
+        "config": "twitter_complaints",
+        "splits": {
+          "train": {
+            "count": 50,
+            "sha256": "b5da9b5ac88c907c3d407cfb561cccc65250cb63887943c0d339a630e0ef1bb5",
+            "revision": "c06c6b7f7ed6f6feba40b0e4acd51f5369ca676e"
+          },
+          "test": {
+            "count": 3399,
+            "sha256": "1604b3715c0d58f26606a908211c1ac4b615d41df94508bbac0bccefe5a815e8",
+            "revision": "c06c6b7f7ed6f6feba40b0e4acd51f5369ca676e"
+          }
+        },
+        "notebook_validation_split": "train"
+      },
+      "runtime_adjustments": [
+        "read the same cached Parquet files locally",
+        "run dataset mapping in the training process",
+        "assert CUDA device"
+      ],
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 8994741760,
+      "notebooks": {
+        "prefix": {
+          "notebook": "peft_prefix_tuning_clm.ipynb",
+          "upstream_notebook_sha256": "4f675e5ed3bc30afd91d735ae3ba28a3e1e7dea500656db850b27360f446d287",
+          "executed_notebook_sha256": "0c79970847aab85451de9f570443f9643f572680b4fe656f96fbdcfcbb242799",
+          "run_log_sha256": "c2c71d4baf84f51f394e6fa729d29e2dcdb88f803bc20032899a45b43959a050",
+          "executed_code_cells": 17,
+          "epochs": 50,
+          "train_batches": 350,
+          "validation_batches": 350,
+          "final_train_loss": 0.0164180938154459,
+          "final_validation_loss": 8.301507477881387e-05,
+          "adapter_type": "PREFIX_TUNING",
+          "finite_adapter_tensors": 1,
+          "adapter_checkpoint_sha256": "588504dfbaaa1e0bc6a951894e6b4d574348920418365c6ba03e45c591f7882a",
+          "generations_before_and_after_adapter_reload": 2,
+          "peak_cuda_bytes": 8994741760,
+          "fallback_attempts": 0
+        },
+        "prompt": {
+          "notebook": "peft_prompt_tuning_clm.ipynb",
+          "upstream_notebook_sha256": "ac2efc4db3a53ee9582c0789bc4b812644921c16ce9f310bec1103bdf17fbf13",
+          "executed_notebook_sha256": "c27a8db2af63f286a15c918388a515e7c3083001da313ea8297ae02055059e9a",
+          "run_log_sha256": "ff7537bc21489534c5804a245a3a6f84c426bf2e85e7cda4118716d409ee1b36",
+          "executed_code_cells": 15,
+          "epochs": 50,
+          "train_batches": 350,
+          "validation_batches": 350,
+          "final_train_loss": 0.009719235822558403,
+          "final_validation_loss": 0.01039870548993349,
+          "adapter_type": "PROMPT_TUNING",
+          "finite_adapter_tensors": 1,
+          "adapter_checkpoint_sha256": "e85a503b81c430232765806cec07d2c6399f852b579b60d07f1708185c410542",
+          "generations_before_and_after_adapter_reload": 2,
+          "peak_cuda_bytes": 8977234944,
+          "fallback_attempts": 0
+        },
+        "ln": {
+          "notebook": "peft_ln_tuning_clm.ipynb",
+          "upstream_notebook_sha256": "782990a8e430e18fd06932a0bee3dd749f71b18e5761acae4ee0396df40d60b0",
+          "executed_notebook_sha256": "1b8007fc76ca879890c71831da0d8abbb0ebc7826a7d51ed7e7aa7a49fa89a6f",
+          "run_log_sha256": "1b82bc2b625fd090f33e85cc811674aa9837b99d6a29b18dd4e04678efbe2809",
+          "executed_code_cells": 12,
+          "epochs": 50,
+          "train_batches": 350,
+          "validation_batches": 350,
+          "final_train_loss": 2.3206075638881885e-05,
+          "final_validation_loss": 2.511342245270498e-05,
+          "adapter_type": "LN_TUNING",
+          "finite_adapter_tensors": 98,
+          "adapter_checkpoint_sha256": "e6d0d1749f3bdb1e5fa95b71d491de3b1a5ef335e9c625cb5f615d6b9ff5d54d",
+          "generations_before_and_after_adapter_reload": 2,
+          "peak_cuda_bytes": 8968231936,
+          "fallback_attempts": 0,
+          "pretrained_layernorm_tensors_changed": 98
+        }
+      },
+      "scope": {
+        "zh": "固定 Jittor 在 RTX 4090 上运行 BLOOMZ-560m 和 RAFT Twitter Complaints 的三个官方 notebook。Prefix、Prompt 和 LayerNorm Tuning 各完成 50 轮及 350 个训练批次，按原 notebook 在训练集上执行验证，并各完成 adapter 本地保存、重载和生成。训练进程使用原始 Parquet 的本地缓存，保存的 adapter 均为有限值，CUDA 回退 0 次。",
+        "en": "Pinned Jittor ran the three BLOOMZ-560m and RAFT Twitter Complaints notebooks on an RTX 4090. Prefix, Prompt and LayerNorm Tuning each completed 50 epochs and 350 training batches. The notebooks use the training split for validation. Each saved and reloaded a finite adapter and generated locally. Data mapping read the original cached Parquet files in the training process, with zero CUDA fallback."
+      }
+    },
+    "example:dora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/dora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "tensorboardX": "2.6.4"
+      },
+      "command": [
+        "python",
+        "examples/dora_finetuning/dora_finetuning.py",
+        "--base_model",
+        "hf-internal-testing/tiny-random-LlamaForCausalLM",
+        "--data_path",
+        "LOCAL_FIXTURE",
+        "--num_epochs",
+        "1",
+        "--cutoff_len",
+        "64",
+        "--device",
+        "cuda",
+        "--use_dora",
+        "--lora_r",
+        "4",
+        "--lora_target_modules",
+        "q_proj",
+        "--batch_size",
+        "1",
+        "--val_set_size",
+        "4",
+        "--eval_step",
+        "1",
+        "--save_step",
+        "4",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "194547",
+      "fixture": {
+        "train": {
+          "rows": 56,
+          "sha256": "c374c883ba6c794e6e2f6d57b3bcd433d72468923f6881fe01fcb851f0a07dc9"
+        },
+        "test": {
+          "rows": 8,
+          "sha256": "cb2cb04fc4a072241d7a90558467e50b53b9975d23d8dbbec31882423c303580"
+        }
+      },
+      "model_revision": "9fb191250dd56d0ba7ec9785a025ed29c03d5998",
+      "training_steps": 4,
+      "optimizer_steps": 3,
+      "fp16_gradient_overflow_skips": 1,
+      "fp16_scale_after_overflow": 32768.0,
+      "train_loss": 10.396358251571655,
+      "finite_adapter_tensors": 6,
+      "updated_initially_zero_tensors": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+        "base_model.model.model.layers.1.self_attn.q_proj.lora_B.weight"
+      ],
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 17660416,
+      "run_log_sha256": "d9402efeac81446b2c5969611a9ee140730851af2edafe71bf3b5ea3b824a949",
+      "adapter_checkpoint_sha256": "a8e2f4968c9d52f99f71b0da68fe76fca2688dac9d9d6756ef3ec8769fa760b2",
+      "tensorboard_event_sha256": "8de356f9152ea1110bd9d4b57bc131bff5acea211e5737a7e84c1bf857eb0c20",
+      "scope": {
+        "zh": "官方非量化 DoRA 脚本在 RTX 4090 上用 tiny Llama 和 56 条合成训练样本完成一轮，启用 DoRA 和 FP16。4 个训练步中，梯度缩放器因首步溢出跳过一次更新，随后完成 3 次有限优化器更新。6 个 adapter 张量均为有限值，两个零初始化的 B 权重已更新，CUDA 回退 0 次。",
+        "en": "The official non-quantized DoRA script completed one epoch with tiny Llama and 56 synthetic training rows on an RTX 4090 with DoRA and FP16 enabled. The loss scaler skipped one of four steps after an initial gradient overflow, then completed three finite optimizer updates. All six adapter tensors were finite, both zero-initialized B weights changed, and CUDA fallback was zero."
+      }
+    },
+    "example:sft:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/sft",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/sft/train.py",
+        "--model_name_or_path",
+        "hf-internal-testing/tiny-random-gpt2",
+        "--dataset_name",
+        "timdettmers/openassistant-guanaco",
+        "--use_peft_lora",
+        "--lora_target_modules",
+        "c_attn",
+        "--max_length",
+        "128",
+        "--num_train_epochs",
+        "1",
+        "--per_device_train_batch_size",
+        "1",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "194682",
+      "training_steps": 9846,
+      "optimizer_steps": 9846,
+      "train_loss": 6.812142715593579,
+      "input_manifest": {
+        "model_revision": "71034c5d8bde858ff824298bdedc65515b97d2b9",
+        "dataset_revision": "831dabac2283d99420cda0b673d7a2a43849f17a",
+        "parts": {
+          "openassistant_best_replies_eval.jsonl": {
+            "rows": 518,
+            "sha256": "2a4e3f246789fffd5362d4b554ceb44348dd281862222f8237ae8c1f6d13bc3c"
+          },
+          "openassistant_best_replies_train.jsonl": {
+            "rows": 9846,
+            "sha256": "1f618537b3577f7863450b6f2e9121a2dc783f00a29e47cc7500e4ec7d646101"
+          }
+        }
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 4946432,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "d62ad200ff71a06a8a72c48149b9bae27927a14eb3731e5f8bc0b64aa159d229",
+      "adapter_checkpoint_sha256": "739304c07602476eb88d623030cf27a475382539a25eefe00d6796f4b5561d08",
+      "finite_adapter_tensors": 10,
+      "nonzero_lora_b_tensors": 5,
+      "scope": {
+        "zh": "固定版本 Jittor 在 RTX 4090 上运行原 PEFT/TRL SFT 脚本。使用 tiny-random-GPT2、LoRA c_attn 和完整 9,846 条 Guanaco 训练集，完成一轮、9,846 次优化器更新及 1,243,461 个训练 token。Loss 为 6.8121，adapter 与 Adam 动量张量均为有限值，后端回退 0 次。Slurm 194682。",
+        "en": "The unchanged PEFT/TRL SFT script ran on pinned Jittor and RTX 4090. Using tiny-random-GPT2, LoRA on c_attn and the complete 9,846-row Guanaco training split, it completed one epoch, 9,846 optimizer updates and 1,243,461 training tokens. Training loss was 6.8121. The adapter and Adam moment tensors were finite, with zero backend fallback. Slurm 194682."
+      }
+    },
+    "example:beft-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/beft_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/beft_finetuning/beft_finetuning.py"
+      ],
+      "runtime_conditions": {
+        "JT_NO_FUSE": 1,
+        "seed_at_process_entry": 2718
+      },
+      "exit_code": 0,
+      "slurm_job_id": "195716",
+      "epochs": 1,
+      "metrics": {
+        "train_rows": 500,
+        "eval_rows": 159,
+        "train_batches": 63,
+        "eval_batches": 20,
+        "finite_trainable_tensors": 24,
+        "train_split_sha256": "c250b72253e43120c2c30a41eef21ff29e13eb1207008de0ffdf2bbaf940a521",
+        "eval_split_sha256": "2a035d1f40ca73f7c7393486b3d41b25ed5652c35d2a9224647a829af4972b19",
+        "train_loss": 2.3867039680480957,
+        "eval_loss": 0.7625151872634888,
+        "train_ppl": 10.877581596374512,
+        "eval_ppl": 2.1436610221862793
+      },
+      "input_manifest": {
+        "model": "bigscience/mt0-small@8116a34237e19160ec003147e758f065876d95f0",
+        "dataset": "gtfintechlab/financial_phrasebank_sentences_allagree@c9e6cd6b3a367dd6a5b9043745ecc2c8b292571b",
+        "dataset_config": "5768",
+        "sha256": {
+          "model.safetensors": "9e3d320de3e92f254a1d03b0a5771ac960e3e151f9ee00bfbb3d0deb9da42daa",
+          "test-00000-of-00001.parquet": "7c5ebc621e7fd7866d6d8a3d9226b15f474ad1cc8f06edc3f51e5a3d8314761d",
+          "train-00000-of-00001.parquet": "841353fa75c7ed8e51b0c40b9354b72b7c48bbff806baa7a2f13d27785d9af3d"
+        }
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 4530703872,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "adb6af121d2e541bb0d8b1c3bf16c70416f0bac0529587032fff246819723ae4",
+      "scope": {
+        "zh": "锁定版本 Jittor 在单张 RTX 4090 上运行原版 BEFT 脚本，使用 mT0-small 和 Financial PhraseBank all-agree，完成一轮 500 条训练样本（63 批）和全部 159 条验证样本（20 批）。验证损失 0.76252，24 个可训练张量均为有限值，JT_NO_FUSE=1，后端回退 0 次。作业 195716。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7045986920)",
+        "en": "The stock BEFT script ran on the locked Jittor revision and one RTX 4090 with mT0-small and Financial PhraseBank all-agree. One epoch covered 500 training examples in 63 batches and all 159 validation examples in 20 batches. Eval loss was 0.76252, all 24 trainable tensors were finite, and JT_NO_FUSE=1 gave zero backend fallbacks. Slurm 195716. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7045986920)"
+      }
+    },
+    "example:miss-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/miss_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "trl": "0.16.1"
+      },
+      "command": [
+        "python",
+        "examples/miss_finetuning/miss_finetuning.py",
+        "--base_model_name_or_path",
+        "Qwen/Qwen2.5-0.5B",
+        "--data_path",
+        "stanfordnlp/imdb",
+        "--dataset_split",
+        "train[:1%]",
+        "--dataset_field",
+        "text",
+        "label",
+        "--bits",
+        "fp32",
+        "--num_train_epochs",
+        "1",
+        "--per_device_train_batch_size",
+        "4",
+        "--max_length",
+        "128",
+        "--seed",
+        "42",
+        "--logging_steps",
+        "5",
+        "--report_to",
+        "none",
+        "--save_strategy",
+        "no",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "runtime_conditions": {
+        "JT_AUTO_FLUSH_OPS": 0,
+        "JT_NO_FUSE": 0
+      },
+      "exit_code": 0,
+      "slurm_job_id": "195786",
+      "training_rows": 250,
+      "optimizer_steps": 63,
+      "training_tokens": 31265,
+      "epochs": 1,
+      "training_metrics": {
+        "epoch": 1.0,
+        "mean_token_accuracy": 0.40400158365567523,
+        "num_tokens": 31265.0,
+        "step": 63,
+        "total_flos": 69650718720000.0,
+        "train_loss": 3.2726542457701666,
+        "train_runtime": 310.9797,
+        "train_samples_per_second": 0.804,
+        "train_steps_per_second": 0.203
+      },
+      "input_manifest": {
+        "model": "Qwen/Qwen2.5-0.5B",
+        "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+        "dataset": "stanfordnlp/imdb",
+        "dataset_revision": "e6281661ce1c48d982bc483cf8a173c1bbeb5d31",
+        "sha256": {
+          "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+          "train-00000-of-00001.parquet": "db47d16b5c297cc0dd625e519c81319c24c9149e70e8496de5475f6fa928342c"
+        }
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 4328796160,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "169444e772daa6cf191d70c596f28601a28a917442b59d5fd0cae2011c5550ad",
+      "adapter_checkpoint_sha256": "02d9b18af7c28cb08cf0fe0ecbc7754da92c954e8e9e9bfdfbcd4bf7d3ef63ac",
+      "finite_nonzero_adapter_tensors": 168,
+      "scope": {
+        "zh": "锁定 Jittor 在单张 RTX 4090 上执行原版 MiSS 脚本。Qwen2.5-0.5B 在默认 IMDb train[:1%] 的 250 条样本上训练一轮，序列长度 128，完成 63 次更新和 31,265 个 token。保存 168 个有限、非零的适配器张量，训练损失 3.27265，后端回退 0 次。作业 195786。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7046966379)",
+        "en": "The stock MiSS script ran on locked Jittor and one RTX 4090 with Qwen2.5-0.5B, all 250 IMDb train[:1%] examples, and sequence length 128. One epoch completed 63 updates and 31,265 tokens. The script saved 168 finite, nonzero adapter tensors. Training loss was 3.27265 with zero backend fallback. Slurm 195786. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7046966379)"
+      }
+    },
+    "example:pissa-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/pissa_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1",
+        "trl": "0.16.1"
+      },
+      "command": [
+        "python",
+        "examples/pissa_finetuning/pissa_finetuning.py",
+        "--base_model_name_or_path",
+        "Qwen/Qwen2.5-0.5B",
+        "--data_path",
+        "stanfordnlp/imdb",
+        "--dataset_split",
+        "train[:1%]",
+        "--dataset_field",
+        "text",
+        "label",
+        "--bits",
+        "fp32",
+        "--num_train_epochs",
+        "1",
+        "--per_device_train_batch_size",
+        "4",
+        "--max_length",
+        "128",
+        "--seed",
+        "42",
+        "--logging_steps",
+        "5",
+        "--report_to",
+        "none",
+        "--save_strategy",
+        "no",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "runtime_conditions": {
+        "JT_AUTO_FLUSH_OPS": 0,
+        "JT_NO_FUSE": 0,
+        "init_lora_weights": "pissa"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "195809",
+      "training_rows": 250,
+      "optimizer_steps": 63,
+      "training_tokens": 31265,
+      "epochs": 1,
+      "training_metrics": {
+        "epoch": 1.0,
+        "mean_token_accuracy": 0.39413822690645856,
+        "num_tokens": 31265.0,
+        "step": 63,
+        "total_flos": 70405693440000.0,
+        "train_loss": 3.309572492327009,
+        "train_runtime": 47.5485,
+        "train_samples_per_second": 5.258,
+        "train_steps_per_second": 1.325
+      },
+      "input_manifest": {
+        "model": "Qwen/Qwen2.5-0.5B",
+        "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+        "dataset": "stanfordnlp/imdb",
+        "dataset_revision": "e6281661ce1c48d982bc483cf8a173c1bbeb5d31",
+        "sha256": {
+          "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+          "train-00000-of-00001.parquet": "db47d16b5c297cc0dd625e519c81319c24c9149e70e8496de5475f6fa928342c"
+        }
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 4522520576,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "f2b8b704d744132d54dfb18491cee9185a6ed01175cc3031925052bbf20cde3f",
+      "adapter_checkpoint_sha256": "95d908ca452e55c9073db32688bafba38e550946fd1f15fe5ba2f8daf8727b54",
+      "finite_nonzero_adapter_tensors": 336,
+      "scope": {
+        "zh": "锁定 Jittor 在单张 RTX 4090 上执行原版 PiSSA 脚本，使用默认 PiSSA 初始化和 Qwen2.5-0.5B。默认 IMDb train[:1%] 的 250 条样本完成一轮，序列长度 128，63 次更新和 31,265 个 token。保存 336 个有限、非零的适配器张量，训练损失 3.30957，后端回退 0 次。作业 195809。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047071209)",
+        "en": "Stock PiSSA ran with default PiSSA initialization and Qwen2.5-0.5B on locked Jittor and one RTX 4090. One epoch over all 250 IMDb train[:1%] examples at sequence length 128 completed 63 updates and 31,265 tokens. It saved 336 finite, nonzero adapter tensors with a training loss of 3.30957 and zero backend fallback. Slurm 195809. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7047071209)"
+      }
+    },
+    "example:waveft-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/waveft_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/waveft_finetuning/waveft_finetuning.py",
+        "--base_model",
+        "facebook/opt-125m",
+        "--dtype",
+        "float32",
+        "--seed",
+        "2718",
+        "--eval_step",
+        "500",
+        "--save_step",
+        "500",
+        "--output_dir",
+        "OUTPUT_DIR"
+      ],
+      "runtime_conditions": {
+        "JT_AUTO_FLUSH_OPS": 0,
+        "JT_NO_FUSE": 0,
+        "batch_size": 16,
+        "sequence_length": 256
+      },
+      "exit_code": 0,
+      "slurm_job_id": "195875",
+      "training_rows": 51744,
+      "validation_rows": 16,
+      "optimizer_steps": 3234,
+      "epochs": 1,
+      "training_loss": 1.534,
+      "validation_metrics": [
+        {
+          "epoch": 0.15460729746444032,
+          "eval_loss": 1.3298568725585938,
+          "eval_runtime": 48.8659,
+          "eval_samples_per_second": 0.327,
+          "eval_steps_per_second": 0.041,
+          "step": 500
+        },
+        {
+          "epoch": 0.30921459492888065,
+          "eval_loss": 1.3109731674194336,
+          "eval_runtime": 0.1211,
+          "eval_samples_per_second": 132.175,
+          "eval_steps_per_second": 16.522,
+          "step": 1000
+        },
+        {
+          "epoch": 0.46382189239332094,
+          "eval_loss": 1.3031518459320068,
+          "eval_runtime": 0.1219,
+          "eval_samples_per_second": 131.217,
+          "eval_steps_per_second": 16.402,
+          "step": 1500
+        },
+        {
+          "epoch": 0.6184291898577613,
+          "eval_loss": 1.291816234588623,
+          "eval_runtime": 0.122,
+          "eval_samples_per_second": 131.186,
+          "eval_steps_per_second": 16.398,
+          "step": 2000
+        },
+        {
+          "epoch": 0.7730364873222016,
+          "eval_loss": 1.2865490913391113,
+          "eval_runtime": 0.1205,
+          "eval_samples_per_second": 132.762,
+          "eval_steps_per_second": 16.595,
+          "step": 2500
+        },
+        {
+          "epoch": 0.9276437847866419,
+          "eval_loss": 1.2851066589355469,
+          "eval_runtime": 0.1276,
+          "eval_samples_per_second": 125.404,
+          "eval_steps_per_second": 15.676,
+          "step": 3000
+        },
+        {
+          "epoch": 1.0,
+          "eval_loss": 1.2844523191452026,
+          "eval_runtime": 0.2739,
+          "eval_samples_per_second": 58.426,
+          "eval_steps_per_second": 7.303,
+          "step": 3234
+        }
+      ],
+      "input_manifest": {
+        "model": "facebook/opt-125m",
+        "model_revision": "1f9886ce095904096e22b0f4d9e7ba932fa7df2a",
+        "dataset": "yahma/alpaca-cleaned",
+        "dataset_revision": "12567cabf869d7c92e573c7c783905fc160e9639",
+        "sha256": {
+          "model.safetensors": "c66f66605cf89d037cee3f285025f1548ab33cdcf3645dd38355cc1b8bd5d958",
+          "alpaca_data_cleaned.json": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b"
+        }
+      },
+      "torch_namespace_owned": true,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 3726469120,
+      "backend_fallback_attempts": 0,
+      "run_log_sha256": "2a91054fdaf225febd083d6d5af3294448698f504bb70746fcc5a31435273fba",
+      "adapter_checkpoint_sha256": "8101705bc6c6fb73c33d4c09bed8e8b23e11b98c6e6eb80691c14d3d6e8d1031",
+      "finite_adapter_tensors": 24,
+      "scope": {
+        "zh": "锁定 Jittor 在单张 RTX 4090 上执行原版 WaveFT，使用 OPT-125M 和完整 Alpaca-cleaned 数据。默认逆小波变换在 FP32 下运行，覆盖 51,744 条训练样本和 16 条验证样本，完成 3,234 次更新与七次评估。保存 24 个有限适配器张量，训练损失 1.534，后端回退 0 次。作业 195875。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048733984)",
+        "en": "Stock WaveFT ran on locked Jittor and one RTX 4090 with OPT-125M and the full Alpaca-cleaned dataset. The default inverse wavelet transform ran in FP32 across all 51,744 train and 16 validation examples. The run completed 3,234 updates and seven evaluations, saved 24 finite adapter tensors, and reported loss 1.534 with zero backend fallback. Slurm 195875. [Validation evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7048733984)"
+      }
+    },
+    "example:multilayer-perceptron:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/multilayer_perceptron",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "196425",
+      "native_same_artifact_replay_job": "196446",
+      "execution": {
+        "notebook": "multilayer_perceptron_lora.ipynb",
+        "stock_training_cells": [
+          22,
+          33
+        ],
+        "local_save_in_place_of_hub_publish": true,
+        "stock_reload_and_compare_cells": [
+          48,
+          50
+        ]
+      },
+      "metrics": {
+        "train_rows": 800,
+        "eval_rows": 200,
+        "base_epochs": 30,
+        "base_updates": 390,
+        "lora_epochs": 30,
+        "lora_updates": 390,
+        "frozen_backbone_tensors": 4,
+        "finite_changed_adapter_tensors": 6,
+        "same_artifact_reload_rows": 1000,
+        "max_abs_logprob_difference": 0.0
+      },
+      "adapter_sha256": "3cc7032e8ecbdb4c5d353d127540037cd31b0e5bc639b32d236a5d5bf52b764a",
+      "torch_namespace_owned": true,
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 138373120,
+      "run_log_sha256": "dfcb1aa3d44e785b11da18d1e22236155e3526f5cc20028082492b90fd7d72ff",
+      "scope": {
+        "zh": "锁定 Jittor 在 RTX 4090 上完成原版 MLP 的本地训练、LoRA 导出与重载。使用原版 2,000 隐藏宽度和 800/200 数据划分，原模型与 LoRA 各训练 30 轮、390 次更新。4 个冻结参数不变，6 个 adapter 张量更新且有限。将同一基座和 adapter 交给原生 Torch 重载，1,000 条输入的 2,000 个输出逐元素一致，Jittor CUDA 回退 0 次。Hub 发布及删除仍待验。作业 196425、196446。 [配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055104813)",
+        "en": "Locked Jittor completed the stock MLP's local training, LoRA export, and reload on an RTX 4090. The original hidden width of 2,000 and 800/200 data split were used. The base and LoRA stages each ran 30 epochs and 390 optimizer updates. Four frozen parameters were unchanged and all six adapter tensors changed and stayed finite. Replaying the same base and adapter in native Torch matched all 2,000 outputs from 1,000 inputs exactly, with zero Jittor CUDA fallbacks. Authenticated Hub publishing and deletion remain outside this verified scope. Jobs 196425 and 196446. [Paired evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055104813)"
+      }
+    },
+    "example:evaluation:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/evaluation",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "196448",
+      "native_comparison_job": "196447",
+      "execution": {
+        "pretrained_model": "bert-base-cased",
+        "prefix_token": "[CLS]",
+        "prefix_token_id": 101,
+        "dataset": "stanfordnlp/imdb",
+        "local_adapter_reload": true
+      },
+      "metrics": {
+        "imdb_train_rows": 25000,
+        "imdb_eval_rows": 25000,
+        "epochs": 5,
+        "steps": 3910,
+        "imdb_eval_accuracy": 0.92456,
+        "native_imdb_eval_accuracy": 0.92532,
+        "hellaswag_rows_each": 10042,
+        "hellaswag_before": {
+          "acc,none": 0.2500497908783111,
+          "acc_stderr,none": 0.004321564303822462,
+          "acc_norm,none": 0.23959370643298147,
+          "acc_norm_stderr,none": 0.004259631900173253
+        },
+        "hellaswag_after_reload": {
+          "acc,none": 0.24995020912168892,
+          "acc_stderr,none": 0.004320990543283156,
+          "acc_norm,none": 0.2476598287193786,
+          "acc_norm_stderr,none": 0.004307709682499536
+        },
+        "finite_adapter_tensors": 50
+      },
+      "adapter_sha256": "2e00cd70ea75c845f7a81f889d578cbc66b9d107c2c8e0cf00892250a92ee02b",
+      "torch_namespace_owned": true,
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 11729427456,
+      "run_log_sha256": "264224d72b9bc9b7623f19a30ebfed1e1d387f20bab54f0b6189cfb86f117bb1",
+      "scope": {
+        "zh": "锁定 Jittor 在一张 RTX 4090 上完成本地 BERT 评估流程。显式指定 bert-base-cased 的 [CLS] 前缀（ID 101）并用同一 IMDb 数据集的规范离线标识 stanfordnlp/imdb。HellaSwag 在训练前和本地 adapter 重载后各评 10,042 条，IMDb 使用全部 25,000 条训练和 25,000 条验证，五轮 3,910 次更新。IMDb 验证准确率 92.456%（原生 Torch 92.532%），重载后 HellaSwag 原始准确率 24.9950%、长度归一准确率 24.7660%。50 个 adapter 张量均有限，CUDA 回退 0 次。原版隐式 EOS 前缀在原生 Torch 和两版 Jittor 均因 tokenizer 缺少 EOS 而失败。作业 196447、196448。 [完整配对验证](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056396368) [隐式前缀复现](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197)",
+        "en": "Locked Jittor completed the local BERT evaluation workflow on one RTX 4090. The run explicitly selected the bert-base-cased tokenizer's [CLS] prefix (ID 101) and the canonical offline identifier stanfordnlp/imdb for the same IMDb dataset. It evaluated all 10,042 HellaSwag records before training and again after local adapter reload, and ran five epochs and 3,910 updates over all 25,000 IMDb training and 25,000 evaluation records. IMDb accuracy was 92.456% (native Torch 92.532%). After reload, HellaSwag raw accuracy was 24.9950% and length-normalized accuracy was 24.7660%. All 50 adapter tensors were finite and Jittor recorded zero CUDA fallback attempts. The stock implicit prefix failed on native Torch and both Jittor builds because the tokenizer lacks EOS. Jobs 196447 and 196448. [Full paired evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7056396368) [Implicit prefix reproduction](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7055134197)"
+      }
+    },
+    "example:olora-finetuning:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/olora_finetuning",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "exit_code": 0,
+      "slurm_job_id": "196688",
+      "native_comparison_job": "196662",
+      "execution": {
+        "model": "facebook/opt-350m",
+        "device_map": "cuda:0",
+        "training_data": "yahma/alpaca-cleaned",
+        "training_data_sha256": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b",
+        "dtype": "float16",
+        "seed": 42,
+        "batch_size": 16,
+        "max_sequence_length": 256
+      },
+      "metrics": {
+        "updates": 3234,
+        "epochs": 1.0,
+        "training_rows": 51744,
+        "eval_rows": 16,
+        "frozen_after_olora_init": 388,
+        "changed_adapter_tensors": 96,
+        "train_loss_first": 1.7508772277832032,
+        "train_loss_last": 1.2696876525878906,
+        "eval_loss_first": 1.228440761566162,
+        "eval_loss_last": 1.1082484722137451
+      },
+      "adapter_sha256": "37f9a6226da296119f1a505644bb26bf16b8da14e7832ed07ecbbe807674878d",
+      "torch_namespace_owned": true,
+      "backend_fallback_attempts": 0,
+      "peak_cuda_bytes": 10135996928,
+      "run_log_sha256": "294e3f443a780ef6159e7f6033e67b73ecf75b5a0b1f4721852ff7077fb195d9",
+      "scope": {
+        "zh": "精确锁定版通过原脚本的 device_map=cuda:0 与 data_path 选项，在一张 RTX 4090 上完成原版 OPT-350M 和全部 Alpaca-cleaned 数据的 FP16 本地训练与保存。51,744 条训练和 16 条评估，批量 16，序列长度上限 256，1 轮 3,234 次更新。388 个 QR 初始化后的冻结参数逐个不变，96 个 adapter 张量均有更新且有限，CUDA 回退 0 次。原版自动设备选择会留在 CPU；实测选项指向同一份完整官方 JSON。作业 196688。 [完整实测](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057660131) 同一锁定版训练的 adapter 在锁定 Jittor 和原生 Torch 上重载，16 条留出指令全部选择相同的下一 token。804,352 个 logits 最大绝对差 0.03437614，CUDA 回退 0 次。作业 196768、196769。 [同权重重载复验](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057796402)",
+        "en": "The exact lock completed the stock OPT-350M FP16 local training and save on one RTX 4090 using the public device_map=cuda:0 and data_path options with all official Alpaca-cleaned records. It used 51,744 training and 16 evaluation rows, batch size 16, maximum sequence length 256, one epoch, and 3,234 updates. All 388 post-QR frozen parameters remained unchanged and all 96 adapter tensors changed and stayed finite. There were zero CUDA fallback attempts. The stock automatic device choice leaves the model on CPU. The tested offline data path used the same full official JSON. Job 196688. [Complete evidence](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057660131) Native Torch and the same exact lock reloaded this adapter and matched all 16 next-token choices on the original held-out prompts. Across 804,352 logits, maximum absolute error was 0.03437614 with zero CUDA fallback attempts. Jobs 196768 and 196769. [Same-checkpoint replay](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7057796402)"
+      },
+      "paired_replay": {
+        "native_job": "196768",
+        "jittor_job": "196769",
+        "rows": 16,
+        "matching_next_tokens": 16,
+        "logit_values": 804352,
+        "maximum_absolute_error": 0.03437614440917969,
+        "mean_absolute_error": 0.005849699456883309,
+        "backend_fallback_attempts": 0
+      }
+    },
+    "example:ephemeral-gpu-offloading:cuda": {
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_count": 1,
+      "upstream_commit": "c77c81b9bfd0947e855a81303129a7202842877a",
+      "upstream_path": "examples/ephemeral_gpu_offloading",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "framework_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "transformers": "5.5.3",
+        "accelerate": "1.10.1",
+        "datasets": "4.4.1"
+      },
+      "command": [
+        "python",
+        "examples/ephemeral_gpu_offloading/load_with_dora.py",
+        "--ephemeral_gpu_offload"
+      ],
+      "exit_code": 0,
+      "slurm_job_id": "197163",
+      "native_control_job": "197044",
+      "model_asset_sha256": {
+        "added_tokens.json": "72d3c3481135013049133383a4ba82f7eaba45419485ee742d7dfd86e4f8e5f9",
+        "config.json": "62e56b76e819edbc8472e0edf207657f03d1a6772c706b4f700f8e267718723b",
+        "generation_config.json": "3e19461bdb67f8d10f1f4b636d31e7142239c71807fc534ba42dfca9bf53e052",
+        "model-00001-of-00004.safetensors": "c2b359d5839398498f760683fc76822547024ec5fe6bc4990c89f2880de19685",
+        "model-00002-of-00004.safetensors": "6aaf2f8485b8181196148f218aa144562b0520e0891bd687dd40ec1d636addb7",
+        "model-00003-of-00004.safetensors": "e1f5797089024b48d195d2de2dc6074e4b0c8f94a0b732f4e8c4f94265fc845a",
+        "model-00004-of-00004.safetensors": "49bb85698e4699439ae24e669f0446e8390506301d6e94742c9f312ca617fdd9",
+        "model.safetensors.index.json": "4d737ae51a5105624e3a0377d4ad6d9ea8b278ade4feb3d7f53905ec14b4f091",
+        "special_tokens_map.json": "5a1e50e0e488ce4306a390682135546eeb6a91039212d85520a4db3e650b5c4f",
+        "tokenizer.json": "6fd76dbb783f99e241b2c658787947b00a574125736dc214ecd5484c2dbb36c8",
+        "tokenizer.model": "dadfd56d766715c61d2ef780a525ab43b8e6da4de6865bda3d95fdef5e134055",
+        "tokenizer_config.json": "dd39a47d0dfabd1e06601891e1a7e7763bea9cc4c338c9b28303f52f9794c6e8",
+        "adapter_config.json": "b7e02cb3ef182615a19af44bca83625abbc527237c30819ddd7cac21b6ee8608",
+        "adapter_model.safetensors": "a7c20b832d1199eb2396161cc8017bb119eec1413f14c5d89fd2360c269f26a5"
+      },
+      "cuda_norm_calls": 224,
+      "matched_adapter_tensors": 672,
+      "cpu_residency_after_load": true,
+      "peft_load_seconds": 10812.23,
+      "torch_namespace_owned": true,
+      "backend_fallback_attempts": 0,
+      "native_torch_modules": [],
+      "peak_cuda_bytes": 1347682304,
+      "run_log_sha256": "ede1a1f04083e1f5b426a9aec29cfe7cdb2c8059dc97d28fcc80d4236e805440",
+      "scope": {
+        "zh": "在单张 RTX 4090 上，锁定框架 f0e862552 使用官方 Hermes-2-Pro-Mistral-7B 和 DoRA 权重完成原版 load_with_dora.py --ephemeral_gpu_offload。Jittor 和原生对照各执行 224 次 CUDA 范数计算，加载后参数回到 CPU，672 个 adapter 张量逐值一致，Jittor 后端回退 0 次。锁定版 PEFT 加载耗时 10,812 秒，早先的一小时作业在 CPU 初始化阶段超时。作业 197163、197044。 [验证记录](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063564845)",
+        "en": "The exact framework lock f0e862552 completed the original load_with_dora.py --ephemeral_gpu_offload entrypoint with the official Hermes-2-Pro-Mistral-7B and DoRA weights on one RTX 4090. Jittor and native Torch each ran 224 CUDA norms, returned the loaded parameters to CPU residency and matched all 672 adapter tensors elementwise. Jittor recorded zero backend fallbacks. The exact-lock PEFT load took 10,812 seconds. The earlier one-hour job timed out during CPU initialization. Jobs 197163 and 197044. [Validation record](https://github.com/JittorEcosystem/jittor-peft/pull/26#issuecomment-7063564845)"
+      }
     }
   }
 }

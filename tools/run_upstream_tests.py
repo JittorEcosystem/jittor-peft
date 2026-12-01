@@ -39,6 +39,64 @@ def measured_hardware():
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
+def verify_jittor_runtime(device, env=None):
+    """Fail closed if native PyTorch owns ``torch`` instead of the Jittor shim."""
+    probe_code = """
+import json, sys, torch
+c_mod = sys.modules.get("torch._C")
+c_file = str(getattr(c_mod, "__file__", "") or "")
+native_mods = sorted(
+    name for name, mod in sys.modules.items()
+    if (name == "torch" or name.startswith("torch."))
+    and str(getattr(mod, "__file__", "") or "").endswith(".so")
+    and "jittor" not in str(getattr(mod, "__file__", "") or "").lower()
+)
+if c_file.endswith(".so") and "torch._C" not in native_mods:
+    native_mods.append("torch._C")
+jt = sys.modules.get("jittor")
+owned = (jt is not None) and issubclass(torch.Tensor, jt.Var) and not native_mods
+device_req = sys.argv[1]
+if owned and device_req in ("cuda", "ascend"):
+    jt.flags.use_cuda = 1
+    device_ok = bool(torch.cuda.is_available())
+else:
+    device_ok = bool(owned)
+print(json.dumps({
+    "torch_namespace_owned": bool(owned),
+    "native_torch_modules": native_mods,
+    "torch_version": str(getattr(torch, "__version__", "")),
+    "jittor_version": str(getattr(jt, "__version__", "")) if jt is not None else None,
+    "device_ok": device_ok,
+}))
+""".strip()
+    probe_env = dict(os.environ if env is None else env)
+    probe_env["JITTOR_TORCH_SHIM"] = "1"
+    proc = subprocess.run(
+        [sys.executable, "-c", probe_code, device],
+        capture_output=True, text=True, timeout=180, env=probe_env,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            "Jittor runtime ownership probe failed (exit %d): %s"
+            % (proc.returncode, (proc.stderr or proc.stdout).strip()[-1000:])
+        )
+    lines = [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    info = json.loads(lines[-1])
+    if not info.get("torch_namespace_owned") or info.get("native_torch_modules"):
+        raise RuntimeError(
+            "refusing to emit jittor evidence: native PyTorch modules loaded (%r, torch=%r)"
+            % (info.get("native_torch_modules"), info.get("torch_version"))
+        )
+    if not str(info.get("torch_version", "")).startswith("2.0."):
+        raise RuntimeError(
+            "refusing to emit jittor evidence: unexpected torch version %r"
+            % (info.get("torch_version"),)
+        )
+    if not info.get("device_ok"):
+        raise RuntimeError("requested Jittor device %r is not available" % (device,))
+    return info
+
+
 def installed_versions(lock):
     names = ("jittor", "jittor-compat", lock["package"])
     versions = {}
@@ -74,14 +132,14 @@ def main(argv=None):
     if args.suite not in suites:
         parser.error("unknown suite: " + args.suite)
     platform_skips = suite_document.get("run_platform_skips", [])
-    run_env = None
+    run_env = dict(os.environ)
+    run_env["JITTOR_TORCH_SHIM"] = "1"
+    runtime_info = verify_jittor_runtime(args.device, env=run_env)
     platform_args = []
     if platform_skips:
-        import os as _os
-        run_env = dict(_os.environ)
         run_env["JITTOR_RUN_PLATFORM_SKIPS"] = "\n".join(platform_skips)
         run_env["PYTHONPATH"] = str(ROOT / "tools") + (
-            _os.pathsep + run_env["PYTHONPATH"] if run_env.get("PYTHONPATH") else "")
+            os.pathsep + run_env["PYTHONPATH"] if run_env.get("PYTHONPATH") else "")
         platform_args = ["-p", "platform_skips"]
     snapshot = ROOT / "upstream" / "snapshot"
     selected = list(suites[args.suite])
@@ -123,6 +181,8 @@ def main(argv=None):
                 skipped_nodes.append(label)
             else:
                 counts["passed"] += 1
+    versions = installed_versions(lock)
+    versions["torch"] = runtime_info["torch_version"]
     evidence = {
         "schema_version": 1,
         "backend": "jittor",
@@ -130,6 +190,8 @@ def main(argv=None):
         "hardware": hardware,
         "hardware_source": "probe" if probed else "argument",
         "hardware_probe": probe_output,
+        "torch_namespace_owned": runtime_info["torch_namespace_owned"],
+        "native_torch_modules": runtime_info["native_torch_modules"],
         "framework_commit": framework.get("commit"),
         "framework_repository": framework.get("repository"),
         "integration_branch": framework.get("integration_branch"),
@@ -144,7 +206,7 @@ def main(argv=None):
         "platform_skip_override": platform_skips,
         "upstream_commit": lock["commit"],
         "upstream_version": lock["version"],
-        "versions": installed_versions(lock),
+        "versions": versions,
         "recorded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         **counts,
     }
